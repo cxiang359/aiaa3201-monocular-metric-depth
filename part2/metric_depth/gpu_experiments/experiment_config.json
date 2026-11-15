@@ -1,0 +1,14 @@
+{
+  "run_id": "nyu_gpu_resolution_v1",
+  "levels": ["default", "0", "5", "9"],
+  "scene_seed": "nyu-round2-20261114",
+  "validation_scene_fraction": 0.2,
+  "selection_metric": "equal_image_validation_absrel",
+  "selection_tolerance": 0.000001,
+  "warmup_images": 3,
+  "reference_rgb_fx_px": 518.8579011745019,
+  "boundary_relative_jump": 1.05,
+  "boundary_band_radius": 2,
+  "checkpoint_revision": "038c238f06c87b6c2f5b3749fd51fbf442b1f218",
+  "upstream_commit": "8d8cfe4c7ee15297099983607febf0d4f32eb3d6"
+}

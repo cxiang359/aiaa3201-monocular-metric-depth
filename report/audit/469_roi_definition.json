@@ -1,0 +1,47 @@
+{
+  "image_id": 469,
+  "coordinate_hw": [
+    480,
+    640
+  ],
+  "polygons_xy": [
+    [
+      [
+        251,
+        137
+      ],
+      [
+        309,
+        138
+      ],
+      [
+        306,
+        310
+      ],
+      [
+        249,
+        309
+      ]
+    ],
+    [
+      [
+        339,
+        146
+      ],
+      [
+        393,
+        142
+      ],
+      [
+        388,
+        316
+      ],
+      [
+        338,
+        305
+      ]
+    ]
+  ],
+  "source": "Manual RGB appearance ROI by assistant, not official mirror mask; does not establish material or sensor correctness. No model tuning from ROI.",
+  "reference": "rawDepths is a related sensor observation, not an independent oracle; agreement/disagreement with filled depth cannot decide physical correctness."
+}

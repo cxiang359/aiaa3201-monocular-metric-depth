@@ -1,0 +1,37 @@
+{
+  "purpose": "Retrospective CPU FP32 descriptive examples, not model tuning or new GPU predictions.",
+  "rules": {
+    "scale_underestimate": "Minimum test per-image median raw_pred/GT",
+    "local_boundary": "Largest boundary minus nonboundary AbsRel among images whose per-image median ratio is strictly between .95 and 1.05"
+  },
+  "cases": [
+    {
+      "label": "scale_underestimate",
+      "split": "test",
+      "matlab_id": "1208",
+      "scene_type": "living_room",
+      "median_raw_pred_gt_ratio": "0.6650701291258445",
+      "absrel": "0.30648635174982375",
+      "boundary_band_fraction": "0.12283702213279678",
+      "boundary_band_absrel": "0.28953225858242526",
+      "non_boundary_absrel": "0.3088605859231685",
+      "raw_over_10m_pixels": "0",
+      "raw_below_0_001m_pixels": "0",
+      "valid_gt_pixels": "238560"
+    },
+    {
+      "label": "near_correct_global_scale_local_boundary_error",
+      "split": "test",
+      "matlab_id": "713",
+      "scene_type": "bathroom",
+      "median_raw_pred_gt_ratio": "1.0286662050411197",
+      "absrel": "0.04667859848032838",
+      "boundary_band_fraction": "0.01653252850435949",
+      "boundary_band_absrel": "0.3261714295458679",
+      "non_boundary_absrel": "0.04198019885829712",
+      "raw_over_10m_pixels": "0",
+      "raw_below_0_001m_pixels": "0",
+      "valid_gt_pixels": "238560"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "created_utc": "2026-11-14T06:25:22.253270+00:00",
+  "purpose": "Fixed configuration and estimator before any calibration fitting or paired test evaluation",
+  "plan_sha256": "6ac1fbfb8f11572f21190a4c54196d9c04770c75119a6045f08147ecaf60e591",
+  "configuration_sha256": "494f95771d3255552c45b1d0f277cba4614b179ba60d0e8c25c2e85b3740eab9",
+  "calibration_source_sha256": "0cc34740cbab69122bda004a7f7cd9de53a10e91316b6c45ea8fc90a2e2ef71b",
+  "estimator": "median of 795 per-image median(GT/raw_prediction) on official training split",
+  "alternatives_selected_on_test": false,
+  "fit_started": false
+}

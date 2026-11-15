@@ -1,0 +1,46 @@
+{
+  "status": "complete",
+  "created_utc": "2026-11-14T14:14:54.179034+00:00",
+  "signature": {
+    "level": "5",
+    "split": "train",
+    "device": "cuda",
+    "threads": 8,
+    "save_predictions": false,
+    "config_sha256": "1308f34216b289daa9bebc0f52a21d776536c152329319ee5f09275f38c1e71c",
+    "weights_sha256": "93705cb3295dd7476b44911b8a55f5215bf74e8d5eccd27cecdb1b338270a648",
+    "model_config_sha256": "ecc1f898690debe387d10329cca5d9d66a0a447ce83c3a2a7ae3673c7ce43cfe",
+    "splits_sha256": "6e081404491a8bfba2f066beaa9713ef6046f9007aa5f799f2a350506a580cee",
+    "dataset_bytes": 2972037809,
+    "dataset_mtime_ns": 1794664444424854488,
+    "upstream_commit": "8d8cfe4c7ee15297099983607febf0d4f32eb3d6",
+    "source_sha256": {
+      "gpu_experiments.py": "81aeda69011af786a0e364f6631ac57faf8ff49767b8d77bd98dfad89b9a21b9",
+      "protocol.py": "fddcbaabc3e8ff88bf18d0ca4a0a75b9b057923362a87017dc84225b59a43568",
+      "nyu_data.py": "9e72eff0f0f7c92b5eafe8bff1452e47c2bbb2e0f904f2ad96870c1f42101843",
+      "runtime.py": "d7b5006d5c487b58f7acc4019a6e8343fb59bd8ac3a626593b28376c967767e5"
+    },
+    "torch": "2.5.1+cu124",
+    "cuda_runtime": "12.4",
+    "gpu": "NVIDIA H100 80GB HBM3"
+  },
+  "expected_images": 795,
+  "split": "train",
+  "model": {
+    "device": "cuda",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "torch": "2.5.1+cu124",
+    "cuda_runtime": "12.4",
+    "precision": "official CUDA FP16 autocast",
+    "level": "5",
+    "threads": 8,
+    "platform": "Linux-4.18.0-372.9.1.el8.x86_64-x86_64-with-glibc2.28",
+    "python": "3.11.11",
+    "cuda_visible_devices": "0",
+    "cuda_tf32_matmul": false,
+    "timing": "synchronized model.infer including H2D/preprocess/forward/postprocess; excludes depth/metadata D2H extraction, I/O, metrics and figures",
+    "memory": "PyTorch peak allocated and reserved include resident model tensors; not nvidia-smi total process/context memory"
+  },
+  "images_evaluated": 795,
+  "finished_utc": "2026-11-14T14:15:35.304478+00:00"
+}

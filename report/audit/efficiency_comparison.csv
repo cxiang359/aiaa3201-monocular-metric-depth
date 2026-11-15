@@ -1,0 +1,5 @@
+method,hardware,precision,threads,encoder_h,encoder_w,images,mean_infer_ms,peak_allocated_mib,peak_reserved_mib,status
+StereoSGBM,CPU,OpenCV fixed point,1,,,15,35.657,,,historical warmed median per scene
+UniDepthV2-CPU,CPU,FP32,8,434,574,654,1119.358,,,historical CPU baseline
+UniDepthV2-GPU,NVIDIA H100 80GB,official CUDA FP16 autocast,8,434,574,654,11.332091718,453.780761719,532,measured excludes D2H and IO
+Partner-model,,,,,,,,,,,not measured here; do not rank

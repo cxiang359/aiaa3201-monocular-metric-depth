@@ -1,0 +1,60 @@
+{
+  "setting": {
+    "device": "cpu",
+    "gpu": null,
+    "torch": "2.14.1+cpu",
+    "cuda_runtime": null,
+    "precision": "CPU FP32",
+    "level": "0",
+    "threads": 8,
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.13",
+    "cuda_visible_devices": null,
+    "cuda_tf32_matmul": false,
+    "timing": "synchronized model.infer including H2D/preprocess/forward/postprocess; excludes depth/metadata D2H extraction, I/O, metrics and figures",
+    "memory": "PyTorch peak allocated and reserved include resident model tensors; not nvidia-smi total process/context memory"
+  },
+  "ids": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    19,
+    20,
+    88,
+    469,
+    517
+  ],
+  "sampling": "First 12 official train IDs, plus the 3 previously reported test cases; no model/parameter selection. This small diagnostic is not a population accuracy claim.",
+  "original_cpu_prediction_match": "allclose rtol=1e-5 atol=1e-5",
+  "saved_outputs": [
+    "depth",
+    "confidence",
+    "intrinsics",
+    "points"
+  ],
+  "no_new_performance_claim": true,
+  "files": {
+    "0003.npz": "98d517d97e78845f5d7ecff245872a3a13866fe201a39ede5d62eb241df45b32",
+    "0004.npz": "a5bed12429e7eab284866c791d1e22eda1058c2e38dbe34ba34744bad26b54be",
+    "0005.npz": "3bc794db8ca6e31a99f3fac16c3a05601b4ab16744b9b5897e0f19d6a50f0279",
+    "0006.npz": "1691fffd6749757e2166b64717414a55db76eda9bef0518e9f14626972325bd0",
+    "0007.npz": "7b9241a286bd12919a3a5f7198b256738b27872ace3c81afca9139519d3a8ea4",
+    "0008.npz": "3659cf5d5fd35b5e44f6e5f9879853e2157919486b7151dedccc2d822924031f",
+    "0010.npz": "4ac80ee51b157f0ea99d34539032a9f5282cec7020c029f17e4a42408fb40ad4",
+    "0011.npz": "b07a70f783dfcbaf9460ddc6a7043ad28b85639fe524f149982c5a4d3a1da8a2",
+    "0012.npz": "f2699c655c91d2a3c9c6a9fb989eae4905b1e8f2b327bfc30826269a6a281b5f",
+    "0013.npz": "e0eb6abb784090e83a7b5bc1511bd283710b75e2183423fe5a583a9e610c0b32",
+    "0019.npz": "e44b8bc9f8d309782776cc51ff063b27e77dd5a109736b5450f04e646ce127e2",
+    "0020.npz": "818e480766a9806195f3004591fae45418cbc44895755abf643ccf6d3dcb797f",
+    "0088.npz": "f3c9284b8dd79792eb2cd2963e4b5f551759ae026d6428a454a577e3f33fbb8d",
+    "0469.npz": "0f871a134fdcb9f8d744718801a0b6fd98aba0d298762577e08d88e4775cd01f",
+    "0517.npz": "641eb6a5c05612f8496faa71c06426471e90c4f2aec7295c895405981f211762"
+  }
+}

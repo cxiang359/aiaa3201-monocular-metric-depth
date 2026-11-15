@@ -1,0 +1,23 @@
+{
+  "status": "pass",
+  "checked_utc": "2026-11-14T06:45:30.434647+00:00",
+  "fit_images": 654,
+  "validation_images": 141,
+  "scene_overlap": 0,
+  "test_images": 654,
+  "test_ablations": 5,
+  "validation_selected_candidate_replayed": "affine__guided_r4",
+  "decoded_pngs": 26,
+  "verifier_sha256": "eb21be0ddffda484da4c738156c3727507c6fa34739fff0746c766e37ad51bd0",
+  "checks": [
+    "deterministic scene-disjoint official development split",
+    "predeclared source/config/plan hashes",
+    "12-candidate validation selection and tie break",
+    "refit parameters and input IDs",
+    "selected validation full-resolution replay",
+    "all five test rows independently recomputed including edges",
+    "original and first-round scores preserved",
+    "raw prediction hashes",
+    "PNG decoding"
+  ]
+}

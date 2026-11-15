@@ -1,0 +1,9 @@
+﻿split,phenomenon,images,total_images,mean_absrel
+development,scale_over_10pct,182,795,0.1991584603238962
+development,scale_under_10pct,65,795,0.1849214754675437
+development,boundary_concentration,427,795,0.08192059226588201
+development,raw_over_10m_1pct,34,795,0.2510959145074773
+test,scale_over_10pct,133,654,0.19306796632025627
+test,scale_under_10pct,61,654,0.1644892629467151
+test,boundary_concentration,328,654,0.08081265358210377
+test,raw_over_10m_1pct,20,654,0.19127612591160612

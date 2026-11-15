@@ -1,0 +1,58 @@
+[
+  {
+    "matlab_id": 1,
+    "selection": "fixed from Part 2A",
+    "baseline_absrel": 0.09360025961375022,
+    "calibrated_absrel": 0.06130409385194275,
+    "baseline_median_raw_pred_gt_ratio": 1.0912525653839111,
+    "calibrated_median_raw_pred_gt_ratio": 1.0584385395050049
+  },
+  {
+    "matlab_id": 1102,
+    "selection": "fixed from Part 2A",
+    "baseline_absrel": 0.09588777203482352,
+    "calibrated_absrel": 0.08262022021387169,
+    "baseline_median_raw_pred_gt_ratio": 1.049534797668457,
+    "calibrated_median_raw_pred_gt_ratio": 1.0179753303527832
+  },
+  {
+    "matlab_id": 88,
+    "selection": "fixed from Part 2A",
+    "baseline_absrel": 0.6198235494304797,
+    "calibrated_absrel": 0.585417687589036,
+    "baseline_median_raw_pred_gt_ratio": 1.6990455389022827,
+    "calibrated_median_raw_pred_gt_ratio": 1.6479551792144775
+  },
+  {
+    "matlab_id": 469,
+    "selection": "fixed from Part 2A",
+    "baseline_absrel": 0.4446621830858603,
+    "calibrated_absrel": 0.4055795203285223,
+    "baseline_median_raw_pred_gt_ratio": 1.2311656475067139,
+    "calibrated_median_raw_pred_gt_ratio": 1.1941444873809814
+  },
+  {
+    "matlab_id": 517,
+    "selection": "fixed from Part 2A",
+    "baseline_absrel": 0.39941221367986995,
+    "calibrated_absrel": 0.369004756462735,
+    "baseline_median_raw_pred_gt_ratio": 1.108150839805603,
+    "calibrated_median_raw_pred_gt_ratio": 1.0748287439346313
+  },
+  {
+    "matlab_id": 128,
+    "selection": "post-hoc maximum improvement/degradation",
+    "baseline_absrel": 0.3487804141345178,
+    "calibrated_absrel": 0.3082225777255817,
+    "baseline_median_raw_pred_gt_ratio": 1.3571555614471436,
+    "calibrated_median_raw_pred_gt_ratio": 1.3163459300994873
+  },
+  {
+    "matlab_id": 777,
+    "selection": "post-hoc maximum improvement/degradation",
+    "baseline_absrel": 0.033331939740032894,
+    "calibrated_absrel": 0.06182464369812038,
+    "baseline_median_raw_pred_gt_ratio": 0.9664183855056763,
+    "calibrated_median_raw_pred_gt_ratio": 0.9373581409454346
+  }
+]

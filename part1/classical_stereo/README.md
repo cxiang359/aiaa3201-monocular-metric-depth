@@ -1,5 +1,7 @@
 # Part 1A：Classical Stereo
 
+2026-11-15 更新：分辨率/GPU 与 11 项审查证据已整理，见[审查补充](../../report/audit/README.md)。原 CPU baseline 与新增实验分开保存。
+
 固定 StereoSGBM 在 Middlebury Stereo v3 的 15 对 quarter-resolution trainingQ 上完成视差预测、米制深度转换、左右一致性诊断和失败分析。逐帧单目视频由另一成员负责，见 `part1b-2b` 分支。
 
 ## 正式结果

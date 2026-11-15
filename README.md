@@ -1,99 +1,40 @@
-# Monocular Metric Depth Estimation & Video Consistency
-AIAA 3201 · Project 3
+# AIAA 3201 · Monocular Metric Depth & Video Consistency
 
-从双目几何和逐帧单目基线出发，复现单图度量深度与视频深度模型，探索轻量改进，并完成深度应用 Demo。
+本分支 `part1a-2a`：Part 1A 双目、Part 2A 单图度量深度、两轮 Part 3 尺度校准，以及审查补充证据。组员的 Part 1B/2B 在独立分支，尚未合并。
 
-## Part 1A / Part 2A：已完成实验
+## 从这里开始
 
-本分支 `part1a-2a` 发布双目几何与单图度量深度成果。视频分支为 [`part1b-2b`](https://github.com/cxiang359/aiaa3201-monocular-metric-depth/tree/part1b-2b)，尚未合并。
+| 内容 | 入口 | 当前结果 |
+|---|---|---|
+| Part 1A · StereoSGBM | [方法与复现](part1/classical_stereo/README.md) · [分析](part1/classical_stereo/ANALYSIS.md) | 15 场景，MAE 1.9743 px，覆盖率 75.98% |
+| Part 2A · UniDepthV2 | [方法与复现](part2/metric_depth/README.md) · [分析](part2/metric_depth/ANALYSIS.md) | CPU FP32 AbsRel 0.110923；H100 FP16 0.110800 |
+| GPU 分辨率与资源 | [运行说明](part2/metric_depth/gpu_experiments/README.md) · [实验报告](part2/metric_depth/results/nyu_gpu_resolution_v1/REPORT.md) | 四档开发验证选择 level 0；测试 infer 11.332 ms |
+| Part 3 第一轮 | [说明](part3/metric_scale_calibration/README.md) · [报告](part3/metric_scale_calibration/results/nyu_global_scale_v1/REPORT.md) | CPU 全局尺度：AbsRel 0.103204 |
+| Part 3 第二轮 | [说明](part3/round2_calibration_refinement/README.md) · [报告](part3/round2_calibration_refinement/results/round2_v1/REPORT.md) | CPU 组合：AbsRel 0.101071，但边缘 F1 退化 |
+| 11 项审查处理 | [处理报告](report/audit/README.md) | 补充统计、90 组双目消融、15 图完整置信诊断 |
 
-| 模块 | 说明 | 正式结果 |
-| --- | --- | --- |
-| [Part 1A：Classical Stereo](part1/classical_stereo/README.md) | 固定 StereoSGBM，Middlebury 15 对 trainingQ | MAE 1.9743 px；有效比例 75.98% |
-| [Part 2A：Single-Image Metric Depth](part2/metric_depth/README.md) | UniDepthV2 ViT-S，NYU 654 张测试，RGB-only，无测试尺度对齐 | AbsRel 0.110923；RMSE 0.393103 m；δ1 89.4488% |
+GPU 同设置全局校准后 AbsRel 0.103119。CPU/GPU 精度和软件环境不同，结果分别报告；不能混用旧第二轮参数或据不同设置做效率排名。11 项均有处理记录，不等于所有模型局限均被消除；组员同条件效率、镜面独立物理真值和全量 GPU 完整置信图尚未完成。
 
-结果讨论：[双目分析](part1/classical_stereo/ANALYSIS.md)、[单图深度分析](part2/metric_depth/ANALYSIS.md)。上传范围、目录结构及未上传内容见 [PUBLICATION.md](PUBLICATION.md)。两部分均为 CPU 实验；与其他硬件结果比较时须报告设置。
-
-## 模块目录与合并
+## 目录
 
 ```text
-part1/
-  classical_stereo/   # Part 1A，本分支：代码、文档、配置、结果
-  mono_baseline/      # Part 1B，来自 part1b-2b 分支
-part2/
-  metric_depth/      # Part 2A，本分支：代码、文档、配置、结果
-  video_depth/       # Part 2B，来自 part1b-2b 分支
+part1/classical_stereo/             # A 模块：源码、配置、原始 baseline 小型结果
+part2/metric_depth/                 # A 模块：源码、CPU baseline、GPU 工具与精简结果
+part3/metric_scale_calibration/     # 第一轮：全局尺度 + 应用
+part3/round2_calibration_refinement/# 第二轮：场景分离验证与受控消融
+report/audit/                      # 审查报告、补充脚本、统计及精选图
+scripts/                           # 精简发布包核查工具
+configs/                           # 本地路径模板
 ```
 
-上图为合并后的布局；本分支只包含两个 A 模块，B 模块仍在另一分支。运行命令前进入对应模块目录。A 模块的小型结果随模块保存，B 模块已有的根目录 results/ 布局保留。
+模块内的 `results/` 保存对应实验，跨模块审查只集中在 `report/audit/`，不在根目录重复堆放。现有 `data/` 和 `results/` 为原项目公共占位目录。B 分支合并时保留其 `part1/mono_baseline/`、`part2/video_depth/`，不移动或覆盖组员内容。
 
-## 成员与分工
+## 复现与验证
 
-| 成员 | Part 1 | Part 2 |
-| --- | --- | --- |
-| cxiang359@connect.hkuct-gz.edu.cn | Classical Stereo | Single-Image Metric Depth |
-| zhaojinghan06@gmail.com | Monocular Frame Baseline | Video Depth |
+按各模块 README 准备数据、固定版本权重和依赖，再运行对应脚本。仓库仅含精简结果：正式 CSV、冻结参数、校验记录、精选 PNG，不包含原始预测缓存。单元测试不需要 GPU 权重推理；完整独立重算需要数据和对应完整缓存。
 
-Part 3、评价协议、报告和最终 Demo 共同完成；通过分支与 Pull Request 交叉审核。
+```bash
+python scripts/verify_publication.py
+```
 
-## 项目任务
-
-- **Part 1 — Baseline**：使用 StereoBM/SGBM 计算视差、转换度量深度并分析左右一致性；使用 MiDaS/DPT 或 Depth Anything V2-Small 建立逐帧单目基线，分析闪烁和尺度漂移。
-- **Part 2 — Reproduction**：选择 UniDepthV2 或 Depth Pro 复现单图度量深度；使用 Video Depth Anything Small/Base，与逐帧 Depth Anything V2 比较时序稳定性。优先使用 Small 和 FP16。
-- **Part 3 — Exploration**：选择尺度校准、时序融合、边界细化等一个可测量方向，实现轻量改进、受控消融和失败案例分析，并完成点云、测距或深度感知应用。
-
-## 目录规划
-
-| 目录 | 用途 |
-| --- | --- |
-| `part1/` | 双目与逐帧单目基线代码 |
-| `part2/` | 单图度量深度与视频深度复现代码 |
-| `part3/` | 改进方法、消融与应用 Demo |
-| `configs/` | 运行参数、路径模板及方法配置 |
-| `data/` | 本机数据集与模型权重，不上传 GitHub |
-| `results/` | 小型指标表、精选图片与实验记录 |
-| `report/` | 报告源码、参考文献和展示材料 |
-
-空目录使用 `.gitkeep` 保留；加入实际文件后可移除占位文件。
-
-## Timeline
-
-| 日期 | 计划 |
-| --- | --- |
-| 11/3 19:00 | Literature Share |
-| 11/8 | 尽量完成 Part 1 |
-| 11/10 19:00 | 开会同步 Part 1 情况 |
-| 11/13 20:00 | 开会讨论 presentation video |
-| 11/15 | 完成 Part 2 |
-| 11/17 | 提交 presentation video |
-| 11/18、11/25 | 课堂进度展示，具体日期以课程排期为准 |
-| 12/11 23:59 | 最终 Canvas 提交，截止时间以课程通知为准 |
-
-## 数据与评价
-
-- **Middlebury Stereo v3**：quarter-resolution 数据及左视图真值，使用 15 对训练图和标定文件进行双目实验。
-- **NYU Depth V2**：使用 2.77 GB labeled MATLAB 数据、标准评估划分和 Depth Anything V2 metric-depth 评价协议。
-- **指定视频**：使用课程要求的 davis_rollercoaster.mp4；不要求额外自录视频。保存浮点深度，采用整段固定可视化范围。
-- **必需指标**：NYU 的 AbsRel、RMSE、δ1；双目的视差 MAE 与有效预测比例；推理时间和资源设置。视频定性比较为必需，时序误差、尺度漂移及边界精度为可选分析。
-
-比较方法时统一数据划分、预处理、输入分辨率、评价代码及视频帧。视频相对深度采用整段固定归一化，颜色不代表共享米制尺度；单图 metric 模型不做测试集尺度对齐。展示实际数据中出现的困难案例。
-
-## 环境与实验管理
-
-Part 1A / Part 2A 已完成，安装、数据准备、运行和核验命令见各模块 README。每个模块完整放在自己的子目录中；模块自身使用 `part1/classical_stereo/data/`、`part2/metric_depth/data/`、`part2/metric_depth/weights/` 与各自 `results/`；脚本以所在模块为根目录定位文件。两位成员的模块可在各自 Part 目录下并列合并。
-
-1. 克隆仓库：`git clone https://github.com/cxiang359/aiaa3201-monocular-metric-depth.git`。
-2. 按所选模型官方实现准备环境，记录 Python、依赖版本、GPU/CUDA、上游 commit 和 checkpoint。
-3. 复制 `configs/paths.example.yaml` 为 `configs/paths.local.yaml`，设置本机路径；数据放 `data/raw/`，权重放 `data/weights/`。
-4. 每次实验用唯一 run_id 关联代码版本、配置、数据划分、权重来源、完整命令、评价协议、指标与耗时/显存，记录在 `results/<run_id>.md`。
-5. 原始深度、视频与日志分别放 `results/raw/`、`results/videos/`、`results/logs/`，仅留本机；小型指标与精选图片可提交。
-
-不上传大型数据集、模型权重、凭据或结果压缩包。
-
-## 提交物
-
-- **报告**：CVPR LaTeX 格式，6–8 页（不含参考文献），camera-ready；包含引言、相关工作、方法、定量/定性实验、消融、失败案例与结论。摘要末尾注明公开 GitHub 链接，引用课程推荐论文、数据集、模型及外部代码。
-- **arXiv（可选）**：课程 PDF 将上传列为可选；若上传，在 Canvas 提交首页注明 arXiv ID，最终以课程通知为准。
-- **代码**：公开 GitHub 仓库，README 提供依赖、数据准备、权重来源、运行与评价命令及代表性结果。
-- **Depth Demo & Video**：提交必需片段的处理后视频及可运行或录制的应用 Demo，展示 RGB、预测深度和应用输出，打包为 `depth_results.zip`。
-- **进度展示**：4 分钟录像，介绍方法、实验与下一步计划；至少完成 Part 1，争取完成 Part 2。
+发布范围与结果来源见 [PUBLICATION.md](PUBLICATION.md)。数据集、权重、vendor、环境、完整 NPY/NPZ、视频、离线压缩包和内嵌图片 HTML 不进入 Git。许可与引用见 [Part 2A 参考文献](part2/metric_depth/REFERENCES.bib)。

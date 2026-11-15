@@ -1,0 +1,10 @@
+{
+  "checked_date": "2026-11-15",
+  "layout": "part1/classical_stereo; part2/metric_depth; part3; report/audit",
+  "compact_publication_check": "pass: syntax, links, CPU and GPU source hashes, six GPU metadata table aggregates, audit counts",
+  "unit_tests_passed": 33,
+  "unit_tests_skipped": 1,
+  "skip_reason": "Official NYU split file intentionally excluded from publication; data-dependent split test skipped in relocated package.",
+  "full_pixel_verification": "Historical complete-run verification records retained; not repeated against this compact package, which excludes raw arrays.",
+  "dependencies": "Used existing local Python dependencies via PYTHONPATH; no new model inference during publication checks."
+}

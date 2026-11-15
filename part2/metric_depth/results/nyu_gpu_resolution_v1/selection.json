@@ -1,0 +1,16 @@
+{
+  "status": "frozen",
+  "selected_level": "0",
+  "selected_by": "scene-held-out official-development AbsRel only",
+  "test_used_for_selection": false,
+  "created_utc": "2026-11-14T14:16:18.905729+00:00",
+  "config_sha256": "1308f34216b289daa9bebc0f52a21d776536c152329319ee5f09275f38c1e71c",
+  "source_sha256": "81aeda69011af786a0e364f6631ac57faf8ff49767b8d77bd98dfad89b9a21b9",
+  "scene_split_sha256": "71a7714ff58f1215fb5f5ffddf2d87f88eae3d8575c1501c84852f40e7a67844",
+  "development_run_sha256": {
+    "default": "2346ab8201e9d8aca67c26b16c41a0bb6f34e12603ff168b03920d1d16204c4e",
+    "0": "ef341081ed8d6fb3a79f8c01db4940c772f6c153359922d65442f477d369e7be",
+    "5": "f3f6b71ac22097aabe46dc2db74049447b23b23d55dc6f3d833d971959f6486f",
+    "9": "f73b529ac4db5b5fbea15014f3af04e95f0bd799be0814760b33360488ef7c2a"
+  }
+}

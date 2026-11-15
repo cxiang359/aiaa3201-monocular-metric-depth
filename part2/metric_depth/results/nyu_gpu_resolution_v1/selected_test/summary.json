@@ -1,0 +1,26 @@
+{
+  "all": {
+    "absrel": 0.1107997598813773,
+    "rmse_m": 0.392917857127297,
+    "delta1": 0.8947822126438548,
+    "inference_ms": 11.332091718017827,
+    "median_raw_pred_gt_ratio": 1.0336474343320168,
+    "boundary_band_absrel": 0.1576939641459848,
+    "non_boundary_absrel": 0.1060447030518853
+  },
+  "images_evaluated": 654,
+  "encoder_h": 434,
+  "encoder_w": 574,
+  "peak_gpu_allocated_mib": 453.78076171875,
+  "peak_gpu_reserved_mib": 532.0,
+  "signed_bias": {
+    "median_of_image_medians": 1.0369284331750623,
+    "above_1_1": 133,
+    "below_0_9": 61
+  },
+  "focal_scale_correlation": 0.5391686236449983,
+  "focal_correlation_note": "Descriptive correlation only, not evidence of focal error causing depth error; reference assumes RGB 480x640 calibration.",
+  "status": "complete",
+  "level": "0",
+  "split": "test"
+}

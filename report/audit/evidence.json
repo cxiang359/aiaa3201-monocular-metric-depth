@@ -1,0 +1,53 @@
+{
+  "stereo": {
+    "mae_valid_px": 1.9743271652354983,
+    "valid_fraction": 0.7598080079388916,
+    "course_bad2px_invalid_as_bad": 0.32910606933008724,
+    "quarter_bad0_5px_invalid_as_bad": 0.42692453851761963,
+    "nonocc_mae_valid_px": 1.5040369336311157,
+    "nonocc_valid_fraction": 0.8285380920431406,
+    "occ_valid_fraction": 0.28281156361078513,
+    "gt_pixels_in_search_band_fraction": 0.13541213231193058,
+    "gt_geometrically_out_of_view_fraction": 0.04599428686884659,
+    "note": "Equal-scene macro. Supplementary thresholds at native Q resolution; not official full-resolution Middlebury scores. Search band x<ndisp is algorithmic/conservative, not identical to GT correspondence out-of-view."
+  },
+  "nyu": {
+    "test": {
+      "images": 654,
+      "median_per_image_pred_gt_ratio": 1.0370515567099778,
+      "ratio_above_1_1_images": 133,
+      "ratio_below_0_9_images": 61,
+      "ratio_above_1_images": 441,
+      "ratio_below_1_images": 213,
+      "mean_boundary_band_absrel": 0.15779255478741894,
+      "mean_non_boundary_absrel": 0.1061693466842844,
+      "mean_boundary_band_fraction": 0.08300762782607983
+    },
+    "train": {
+      "images": 795,
+      "median_per_image_pred_gt_ratio": 1.0310022380321144,
+      "ratio_above_1_1_images": 181,
+      "ratio_below_0_9_images": 64,
+      "ratio_above_1_images": 525,
+      "ratio_below_1_images": 270,
+      "mean_boundary_band_absrel": 0.16224372545764654,
+      "mean_non_boundary_absrel": 0.1112699980089093,
+      "mean_boundary_band_fraction": 0.08663457158042595
+    },
+    "nyu88": {
+      "split": "test",
+      "matlab_id": 88,
+      "scene_type": "bookstore",
+      "median_raw_pred_gt_ratio": 1.6990455347694662,
+      "absrel": 0.6198235494304797,
+      "boundary_band_fraction": 0.17479040912139504,
+      "boundary_band_absrel": 0.876559046697511,
+      "non_boundary_absrel": 0.5654435433092341,
+      "raw_over_10m_pixels": 80488,
+      "raw_below_0_001m_pixels": 0,
+      "valid_gt_pixels": 238560
+    },
+    "boundary_definition": "GT adjacent ratio>1.05, mark both sides, dilate with 5x5 square (2px each direction), intersect course mask; descriptive only, no tuning/replacement of main evaluation."
+  },
+  "source": "Existing full raw predictions only; no inference or original result modification."
+}

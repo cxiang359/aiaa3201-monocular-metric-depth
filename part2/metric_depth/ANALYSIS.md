@@ -1,6 +1,17 @@
 # Part 2 单图度量深度：结果与讨论
 
-图片预览请打开 [ANALYSIS.html](ANALYSIS.md)。完整英文报告见 [REPORT.html](results/nyu_test_vits/REPORT.md)。
+## 2026-11-15 补充实验与审查处理
+
+下文保留原 CPU FP32 实验；新增结果见[11 项处理报告](../../report/audit/README.md)、[图文版](../../report/audit/README.md)和[HPC 报告](results/nyu_gpu_resolution_v1/REPORT.md)。
+
+- 四档各 795 张开发图的验证 AbsRel 为 default 0.130761、0 档 0.127464、5 档 0.136654、9 档 0.147982，支持继续采用 level 0，未使用测试集选择。
+- H100 CUDA FP16 下 654 图原始 AbsRel 0.110800、RMSE 0.392918 m、δ1 89.4782%；平均 infer 11.332 ms，峰值 allocated 453.781 MiB、reserved 532 MiB。计时排除输出回 CPU、读写和指标，不等于端到端延迟；不能据此与不同设置的组员模型排名。
+- 全量 GPU K、尺度和边界统计已经保存；15 张 CPU 诊断另保存完整 confidence/K/points，不能把小样本置信图描述成 GPU 全集结果。
+- GPU 测试 133 张整体中位比值 >1.1，61 张 <0.9；328 张边界带误差大于非边界的 1.5 倍，20 张在有效 GT 区域的 raw>10m 像素超过 1%。类别非互斥，属于现象描述，不能作为因果标签。
+- 图 469 新增 RGB 外观 ROI 与 raw sensor 对照：ROI AbsRel 0.2370、区域外 0.4626，不能把整图高误差主要归因于两块反射区域；raw 与 filled 并非独立物理真值，当前不能判定反射表面谁预测正确。
+- GPU 同设置全局倍率校准后 AbsRel 0.103119；旧 CPU 第二轮仍独立保留，并明确边缘 F1 退化，没有声称边界改善成功。
+
+本页可在 GitHub 直接查看图片；完整英文报告见 [REPORT.md](results/nyu_test_vits/REPORT.md)。
 
 ## 完成情况
 
@@ -71,7 +82,7 @@ RGB 中是书堆、书架、椅子、床和明亮窗户。预测保留了椅子�
 ## 文件入口
 
 - [运行与复现说明](README.md)
-- [完整图片内嵌报告](results/nyu_test_vits/REPORT.md)
+- [完整图文报告](results/nyu_test_vits/REPORT.md)
 - [654 张逐图指标](results/nyu_test_vits/metrics.csv)
 - [独立核验记录](results/nyu_test_vits/verification.json)
 - [9 项协议测试日志](logs/protocol_tests.txt)

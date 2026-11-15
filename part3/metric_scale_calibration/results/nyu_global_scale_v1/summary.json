@@ -1,0 +1,33 @@
+{
+  "status": "complete",
+  "images_evaluated": 654,
+  "scale": 0.9699299992923114,
+  "baseline": {
+    "absrel": 0.1109227069129996,
+    "rmse_m": 0.39310300469882536,
+    "delta1": 0.8944884969859935
+  },
+  "calibrated": {
+    "absrel": 0.1032038822197598,
+    "rmse_m": 0.3888341134061365,
+    "delta1": 0.8977986740524696
+  },
+  "changes": {
+    "absrel": -0.007718824693239798,
+    "rmse_m": -0.00426889129268887,
+    "delta1": 0.003310177066476072
+  },
+  "absrel_relative_reduction_percent": 6.958741729314208,
+  "absrel_improved_images": 403,
+  "absrel_worsened_images": 251,
+  "absrel_tied_images": 0,
+  "mean_multiply_ms": 0.2217195719252312,
+  "baseline_mean_inference_ms": 1119.3579747661981,
+  "device": "cpu",
+  "gpu_peak_memory_mb": null,
+  "calibration_sha256": "463afc82d5ce3f3432ee0e097ea8f4dff5ce7134a84f86af696f507ce19d03f0",
+  "baseline_run_sha256": "7e5c4bd3bdd0efa89221c1fa8a5ce8c74a985d14681f005863def8fa63a06f4a",
+  "configuration_sha256": "494f95771d3255552c45b1d0f277cba4614b179ba60d0e8c25c2e85b3740eab9",
+  "source_sha256": "0cc34740cbab69122bda004a7f7cd9de53a10e91316b6c45ea8fc90a2e2ef71b",
+  "timing_note": "CPU multiplication only; 5 repetitions per image after one warm-up; median then image average. Excludes validation, model, I/O, evaluation, report and Demo."
+}

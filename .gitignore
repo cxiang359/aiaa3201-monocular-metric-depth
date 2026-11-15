@@ -48,3 +48,11 @@ runs/
 /part2/metric_depth/results/*/samples/
 *.html
 *.partial
+
+# Exploration caches and full outputs
+**/cache/
+**/full_outputs/
+**/predictions/
+**/env/
+**/.tmp/
+/part2/metric_depth/gpu_experiments/results/

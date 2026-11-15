@@ -1,0 +1,37 @@
+{
+  "status": "complete",
+  "plan": "../PLAN.md",
+  "train_inference": "795/795 complete",
+  "paired_evaluation": "654/654 complete",
+  "known_answer_tests": "8 passed",
+  "independent_verification": {
+    "status": "pass",
+    "checked_utc": "2026-11-14T06:29:58.235179+00:00",
+    "train_images_checked": 795,
+    "test_images_checked": 654,
+    "scale_independently_recovered": 0.9699299992923114,
+    "decoded_pngs": 29,
+    "decoded_demo_frames": 150,
+    "verifier_sha256": "9df35fcc37262372062b854d24a1f2ba9ddff6d31bb1a63890b2b4c13a066f43",
+    "checks": [
+      "official IDs and disjointness",
+      "train-only estimator independently recomputed",
+      "raw prediction hashes",
+      "baseline independently reproduced",
+      "both metric sets independently recomputed",
+      "paired counts",
+      "frozen calibration hash",
+      "fixed-rule application pixels",
+      "PNG and recorded Demo decoding"
+    ]
+  },
+  "visual_review": [
+    "nyu_0088",
+    "nyu_0517",
+    "nyu_0777",
+    "paired_changes",
+    "development_scales",
+    "nyu_0001_demo"
+  ],
+  "github_updated": false
+}

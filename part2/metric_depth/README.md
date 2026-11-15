@@ -1,5 +1,7 @@
 # Part 2A：Single-Image Metric Depth
 
+2026-11-15 更新：分辨率/GPU 与 11 项审查证据已整理，见[审查补充](../../report/audit/README.md)。原 CPU baseline 与新增实验分开保存。
+
 使用官方 UniDepthV2 ViT-S，仅输入 RGB，在 NYU Depth V2 官方 654 张测试图上评价未经尺度对齐的米制深度。没有训练或微调，不传真值相机内参或深度。视频深度属于另一成员的 `part1b-2b` 分支。
 
 ## 正式结果
