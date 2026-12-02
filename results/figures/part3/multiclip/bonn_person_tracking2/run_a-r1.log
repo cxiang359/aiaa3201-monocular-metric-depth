@@ -1,0 +1,76 @@
+{
+  "A1-r1": {
+    "grid": [
+      1,
+      1
+    ],
+    "lam_s": 0.0,
+    "lam_t": 1.0,
+    "solve_s": 20.96630835533142,
+    "fit_shift": true,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.8463945388793945,
+      1.1395535469055176
+    ],
+    "per_frame_mean_scale_pct": 6.630047410726547,
+    "beta_mean_abs": 0.0741099938750267,
+    "structure_err_mean": 1.1580365566720014e-08,
+    "same_frame_edge_f1_mean": 0.7974873566239754,
+    "flow_s": 34.40246558189392,
+    "pairs_s": 3.0866036415100098,
+    "n_pairs_px": 856000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out results/raw/clips/bonn_person_tracking2 --out results/figures/part3/multiclip/bonn_person_tracking2 --suffix=-r1"
+  },
+  "A2-r1": {
+    "grid": [
+      6,
+      10
+    ],
+    "lam_s": 1.0,
+    "lam_t": 1.0,
+    "solve_s": 11.083836793899536,
+    "fit_shift": true,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.8045106530189514,
+      1.3019548654556274
+    ],
+    "per_frame_mean_scale_pct": 5.478326231241226,
+    "beta_mean_abs": 0.061155352741479874,
+    "structure_err_mean": 0.010349718313037782,
+    "same_frame_edge_f1_mean": 0.8251955546972977,
+    "flow_s": 34.40246558189392,
+    "pairs_s": 3.0866036415100098,
+    "n_pairs_px": 856000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out results/raw/clips/bonn_person_tracking2 --out results/figures/part3/multiclip/bonn_person_tracking2 --suffix=-r1"
+  },
+  "A3-r1": {
+    "base": "A2",
+    "w_max": 0.5,
+    "fuse_s": 6.901188373565674,
+    "mean_weight_fwd": 0.3601367328008381,
+    "mean_weight_bwd": 0.36033072247417697,
+    "structure_err_mean": 0.01078371795319705,
+    "same_frame_edge_f1_mean": 0.8173304241353716,
+    "flow_s": 34.40246558189392,
+    "pairs_s": 3.0866036415100098,
+    "n_pairs_px": 856000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out results/raw/clips/bonn_person_tracking2 --out results/figures/part3/multiclip/bonn_person_tracking2 --suffix=-r1"
+  }
+}

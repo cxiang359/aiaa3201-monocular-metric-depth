@@ -1,0 +1,28 @@
+{
+ "seq": "rgbd_bonn_crowd2",
+ "frames": 110,
+ "k1": {
+  "pairs": 109,
+  "pixel_corr": -0.036275194856760735,
+  "pixel_mae_expansion": 0.03316175565123558,
+  "pixel_mae_zero": 0.011066136881709099,
+  "frame_corr": 0.39390189765065153,
+  "frame_mae_expansion_pct": 0.17643523216247559,
+  "frame_mae_zero_pct": 0.17566947638988495,
+  "frame_gt_std_pct": 0.2966550290584564
+ },
+ "k5": {
+  "pairs": 105,
+  "pixel_corr": 0.012040804299621611,
+  "pixel_mae_expansion": 0.09014511108398438,
+  "pixel_mae_zero": 0.06088713929057121,
+  "frame_corr": 0.4289600770774245,
+  "frame_mae_expansion_pct": 0.9772218465805054,
+  "frame_mae_zero_pct": 0.9789084196090698,
+  "frame_gt_std_pct": 1.1402149200439453
+ },
+ "camera": {
+  "mean_speed_m_s": 0.08416689058853133,
+  "mean_frame_to_frame_velocity_change_rel": 0.20813107332969374
+ }
+}

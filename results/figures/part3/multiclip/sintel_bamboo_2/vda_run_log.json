@@ -1,0 +1,30 @@
+{
+  "run_id": "mc_sintel_bamboo_2_vda",
+  "part": "2b",
+  "method": "Video Depth Anything-vits (offline, relative)",
+  "output": "relative depth, one scale/shift for the whole clip",
+  "repo_commit": "unknown",
+  "upstream_commit": "4f5ae23",
+  "checkpoint": "data/weights/video_depth_anything_vits.pth",
+  "frames": "results/raw/clips/sintel_bamboo_2/frames.npz",
+  "num_frames": 50,
+  "frame_hw": [
+    272,
+    640
+  ],
+  "input_size": 518,
+  "precision": "fp16 (autocast)",
+  "latency_ms_per_frame": 57.1246600151062,
+  "latency_note": "whole clip through infer_video_depth (windows, stitching, resize back) / num_frames, after warm-up",
+  "total_seconds": 2.85623300075531,
+  "peak_gpu_mem_mb": 2078.080078125,
+  "gpu": "NVIDIA RTX A6000",
+  "torch": "2.1.1+cu121",
+  "cuda": "12.1",
+  "python": "3.10.22",
+  "command": "part2/video_depth/run_vda.py --frames results/raw/clips/sintel_bamboo_2/frames.npz --meta results/raw/clips/sintel_bamboo_2/meta.json --out_dir results/raw/clips/sintel_bamboo_2/vda --run_id mc_sintel_bamboo_2_vda",
+  "depth_range": [
+    0.0,
+    10.390625
+  ]
+}

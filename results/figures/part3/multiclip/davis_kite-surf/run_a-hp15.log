@@ -1,0 +1,76 @@
+{
+  "A1-hp15": {
+    "grid": [
+      1,
+      1
+    ],
+    "lam_s": 0.0,
+    "lam_t": 1.0,
+    "solve_s": 14.976245403289795,
+    "fit_shift": false,
+    "hp_window": 15,
+    "scale_field_range": [
+      0.9654716849327087,
+      1.0410490036010742
+    ],
+    "per_frame_mean_scale_pct": 0.90584522113204,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 1.0187532928048857e-08,
+    "same_frame_edge_f1_mean": 0.9999999999995001,
+    "flow_s": 0.8080589771270752,
+    "pairs_s": 1.6174254417419434,
+    "n_pairs_px": 376000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --hp_window 15 --raw_out results/raw/clips/davis_kite-surf --out results/figures/part3/multiclip/davis_kite-surf --suffix=-hp15"
+  },
+  "A2-hp15": {
+    "grid": [
+      6,
+      10
+    ],
+    "lam_s": 1.0,
+    "lam_t": 1.0,
+    "solve_s": 5.474902868270874,
+    "fit_shift": false,
+    "hp_window": 15,
+    "scale_field_range": [
+      0.930108368396759,
+      1.0634469985961914
+    ],
+    "per_frame_mean_scale_pct": 0.8277295157313347,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 0.002713535529453638,
+    "same_frame_edge_f1_mean": 0.9998770508535716,
+    "flow_s": 0.8080589771270752,
+    "pairs_s": 1.6174254417419434,
+    "n_pairs_px": 376000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --hp_window 15 --raw_out results/raw/clips/davis_kite-surf --out results/figures/part3/multiclip/davis_kite-surf --suffix=-hp15"
+  },
+  "A3-hp15": {
+    "base": "A2",
+    "w_max": 0.5,
+    "fuse_s": 1.4062778949737549,
+    "mean_weight_fwd": 0.310533165323491,
+    "mean_weight_bwd": 0.31021683495871877,
+    "structure_err_mean": 0.0028632551813904897,
+    "same_frame_edge_f1_mean": 0.9859747494532616,
+    "flow_s": 0.8080589771270752,
+    "pairs_s": 1.6174254417419434,
+    "n_pairs_px": 376000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --hp_window 15 --raw_out results/raw/clips/davis_kite-surf --out results/figures/part3/multiclip/davis_kite-surf --suffix=-hp15"
+  }
+}

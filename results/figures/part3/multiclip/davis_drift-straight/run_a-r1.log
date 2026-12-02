@@ -1,0 +1,76 @@
+{
+  "A1-r1": {
+    "grid": [
+      1,
+      1
+    ],
+    "lam_s": 0.0,
+    "lam_t": 1.0,
+    "solve_s": 17.452930212020874,
+    "fit_shift": true,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.7313674688339233,
+      1.2950040102005005
+    ],
+    "per_frame_mean_scale_pct": 14.417906105518341,
+    "beta_mean_abs": 0.10475043207406998,
+    "structure_err_mean": 1.3952367227515686e-08,
+    "same_frame_edge_f1_mean": 0.6147096375607294,
+    "flow_s": 13.370435953140259,
+    "pairs_s": 1.6942801475524902,
+    "n_pairs_px": 374551,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out results/raw/clips/davis_drift-straight --out results/figures/part3/multiclip/davis_drift-straight --suffix=-r1"
+  },
+  "A2-r1": {
+    "grid": [
+      6,
+      10
+    ],
+    "lam_s": 1.0,
+    "lam_t": 1.0,
+    "solve_s": 7.153852701187134,
+    "fit_shift": true,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.7265098690986633,
+      1.58439302444458
+    ],
+    "per_frame_mean_scale_pct": 7.165198028087616,
+    "beta_mean_abs": 0.04747913405299187,
+    "structure_err_mean": 0.03767441337701636,
+    "same_frame_edge_f1_mean": 0.7622608125170092,
+    "flow_s": 13.370435953140259,
+    "pairs_s": 1.6942801475524902,
+    "n_pairs_px": 374551,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out results/raw/clips/davis_drift-straight --out results/figures/part3/multiclip/davis_drift-straight --suffix=-r1"
+  },
+  "A3-r1": {
+    "base": "A2",
+    "w_max": 0.5,
+    "fuse_s": 1.5943620204925537,
+    "mean_weight_fwd": 0.2569786666569357,
+    "mean_weight_bwd": 0.25520596148598257,
+    "structure_err_mean": 0.03770276863641994,
+    "same_frame_edge_f1_mean": 0.7539340148150333,
+    "flow_s": 13.370435953140259,
+    "pairs_s": 1.6942801475524902,
+    "n_pairs_px": 374551,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out results/raw/clips/davis_drift-straight --out results/figures/part3/multiclip/davis_drift-straight --suffix=-r1"
+  }
+}

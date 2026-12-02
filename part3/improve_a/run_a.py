@@ -4,6 +4,14 @@
   A2  low-frequency scale field           y_t = exp(up(G_t))(x) d_t(x) + b_t      (gh x gw grid)
   A3  A2 + bidirectional, confidence-weighted flow fusion
 
+Round 2 options (2026-12):
+  --no_shift      fit the scale field only (b_t = 0). The shift was added to the whole frame, sky included,
+                  which caused sky stripes and lowered the inter-frame edge F1.
+  --hp_window W   keep only the temporally high-pass part of the correction: G minus its centred W-frame
+                  moving average. The flow objective "values stay constant along the flow" also removes real,
+                  slow depth change (camera approaching); with W the correction only removes changes faster
+                  than ~W frames. Check with ramp_check.py.
+
 A1/A2 are solved jointly over the clip (L1 on flow correspondences t -> t+k, k in --ks, plus
 spatial / temporal smoothness of G), Adam on GPU. Gauge: the time mean of every grid cell of G is 0
 and the time mean of b is 0, so the correction removes only fluctuations and keeps the clip-level
@@ -70,7 +78,7 @@ def bilinear_index(p, t, gh, gw, h, w):
 
 
 # ----------------------------------------------------------------------------- A1 / A2 solver
-def solve_field(pairs, n, h, w, gh, gw, lam_s, lam_t, steps, lr, dev):
+def solve_field(pairs, n, h, w, gh, gw, lam_s, lam_t, steps, lr, dev, fit_shift=True):
     I0, W0 = bilinear_index(pairs["p0"], pairs["t0"], gh, gw, h, w)
     I1, W1 = bilinear_index(pairs["p1"], pairs["t1"], gh, gw, h, w)
     tt = lambda x, dt=torch.float32: torch.as_tensor(x, dtype=dt, device=dev)  # noqa: E731
@@ -78,8 +86,8 @@ def solve_field(pairs, n, h, w, gh, gw, lam_s, lam_t, steps, lr, dev):
     a, b = tt(pairs["a"]), tt(pairs["b"])
     t0, t1 = tt(pairs["t0"], torch.long), tt(pairs["t1"], torch.long)
     G = torch.zeros(n, gh, gw, device=dev, requires_grad=True)
-    beta = torch.zeros(n, device=dev, requires_grad=True)
-    opt = torch.optim.Adam([G, beta], lr=lr)
+    beta = torch.zeros(n, device=dev, requires_grad=fit_shift)
+    opt = torch.optim.Adam([G, beta] if fit_shift else [G], lr=lr)
     hist = []
     for it in range(steps):
         Gf = G.reshape(-1)
@@ -103,6 +111,21 @@ def solve_field(pairs, n, h, w, gh, gw, lam_s, lam_t, steps, lr, dev):
         if it % 100 == 0 or it == steps - 1:
             hist.append([it, float(data), float(reg)])
     return G.detach(), beta.detach(), hist
+
+
+def moving_average(x, W):
+    """Centred moving average over W frames along axis 0, edge-replicated (scipy uniform_filter1d 'nearest')."""
+    a = W // 2
+    pad = torch.cat([x[:1].repeat_interleave(a, 0), x, x[-1:].repeat_interleave(W - 1 - a, 0)], 0)
+    c = torch.cat([torch.zeros_like(pad[:1]), pad.cumsum(0)], 0)
+    return (c[W:] - c[:-W]) / W
+
+
+def highpass(G, beta, W):
+    """Keep only corrections faster than ~W frames (W <= 1: unchanged)."""
+    if W <= 1:
+        return G, beta
+    return G - moving_average(G, W), beta - moving_average(beta, W)
 
 
 def apply_field(u, G, beta, dev):
@@ -171,6 +194,8 @@ def main():
     p.add_argument("--steps", type=int, default=1500)
     p.add_argument("--lr", type=float, default=0.01)
     p.add_argument("--w_max", type=float, default=0.5)
+    p.add_argument("--no_shift", action="store_true", help="scale field only, b_t = 0")
+    p.add_argument("--hp_window", type=int, default=0, help="temporal high-pass window W in frames (0 = off)")
     p.add_argument("--fg", type=float, default=0.05)
     p.add_argument("--raw_out", default="results/raw")
     p.add_argument("--out", default="results/figures/part3/improve_a")
@@ -200,12 +225,15 @@ def main():
     out_y, logs = {}, {}
     for name, (gh, gw), lam_s in [("A1", (1, 1), 0.0), ("A2", tuple(args.grid), args.lam_s)]:
         t0 = time.time()
-        G, beta, hist = solve_field(pairs, n, h, w, gh, gw, lam_s, args.lam_t, args.steps, args.lr, dev)
+        G, beta, hist = solve_field(pairs, n, h, w, gh, gw, lam_s, args.lam_t, args.steps, args.lr, dev,
+                                    fit_shift=not args.no_shift)
+        G, beta = highpass(G, beta, args.hp_window)
         y, S = apply_field(u, G, beta, dev)
         if dev == "cuda":
             torch.cuda.synchronize()
         out_y[name] = y
         logs[name] = {"grid": [gh, gw], "lam_s": lam_s, "lam_t": args.lam_t, "solve_s": time.time() - t0,
+                      "fit_shift": not args.no_shift, "hp_window": args.hp_window,
                       "loss_hist": hist, "scale_field_range": [float(S.min()), float(S.max())],
                       "per_frame_mean_scale_pct": float(100 * np.mean(np.abs(np.expm1(G.mean((1, 2)).cpu().numpy())))),
                       "beta_mean_abs": float(beta.abs().mean())}
@@ -231,12 +259,13 @@ def main():
             (f"A3{sf} = A2 + fusion", out_y["A3" + sf]), ("VDA-S (reference)", (vda - vlo) / (vhi - vlo))]
     fig, ax = plt.subplots(2, len(cols), figsize=(4 * len(cols), 6.5),
                            gridspec_kw={"height_ratios": [1, 1.2]})
+    fi, row = min(43, n - 1), min(180, h - 1)  # frame 43 / row 180 on the required clip
     for j, (title, v) in enumerate(cols):
-        ax[0, j].imshow(np.clip(v[43], 0, 1), cmap="inferno", vmin=0, vmax=1)
-        ax[0, j].axhline(180, color="c", lw=0.6)
-        ax[0, j].set_title(f"{title}\nframe 43", fontsize=9)
-        ax[1, j].imshow(np.clip(v[:, 180, :], 0, 1), cmap="inferno", vmin=0, vmax=1, aspect="auto")
-        ax[1, j].set_title("x-t slice of row 180 (time goes down)", fontsize=8)
+        ax[0, j].imshow(np.clip(v[fi], 0, 1), cmap="inferno", vmin=0, vmax=1)
+        ax[0, j].axhline(row, color="c", lw=0.6)
+        ax[0, j].set_title(f"{title}\nframe {fi}", fontsize=9)
+        ax[1, j].imshow(np.clip(v[:, row, :], 0, 1), cmap="inferno", vmin=0, vmax=1, aspect="auto")
+        ax[1, j].set_title(f"x-t slice of row {row} (time goes down)", fontsize=8)
         ax[1, j].set_xlabel("x")
         ax[0, j].set_xticks([]), ax[0, j].set_yticks([])
     ax[1, 0].set_ylabel("frame")

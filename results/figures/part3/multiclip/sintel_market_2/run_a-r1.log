@@ -1,0 +1,76 @@
+{
+  "A1-r1": {
+    "grid": [
+      1,
+      1
+    ],
+    "lam_s": 0.0,
+    "lam_t": 1.0,
+    "solve_s": 17.205283164978027,
+    "fit_shift": true,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.8012368679046631,
+      1.2241289615631104
+    ],
+    "per_frame_mean_scale_pct": 15.989087522029877,
+    "beta_mean_abs": 0.0807383731007576,
+    "structure_err_mean": 1.0380764231956176e-08,
+    "same_frame_edge_f1_mean": 0.8648728597718803,
+    "flow_s": 6.784143447875977,
+    "pairs_s": 1.1871724128723145,
+    "n_pairs_px": 376000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out results/raw/clips/sintel_market_2 --out results/figures/part3/multiclip/sintel_market_2 --suffix=-r1"
+  },
+  "A2-r1": {
+    "grid": [
+      6,
+      10
+    ],
+    "lam_s": 1.0,
+    "lam_t": 1.0,
+    "solve_s": 5.969768047332764,
+    "fit_shift": true,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.7616135478019714,
+      1.3356202840805054
+    ],
+    "per_frame_mean_scale_pct": 8.687499910593033,
+    "beta_mean_abs": 0.05919232219457626,
+    "structure_err_mean": 0.017044057308189243,
+    "same_frame_edge_f1_mean": 0.9039133065251502,
+    "flow_s": 6.784143447875977,
+    "pairs_s": 1.1871724128723145,
+    "n_pairs_px": 376000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out results/raw/clips/sintel_market_2 --out results/figures/part3/multiclip/sintel_market_2 --suffix=-r1"
+  },
+  "A3-r1": {
+    "base": "A2",
+    "w_max": 0.5,
+    "fuse_s": 1.2610890865325928,
+    "mean_weight_fwd": 0.37394706205445893,
+    "mean_weight_bwd": 0.37457412663771184,
+    "structure_err_mean": 0.01727402947330022,
+    "same_frame_edge_f1_mean": 0.8999858083042837,
+    "flow_s": 6.784143447875977,
+    "pairs_s": 1.1871724128723145,
+    "n_pairs_px": 376000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out results/raw/clips/sintel_market_2 --out results/figures/part3/multiclip/sintel_market_2 --suffix=-r1"
+  }
+}

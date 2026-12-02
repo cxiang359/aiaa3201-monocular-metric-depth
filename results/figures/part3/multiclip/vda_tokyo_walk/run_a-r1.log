@@ -1,0 +1,76 @@
+{
+  "A1-r1": {
+    "grid": [
+      1,
+      1
+    ],
+    "lam_s": 0.0,
+    "lam_t": 1.0,
+    "solve_s": 21.069568872451782,
+    "fit_shift": true,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.6798517107963562,
+      1.4301873445510864
+    ],
+    "per_frame_mean_scale_pct": 18.79343092441559,
+    "beta_mean_abs": 0.023942483589053154,
+    "structure_err_mean": 1.0510963835639006e-08,
+    "same_frame_edge_f1_mean": 0.9273874019898394,
+    "flow_s": 27.651881456375122,
+    "pairs_s": 3.4607174396514893,
+    "n_pairs_px": 856000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out results/raw/clips/vda_tokyo_walk --out results/figures/part3/multiclip/vda_tokyo_walk --suffix=-r1"
+  },
+  "A2-r1": {
+    "grid": [
+      6,
+      10
+    ],
+    "lam_s": 1.0,
+    "lam_t": 1.0,
+    "solve_s": 9.737741470336914,
+    "fit_shift": true,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.6464836597442627,
+      1.6544378995895386
+    ],
+    "per_frame_mean_scale_pct": 18.83014142513275,
+    "beta_mean_abs": 0.025573555380105972,
+    "structure_err_mean": 0.004226397637924232,
+    "same_frame_edge_f1_mean": 0.9209361639666,
+    "flow_s": 27.651881456375122,
+    "pairs_s": 3.4607174396514893,
+    "n_pairs_px": 856000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out results/raw/clips/vda_tokyo_walk --out results/figures/part3/multiclip/vda_tokyo_walk --suffix=-r1"
+  },
+  "A3-r1": {
+    "base": "A2",
+    "w_max": 0.5,
+    "fuse_s": 2.459799289703369,
+    "mean_weight_fwd": 0.41849100453044297,
+    "mean_weight_bwd": 0.4212729693005938,
+    "structure_err_mean": 0.004423176876830425,
+    "same_frame_edge_f1_mean": 0.9120167383064215,
+    "flow_s": 27.651881456375122,
+    "pairs_s": 3.4607174396514893,
+    "n_pairs_px": 856000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out results/raw/clips/vda_tokyo_walk --out results/figures/part3/multiclip/vda_tokyo_walk --suffix=-r1"
+  }
+}

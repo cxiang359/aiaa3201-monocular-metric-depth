@@ -1,0 +1,65 @@
+fatal: not a git repository (or any of the parent directories): .git
+{
+  "run_id": "mc_sintel_shaman_3_da2",
+  "part": "1b",
+  "method": "Depth Anything V2-vits (frame-wise)",
+  "output": "relative depth (affine-invariant inverse depth, larger = nearer)",
+  "repo_commit": "unknown",
+  "upstream_commit": "a561b84",
+  "checkpoint": "data/weights/depth_anything_v2_vits.pth",
+  "frames": "results/raw/clips/sintel_shaman_3/frames.npz",
+  "num_frames": 50,
+  "frame_hw": [
+    272,
+    640
+  ],
+  "input_size": 518,
+  "precision": "fp32",
+  "latency_ms_mean": 86.82772787287831,
+  "latency_ms_std": 1.1009599967245531,
+  "latency_note": "per frame, model forward incl. resize, after warm-up, cuda-synchronized",
+  "peak_gpu_mem_mb": 421.08935546875,
+  "gpu": "NVIDIA RTX A6000",
+  "torch": "2.1.1+cu121",
+  "cuda": "12.1",
+  "python": "3.10.22",
+  "command": "part1/mono_baseline/run_da2_framewise.py --frames results/raw/clips/sintel_shaman_3/frames.npz --out_dir results/raw/clips/sintel_shaman_3/da2 --run_id mc_sintel_shaman_3_da2",
+  "depth_range": [
+    0.016104452311992645,
+    7.873977184295654
+  ]
+}
+  0%|          | 0/2 [00:00<?, ?it/s] 50%|█████     | 1/2 [00:01<00:01,  1.98s/it]100%|██████████| 2/2 [00:03<00:00,  1.45s/it]100%|██████████| 2/2 [00:03<00:00,  1.53s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:01<00:02,  1.05s/it] 67%|██████▋   | 2/3 [00:02<00:01,  1.05s/it]100%|██████████| 3/3 [00:03<00:00,  1.05s/it]100%|██████████| 3/3 [00:03<00:00,  1.05s/it]
+fatal: not a git repository (or any of the parent directories): .git
+{
+  "run_id": "mc_sintel_shaman_3_vda",
+  "part": "2b",
+  "method": "Video Depth Anything-vits (offline, relative)",
+  "output": "relative depth, one scale/shift for the whole clip",
+  "repo_commit": "unknown",
+  "upstream_commit": "4f5ae23",
+  "checkpoint": "data/weights/video_depth_anything_vits.pth",
+  "frames": "results/raw/clips/sintel_shaman_3/frames.npz",
+  "num_frames": 50,
+  "frame_hw": [
+    272,
+    640
+  ],
+  "input_size": 518,
+  "precision": "fp16 (autocast)",
+  "latency_ms_per_frame": 69.6658437140286,
+  "latency_note": "whole clip through infer_video_depth (windows, stitching, resize back) / num_frames, after warm-up",
+  "total_seconds": 3.48329218570143,
+  "peak_gpu_mem_mb": 2078.080078125,
+  "gpu": "NVIDIA RTX A6000",
+  "torch": "2.1.1+cu121",
+  "cuda": "12.1",
+  "python": "3.10.22",
+  "command": "part2/video_depth/run_vda.py --frames results/raw/clips/sintel_shaman_3/frames.npz --meta results/raw/clips/sintel_shaman_3/meta.json --out_dir results/raw/clips/sintel_shaman_3/vda --run_id mc_sintel_shaman_3_vda",
+  "depth_range": [
+    0.6250302791595459,
+    17.958332061767578
+  ]
+}
+CLIP_DONE sintel_shaman_3

@@ -1,0 +1,28 @@
+{
+ "seq": "rgbd_bonn_person_tracking2",
+ "frames": 110,
+ "k1": {
+  "pairs": 109,
+  "pixel_corr": 0.006499854177294985,
+  "pixel_mae_expansion": 0.025629285722970963,
+  "pixel_mae_zero": 0.007157818414270878,
+  "frame_corr": -0.06838158748903402,
+  "frame_mae_expansion_pct": 0.006432241760194302,
+  "frame_mae_zero_pct": 0.004190520849078894,
+  "frame_gt_std_pct": 0.04354916512966156
+ },
+ "k5": {
+  "pairs": 105,
+  "pixel_corr": 0.01884562422715359,
+  "pixel_mae_expansion": 0.05722419545054436,
+  "pixel_mae_zero": 0.020872125402092934,
+  "frame_corr": -0.23343746176589733,
+  "frame_mae_expansion_pct": 0.6374890804290771,
+  "frame_mae_zero_pct": 0.6363367438316345,
+  "frame_gt_std_pct": 0.743705689907074
+ },
+ "camera": {
+  "mean_speed_m_s": 0.12189670872998619,
+  "mean_frame_to_frame_velocity_change_rel": 0.2242885959657748
+ }
+}

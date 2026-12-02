@@ -1,0 +1,76 @@
+{
+  "A1-so": {
+    "grid": [
+      1,
+      1
+    ],
+    "lam_s": 0.0,
+    "lam_t": 1.0,
+    "solve_s": 17.761892318725586,
+    "fit_shift": false,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.5828695893287659,
+      1.3156489133834839
+    ],
+    "per_frame_mean_scale_pct": 18.856877088546753,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 7.384057070044802e-09,
+    "same_frame_edge_f1_mean": 0.9999999999994997,
+    "flow_s": 2.483592987060547,
+    "pairs_s": 5.210846424102783,
+    "n_pairs_px": 856000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --raw_out results/raw/clips/bonn_crowd2 --out results/figures/part3/multiclip/bonn_crowd2 --suffix=-so"
+  },
+  "A2-so": {
+    "grid": [
+      6,
+      10
+    ],
+    "lam_s": 1.0,
+    "lam_t": 1.0,
+    "solve_s": 6.698825836181641,
+    "fit_shift": false,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.4606632590293884,
+      1.4656274318695068
+    ],
+    "per_frame_mean_scale_pct": 15.151920914649963,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 0.016781311940587212,
+    "same_frame_edge_f1_mean": 0.9999322246088485,
+    "flow_s": 2.483592987060547,
+    "pairs_s": 5.210846424102783,
+    "n_pairs_px": 856000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --raw_out results/raw/clips/bonn_crowd2 --out results/figures/part3/multiclip/bonn_crowd2 --suffix=-so"
+  },
+  "A3-so": {
+    "base": "A2",
+    "w_max": 0.5,
+    "fuse_s": 6.686237335205078,
+    "mean_weight_fwd": 0.33100336947298925,
+    "mean_weight_bwd": 0.3306307165174309,
+    "structure_err_mean": 0.016963643474326443,
+    "same_frame_edge_f1_mean": 0.9770592843965319,
+    "flow_s": 2.483592987060547,
+    "pairs_s": 5.210846424102783,
+    "n_pairs_px": 856000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --raw_out results/raw/clips/bonn_crowd2 --out results/figures/part3/multiclip/bonn_crowd2 --suffix=-so"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "A1-r1": {
+    "grid": [
+      1,
+      1
+    ],
+    "lam_s": 0.0,
+    "lam_t": 1.0,
+    "solve_s": 20.15108370780945,
+    "fit_shift": true,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.535218358039856,
+      1.462391972541809
+    ],
+    "per_frame_mean_scale_pct": 20.818649232387543,
+    "beta_mean_abs": 0.021964583545923233,
+    "structure_err_mean": 1.0431209812564708e-08,
+    "same_frame_edge_f1_mean": 0.9675042836299445,
+    "flow_s": 26.42835783958435,
+    "pairs_s": 3.4470901489257812,
+    "n_pairs_px": 776000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out results/raw/clips/davis_parkour --out results/figures/part3/multiclip/davis_parkour --suffix=-r1"
+  },
+  "A2-r1": {
+    "grid": [
+      6,
+      10
+    ],
+    "lam_s": 1.0,
+    "lam_t": 1.0,
+    "solve_s": 9.145472526550293,
+    "fit_shift": true,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.4529303014278412,
+      1.848745346069336
+    ],
+    "per_frame_mean_scale_pct": 22.27455973625183,
+    "beta_mean_abs": 0.014959847554564476,
+    "structure_err_mean": 0.020412752997951714,
+    "same_frame_edge_f1_mean": 0.9802721825196723,
+    "flow_s": 26.42835783958435,
+    "pairs_s": 3.4470901489257812,
+    "n_pairs_px": 776000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out results/raw/clips/davis_parkour --out results/figures/part3/multiclip/davis_parkour --suffix=-r1"
+  },
+  "A3-r1": {
+    "base": "A2",
+    "w_max": 0.5,
+    "fuse_s": 2.8586442470550537,
+    "mean_weight_fwd": 0.31772308759015017,
+    "mean_weight_bwd": 0.3184352149867048,
+    "structure_err_mean": 0.02052115412927845,
+    "same_frame_edge_f1_mean": 0.9709901353368566,
+    "flow_s": 26.42835783958435,
+    "pairs_s": 3.4470901489257812,
+    "n_pairs_px": 776000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out results/raw/clips/davis_parkour --out results/figures/part3/multiclip/davis_parkour --suffix=-r1"
+  }
+}

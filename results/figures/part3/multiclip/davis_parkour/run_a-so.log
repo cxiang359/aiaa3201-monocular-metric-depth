@@ -1,0 +1,76 @@
+{
+  "A1-so": {
+    "grid": [
+      1,
+      1
+    ],
+    "lam_s": 0.0,
+    "lam_t": 1.0,
+    "solve_s": 17.237064361572266,
+    "fit_shift": false,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.5623710751533508,
+      1.4376873970031738
+    ],
+    "per_frame_mean_scale_pct": 18.21654886007309,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 7.902456219380455e-09,
+    "same_frame_edge_f1_mean": 0.9999999999994997,
+    "flow_s": 1.531625509262085,
+    "pairs_s": 2.865448236465454,
+    "n_pairs_px": 776000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --raw_out results/raw/clips/davis_parkour --out results/figures/part3/multiclip/davis_parkour --suffix=-so"
+  },
+  "A2-so": {
+    "grid": [
+      6,
+      10
+    ],
+    "lam_s": 1.0,
+    "lam_t": 1.0,
+    "solve_s": 5.950806140899658,
+    "fit_shift": false,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.5070990324020386,
+      1.7180265188217163
+    ],
+    "per_frame_mean_scale_pct": 17.97349750995636,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 0.01738590783563579,
+    "same_frame_edge_f1_mean": 0.9998557305805975,
+    "flow_s": 1.531625509262085,
+    "pairs_s": 2.865448236465454,
+    "n_pairs_px": 776000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --raw_out results/raw/clips/davis_parkour --out results/figures/part3/multiclip/davis_parkour --suffix=-so"
+  },
+  "A3-so": {
+    "base": "A2",
+    "w_max": 0.5,
+    "fuse_s": 2.681110143661499,
+    "mean_weight_fwd": 0.318912105427848,
+    "mean_weight_bwd": 0.3196244113373034,
+    "structure_err_mean": 0.01750266061463256,
+    "same_frame_edge_f1_mean": 0.9889830240630562,
+    "flow_s": 1.531625509262085,
+    "pairs_s": 2.865448236465454,
+    "n_pairs_px": 776000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --raw_out results/raw/clips/davis_parkour --out results/figures/part3/multiclip/davis_parkour --suffix=-so"
+  }
+}

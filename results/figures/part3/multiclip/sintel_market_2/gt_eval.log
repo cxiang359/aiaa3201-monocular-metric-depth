@@ -1,0 +1,6 @@
+DA V2-S                      AbsRel 0.2070  d1 0.625  (per-frame 0.1521)  GT-scale jump 2.33%  range 61.3%
+VDA-S                        AbsRel 0.1419  d1 0.793  (per-frame 0.1392)  GT-scale jump 0.50%  range 10.5%
+A3 r1                        AbsRel 0.1903  d1 0.675  (per-frame 0.1538)  GT-scale jump 0.54%  range 9.0%
+A3 scale-only                AbsRel 0.1657  d1 0.761  (per-frame 0.1524)  GT-scale jump 0.86%  range 21.9%
+A2 hp15                      AbsRel 0.2024  d1 0.641  (per-frame 0.1510)  GT-scale jump 1.49%  range 54.5%
+A3 hp15                      AbsRel 0.2015  d1 0.643  (per-frame 0.1505)  GT-scale jump 1.28%  range 53.0%

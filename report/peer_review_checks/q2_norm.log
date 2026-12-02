@@ -1,0 +1,60 @@
+farneback|protocol (A2/A3 use DA V2 p98; VDA own)|DA V2-S: 0.0314
+farneback|protocol (A2/A3 use DA V2 p98; VDA own)|A2: 0.0210
+farneback|protocol (A2/A3 use DA V2 p98; VDA own)|A3: 0.0159
+farneback|protocol (A2/A3 use DA V2 p98; VDA own)|VDA-S: 0.0161
+farneback|each method own clip p98|DA V2-S: 0.0314
+farneback|each method own clip p98|A2: 0.0215
+farneback|each method own clip p98|A3: 0.0163
+farneback|each method own clip p98|VDA-S: 0.0161
+farneback|each method own fg median|DA V2-S: 0.0461
+farneback|each method own fg median|A2: 0.0307
+farneback|each method own fg median|A3: 0.0232
+farneback|each method own fg median|VDA-S: 0.0237
+farneback|each method own fg p95|DA V2-S: 0.0288
+farneback|each method own fg p95|A2: 0.0201
+farneback|each method own fg p95|A3: 0.0152
+farneback|each method own fg p95|VDA-S: 0.0151
+farneback|unit-free: 2|a-b|/(a+b)|DA V2-S: 0.0497
+farneback|unit-free: 2|a-b|/(a+b)|A2: 0.0970
+farneback|unit-free: 2|a-b|/(a+b)|A3: 0.0264
+farneback|unit-free: 2|a-b|/(a+b)|VDA-S: 0.0253
+raft|protocol (A2/A3 use DA V2 p98; VDA own)|DA V2-S: 0.0313
+raft|protocol (A2/A3 use DA V2 p98; VDA own)|A2: 0.0211
+raft|protocol (A2/A3 use DA V2 p98; VDA own)|A3: 0.0162
+raft|protocol (A2/A3 use DA V2 p98; VDA own)|VDA-S: 0.0161
+raft|each method own clip p98|DA V2-S: 0.0313
+raft|each method own clip p98|A2: 0.0216
+raft|each method own clip p98|A3: 0.0165
+raft|each method own clip p98|VDA-S: 0.0161
+raft|each method own fg median|DA V2-S: 0.0461
+raft|each method own fg median|A2: 0.0308
+raft|each method own fg median|A3: 0.0236
+raft|each method own fg median|VDA-S: 0.0237
+raft|each method own fg p95|DA V2-S: 0.0287
+raft|each method own fg p95|A2: 0.0202
+raft|each method own fg p95|A3: 0.0155
+raft|each method own fg p95|VDA-S: 0.0152
+raft|unit-free: 2|a-b|/(a+b)|DA V2-S: 0.0495
+raft|unit-free: 2|a-b|/(a+b)|A2: 0.0347
+raft|unit-free: 2|a-b|/(a+b)|A3: 0.0266
+raft|unit-free: 2|a-b|/(a+b)|VDA-S: 0.0253
+dis|protocol (A2/A3 use DA V2 p98; VDA own)|DA V2-S: 0.0313
+dis|protocol (A2/A3 use DA V2 p98; VDA own)|A2: 0.0211
+dis|protocol (A2/A3 use DA V2 p98; VDA own)|A3: 0.0161
+dis|protocol (A2/A3 use DA V2 p98; VDA own)|VDA-S: 0.0160
+dis|each method own clip p98|DA V2-S: 0.0313
+dis|each method own clip p98|A2: 0.0216
+dis|each method own clip p98|A3: 0.0165
+dis|each method own clip p98|VDA-S: 0.0160
+dis|each method own fg median|DA V2-S: 0.0460
+dis|each method own fg median|A2: 0.0307
+dis|each method own fg median|A3: 0.0234
+dis|each method own fg median|VDA-S: 0.0235
+dis|each method own fg p95|DA V2-S: 0.0287
+dis|each method own fg p95|A2: 0.0201
+dis|each method own fg p95|A3: 0.0154
+dis|each method own fg p95|VDA-S: 0.0150
+dis|unit-free: 2|a-b|/(a+b)|DA V2-S: 0.0497
+dis|unit-free: 2|a-b|/(a+b)|A2: 0.0349
+dis|unit-free: 2|a-b|/(a+b)|A3: 0.0267
+dis|unit-free: 2|a-b|/(a+b)|VDA-S: 0.0253

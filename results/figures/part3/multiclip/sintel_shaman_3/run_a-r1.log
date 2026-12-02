@@ -1,0 +1,76 @@
+{
+  "A1-r1": {
+    "grid": [
+      1,
+      1
+    ],
+    "lam_s": 0.0,
+    "lam_t": 1.0,
+    "solve_s": 17.58922815322876,
+    "fit_shift": true,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.8485548496246338,
+      1.2087146043777466
+    ],
+    "per_frame_mean_scale_pct": 8.038406074047089,
+    "beta_mean_abs": 0.020481718704104424,
+    "structure_err_mean": 1.0808081175105006e-08,
+    "same_frame_edge_f1_mean": 0.9772374565956348,
+    "flow_s": 10.127280950546265,
+    "pairs_s": 2.1203091144561768,
+    "n_pairs_px": 376000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out results/raw/clips/sintel_shaman_3 --out results/figures/part3/multiclip/sintel_shaman_3 --suffix=-r1"
+  },
+  "A2-r1": {
+    "grid": [
+      6,
+      10
+    ],
+    "lam_s": 1.0,
+    "lam_t": 1.0,
+    "solve_s": 9.10070252418518,
+    "fit_shift": true,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.713476836681366,
+      1.4681040048599243
+    ],
+    "per_frame_mean_scale_pct": 9.631726145744324,
+    "beta_mean_abs": 0.029434094205498695,
+    "structure_err_mean": 0.012826990256050544,
+    "same_frame_edge_f1_mean": 0.960944960876554,
+    "flow_s": 10.127280950546265,
+    "pairs_s": 2.1203091144561768,
+    "n_pairs_px": 376000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out results/raw/clips/sintel_shaman_3 --out results/figures/part3/multiclip/sintel_shaman_3 --suffix=-r1"
+  },
+  "A3-r1": {
+    "base": "A2",
+    "w_max": 0.5,
+    "fuse_s": 1.4875493049621582,
+    "mean_weight_fwd": 0.4187068026892993,
+    "mean_weight_bwd": 0.41486040852507766,
+    "structure_err_mean": 0.013736819747899642,
+    "same_frame_edge_f1_mean": 0.9557158965078193,
+    "flow_s": 10.127280950546265,
+    "pairs_s": 2.1203091144561768,
+    "n_pairs_px": 376000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out results/raw/clips/sintel_shaman_3 --out results/figures/part3/multiclip/sintel_shaman_3 --suffix=-r1"
+  }
+}

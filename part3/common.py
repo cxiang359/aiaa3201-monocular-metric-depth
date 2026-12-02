@@ -23,6 +23,16 @@ DA2_KEY = "DA V2-S (frame-wise)"
 VDA_KEY = "VDA-S (video)"
 FLOW_CACHE = "results/raw/p3_flows_farneback.npz"
 
+# Multi-clip study (part3/multiclip): P3_CLIP_DIR=<clip dir> points every path at one prepared clip
+# (frames.npz, norm_params.json, da2/depth.npz, vda/depth.npz). Unset = the required DAVIS clip.
+_CLIP = os.environ.get("P3_CLIP_DIR")
+if _CLIP:
+    FRAMES = os.path.join(_CLIP, "frames.npz")
+    NORM = os.path.join(_CLIP, "norm_params.json")
+    DA2_RAW = os.path.join(_CLIP, "da2", "depth.npz")
+    VDA_RAW = os.path.join(_CLIP, "vda", "depth.npz")
+    FLOW_CACHE = os.path.join(_CLIP, "flows_farneback.npz")
+
 
 def load_frames(path=FRAMES):
     return np.load(path)["frames"]

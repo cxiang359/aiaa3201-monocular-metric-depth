@@ -1,0 +1,30 @@
+{
+  "run_id": "mc_davis_paragliding-launch_vda",
+  "part": "2b",
+  "method": "Video Depth Anything-vits (offline, relative)",
+  "output": "relative depth, one scale/shift for the whole clip",
+  "repo_commit": "unknown",
+  "upstream_commit": "4f5ae23",
+  "checkpoint": "data/weights/video_depth_anything_vits.pth",
+  "frames": "results/raw/clips/davis_paragliding-launch/frames.npz",
+  "num_frames": 80,
+  "frame_hw": [
+    360,
+    640
+  ],
+  "input_size": 518,
+  "precision": "fp16 (autocast)",
+  "latency_ms_per_frame": 59.0773286530748,
+  "latency_note": "whole clip through infer_video_depth (windows, stitching, resize back) / num_frames, after warm-up",
+  "total_seconds": 4.726186292245984,
+  "peak_gpu_mem_mb": 2689.2197265625,
+  "gpu": "NVIDIA RTX A6000",
+  "torch": "2.1.1+cu121",
+  "cuda": "12.1",
+  "python": "3.10.22",
+  "command": "part2/video_depth/run_vda.py --frames results/raw/clips/davis_paragliding-launch/frames.npz --meta results/raw/clips/davis_paragliding-launch/meta.json --out_dir results/raw/clips/davis_paragliding-launch/vda --run_id mc_davis_paragliding-launch_vda",
+  "depth_range": [
+    0.0,
+    9.830728530883789
+  ]
+}

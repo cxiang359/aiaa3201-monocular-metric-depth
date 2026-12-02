@@ -1,0 +1,76 @@
+{
+  "A1-r1": {
+    "grid": [
+      1,
+      1
+    ],
+    "lam_s": 0.0,
+    "lam_t": 1.0,
+    "solve_s": 19.403802156448364,
+    "fit_shift": true,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.58382648229599,
+      1.7513912916183472
+    ],
+    "per_frame_mean_scale_pct": 40.17348289489746,
+    "beta_mean_abs": 0.1983799934387207,
+    "structure_err_mean": 1.4217560494524705e-08,
+    "same_frame_edge_f1_mean": 0.8610442101496674,
+    "flow_s": 20.584351778030396,
+    "pairs_s": 2.6674153804779053,
+    "n_pairs_px": 616000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out results/raw/clips/davis_bmx-trees --out results/figures/part3/multiclip/davis_bmx-trees --suffix=-r1"
+  },
+  "A2-r1": {
+    "grid": [
+      6,
+      10
+    ],
+    "lam_s": 1.0,
+    "lam_t": 1.0,
+    "solve_s": 8.306742668151855,
+    "fit_shift": true,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.6992849707603455,
+      1.4630159139633179
+    ],
+    "per_frame_mean_scale_pct": 18.500176072120667,
+    "beta_mean_abs": 0.13129191100597382,
+    "structure_err_mean": 0.01622978361541792,
+    "same_frame_edge_f1_mean": 0.887239192307096,
+    "flow_s": 20.584351778030396,
+    "pairs_s": 2.6674153804779053,
+    "n_pairs_px": 616000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out results/raw/clips/davis_bmx-trees --out results/figures/part3/multiclip/davis_bmx-trees --suffix=-r1"
+  },
+  "A3-r1": {
+    "base": "A2",
+    "w_max": 0.5,
+    "fuse_s": 4.090331315994263,
+    "mean_weight_fwd": 0.3257011261921895,
+    "mean_weight_bwd": 0.3263627615156053,
+    "structure_err_mean": 0.016570784104848718,
+    "same_frame_edge_f1_mean": 0.8851037078407364,
+    "flow_s": 20.584351778030396,
+    "pairs_s": 2.6674153804779053,
+    "n_pairs_px": 616000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out results/raw/clips/davis_bmx-trees --out results/figures/part3/multiclip/davis_bmx-trees --suffix=-r1"
+  }
+}

@@ -49,7 +49,7 @@ DEFAULT_METHODS = [
     "DA V2-S (frame-wise)|results/raw/part1b_da2/depth.npz",
     "VDA-S (video)|results/raw/part2b_vda/depth.npz",
 ]
-COLORS = [f"C{i}" for i in range(10)]
+COLORS = [f"C{i}" for i in range(10)] + ["k", "#8c564b80", "#e377c280", "#7f7f7f80", "#bcbd2280"]
 
 
 # ----------------------------------------------------------------------------- loading

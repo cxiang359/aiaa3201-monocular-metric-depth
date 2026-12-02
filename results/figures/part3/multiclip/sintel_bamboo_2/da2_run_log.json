@@ -1,0 +1,30 @@
+{
+  "run_id": "mc_sintel_bamboo_2_da2",
+  "part": "1b",
+  "method": "Depth Anything V2-vits (frame-wise)",
+  "output": "relative depth (affine-invariant inverse depth, larger = nearer)",
+  "repo_commit": "unknown",
+  "upstream_commit": "a561b84",
+  "checkpoint": "data/weights/depth_anything_v2_vits.pth",
+  "frames": "results/raw/clips/sintel_bamboo_2/frames.npz",
+  "num_frames": 50,
+  "frame_hw": [
+    272,
+    640
+  ],
+  "input_size": 518,
+  "precision": "fp32",
+  "latency_ms_mean": 76.15898153744638,
+  "latency_ms_std": 0.8289989231568643,
+  "latency_note": "per frame, model forward incl. resize, after warm-up, cuda-synchronized",
+  "peak_gpu_mem_mb": 421.08935546875,
+  "gpu": "NVIDIA RTX A6000",
+  "torch": "2.1.1+cu121",
+  "cuda": "12.1",
+  "python": "3.10.22",
+  "command": "part1/mono_baseline/run_da2_framewise.py --frames results/raw/clips/sintel_bamboo_2/frames.npz --out_dir results/raw/clips/sintel_bamboo_2/da2 --run_id mc_sintel_bamboo_2_da2",
+  "depth_range": [
+    0.0,
+    6.88932466506958
+  ]
+}

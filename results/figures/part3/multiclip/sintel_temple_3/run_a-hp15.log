@@ -1,0 +1,76 @@
+{
+  "A1-hp15": {
+    "grid": [
+      1,
+      1
+    ],
+    "lam_s": 0.0,
+    "lam_t": 1.0,
+    "solve_s": 14.697936534881592,
+    "fit_shift": false,
+    "hp_window": 15,
+    "scale_field_range": [
+      0.9126697182655334,
+      1.2192245721817017
+    ],
+    "per_frame_mean_scale_pct": 5.009237676858902,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 1.1736919314640594e-08,
+    "same_frame_edge_f1_mean": 0.9999999999995001,
+    "flow_s": 0.6782627105712891,
+    "pairs_s": 1.2679779529571533,
+    "n_pairs_px": 324100,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --hp_window 15 --raw_out results/raw/clips/sintel_temple_3 --out results/figures/part3/multiclip/sintel_temple_3 --suffix=-hp15"
+  },
+  "A2-hp15": {
+    "grid": [
+      6,
+      10
+    ],
+    "lam_s": 1.0,
+    "lam_t": 1.0,
+    "solve_s": 5.298018217086792,
+    "fit_shift": false,
+    "hp_window": 15,
+    "scale_field_range": [
+      0.7191253304481506,
+      1.3767890930175781
+    ],
+    "per_frame_mean_scale_pct": 3.050866164267063,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 0.020507377307359288,
+    "same_frame_edge_f1_mean": 0.9997159793950593,
+    "flow_s": 0.6782627105712891,
+    "pairs_s": 1.2679779529571533,
+    "n_pairs_px": 324100,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --hp_window 15 --raw_out results/raw/clips/sintel_temple_3 --out results/figures/part3/multiclip/sintel_temple_3 --suffix=-hp15"
+  },
+  "A3-hp15": {
+    "base": "A2",
+    "w_max": 0.5,
+    "fuse_s": 1.0141425132751465,
+    "mean_weight_fwd": 0.2321578476349918,
+    "mean_weight_bwd": 0.23121829270100108,
+    "structure_err_mean": 0.020628251939731057,
+    "same_frame_edge_f1_mean": 0.9699798275163056,
+    "flow_s": 0.6782627105712891,
+    "pairs_s": 1.2679779529571533,
+    "n_pairs_px": 324100,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --hp_window 15 --raw_out results/raw/clips/sintel_temple_3 --out results/figures/part3/multiclip/sintel_temple_3 --suffix=-hp15"
+  }
+}
