@@ -37,6 +37,10 @@ def apply(img, fr):
         if r != "none":
             img = cv2.resize(img, tuple(fr["full"]), interpolation=INTERP[r])
     post = fr.get("post") or {}
+    if post.get("gain"):  # Mode Z augmentation: exposure
+        img = np.clip(img.astype(np.float32) * post["gain"], 0, 255).astype(np.uint8)
+    if post.get("blur", 0) > 0:  # Mode Z augmentation: mild blur, independent of the zoom factor
+        img = cv2.GaussianBlur(img, (0, 0), post["blur"])
     if post.get("sharpen", 0) > 0:
         b = cv2.GaussianBlur(img, (0, 0), 1.0)
         img = cv2.addWeighted(img, 1 + post["sharpen"], b, -post["sharpen"], 0)
