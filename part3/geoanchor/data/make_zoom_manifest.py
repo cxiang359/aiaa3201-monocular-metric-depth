@@ -30,8 +30,8 @@ import math
 import os
 import sys
 
-import cv2
 import numpy as np
+from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
@@ -106,8 +106,8 @@ def make_seq(name, src_frames, W, H, kind, zs, interp, rng, meta, aug=True):
 def arkit_source(root, vid, key_frames, base_w=960):
     out = []
     for f in key_frames:
-        img = cv2.imread(f"{root}/{f['rgb']}", cv2.IMREAD_UNCHANGED) if not os.path.isabs(f["rgb"]) else cv2.imread(f["rgb"])
-        H0, W0 = img.shape[:2]
+        with Image.open(f["rgb"] if os.path.isabs(f["rgb"]) else f"{root}/{f['rgb']}") as im:  # header only
+            W0, H0 = im.size
         W, H = base_w, int(round(H0 * base_w / W0))
         rgb = f["rgb"] if os.path.isabs(f["rgb"]) else f"{root}/{f['rgb']}"
         dep = rgb.replace("/wide/", "/highres_depth/")
@@ -201,10 +201,11 @@ def main():
     n_tr_sun, dev_sun = 0, []
     for s in S:
         h = h1000(s["rel"])
-        img = cv2.imread(s["rgb"])
-        if img is None:
+        try:
+            with Image.open(s["rgb"]) as im:  # header only (the shared disk is slow)
+                W0, H0 = im.size
+        except OSError:
             continue
-        H0, W0 = img.shape[:2]
         sc = min(1.0, 960 / W0)
         W, H = int(round(W0 * sc)), int(round(H0 * sc))
         f = dict(key=s["rel"].replace("/", "__"), rgb=s["rgb"], K=scale_K(s["K"], W / W0, H / H0) if sc < 1 else s["K"])

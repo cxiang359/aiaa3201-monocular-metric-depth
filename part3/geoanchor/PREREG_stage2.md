@@ -14,7 +14,7 @@
 | --- | --- | --- |
 | train / val | 纯变焦 S2，从单张图生成：ARKitScenes Training fold 500 个场景（val = visit-id 哈希 < 10%）+ SUN RGB-D 非 NYU 300 张（val = 路径 md5 < 10%）。每张源图 2 条序列；T ∈ {5, 7, 9}；轨迹：恒定 10%，其余 linear-in 30 / smooth-in 20 / zoom-out 20 / cycle 20 / step 10；z_lo ∈ [1, 1.5]，z_hi ∈ [max(1.5, 1.2 z_lo), 3]（log 均匀）；先缩到 960 宽，裁剪后放大回原尺寸，插值随机；轻度 JPEG / 锐化 / 模糊 / 曝光与 z 无关 | `make_zoom_manifest.py --size main`，种子 0 |
 | dev | ARKitScenes 开发 17 场景 × 2 帧 → 34 条纯变焦（PZ-A）；SUN RGB-D 从未用过的 40 张（md5 ∈ [100, 160) 且不在 `sun.json`）→ 40 条 PZ-A（只评焦距）；10 条恒定 1.5× 对照（PZ-D）；Bonn 已用的 3 段，每段 10 个 9 帧窗口（步长 3 帧）+ 动态裁剪 → 30 条 PZ-B | 只用于选 TF、标定回退、选最终方法 |
-| test | **ARKitScenes Validation 中从未用过的 120 个视频**（种子 0 从 204 个里抽，排除已用 32 个视频和 28 个 visit）× 2 帧 → 240 条 PZ-A + 20 条 PZ-D；**4 段新 Bonn 序列**（moving_nonobstructing_box、static、synchronous、placing_nonobstructing_box，与已用场景不同）× 10 窗口 → 40 条 PZ-B（下载完成的部分） | 只跑一次 |
+| test | **ARKitScenes Validation 中从未用过的 120 个视频**（种子 0 从 204 个里抽，排除已用 32 个视频和 28 个 visit）× 2 帧 → 240 条 PZ-A + 20 条 PZ-D；**4 段新 Bonn 序列**（见第 6 节修订：moving_nonobstructing_box、synchronous、placing_nonobstructing_box、moving_obstructing_box，与已用场景不同）× 10 窗口 → 40 条 PZ-B（下载完成的部分） | 只跑一次 |
 
 - 评测序列：T = 9，z 在 1 和 2 之间，in / out / cycle / step 四种各占 1/4。
 - `make_zoom_manifest.py` 断言 train / val / dev / test 的源场景两两不重叠；训练代码不读 test。
@@ -81,3 +81,7 @@ Oracle 只作诊断，不参与胜负。
 | PZ-D | 恒定倍率对照上焦距误差不比 B1 差 0.5 个百分点以上（不产生假轨迹） |
 
 全部基线、oracle、TF 各级、学习各级、回退前后都报告，不挑选。
+
+## 6. 修订记录
+
+- **2026-12-09 01:15（任何结果之前）**：Bonn 测试序列 `static` 的压缩包有 5.8 GB，按服务器到 Bonn 的实测速度（约 0.3 MB/s）需要 5 小时以上，换成同样未用过、场景不同的 `moving_obstructing_box`（320 MB）。只依据文件大小，不依据任何结果。最终 4 段：moving_nonobstructing_box、synchronous、placing_nonobstructing_box、moving_obstructing_box。
