@@ -1,0 +1,52 @@
+{
+ "test_images": 654,
+ "mean_absrel": 0.1107997598813773,
+ "corr_abs_log_scale_vs_absrel": 0.8452009708673914,
+ "corr_log_scale_vs_log_focal": 0.5351213557987735,
+ "predicted_fx_median": 572.3606262207031,
+ "focal_fit_on_dev": {
+  "beta": 0.21762266291153373,
+  "c": 0.02560388534439855
+ },
+ "scale_spread": {
+  "raw": {
+   "log_std": 0.09878170293441818,
+   "bias": 0.028245325264909426,
+   "frac_off_by_10pct": 0.3149847094801223
+  },
+  "global_calibration": {
+   "log_std": 0.09878170293441818,
+   "bias": -0.0014713910327360357,
+   "frac_off_by_10pct": 0.2782874617737003
+  },
+  "focal_aware_calibration": {
+   "log_std": 0.08414887763785911,
+   "bias": 0.0004293541019857413,
+   "frac_off_by_10pct": 0.22782874617737003
+  }
+ },
+ "absrel_by_scale_error": {
+  "|log r| 0-0.05": {
+   "images": 265,
+   "mean_absrel": 0.06621310475300822
+  },
+  "|log r| 0.05-0.1": {
+   "images": 198,
+   "mean_absrel": 0.09857013718690905
+  },
+  "|log r| 0.1-0.2": {
+   "images": 156,
+   "mean_absrel": 0.165905396269248
+  },
+  "|log r| 0.2-9": {
+   "images": 35,
+   "mean_absrel": 0.27195546348179683
+  }
+ },
+ "boundary": {
+  "pixel_fraction": 0.08300762782607983,
+  "absrel_band": 0.1576939641459848,
+  "absrel_non_band": 0.1060447030518853,
+  "share_of_error_in_band": 0.12765606746436947
+ }
+}

@@ -1,0 +1,645 @@
++ source /opt/miniconda3/etc/profile.d/conda.sh
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CONDA_EXE=/opt/miniconda3/bin/conda
+++ _CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ export _CONDA_ROOT=/opt/miniconda3
+++ _CONDA_ROOT=/opt/miniconda3
+++ '[' -z '' ']'
+++ export CONDA_SHLVL=0
+++ CONDA_SHLVL=0
+++ '[' -n '' ']'
+++++ dirname /opt/miniconda3/bin/conda
++++ dirname /opt/miniconda3/bin
+++ PATH=/opt/miniconda3/condabin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ export PATH
+++ '[' -z '' ']'
+++ PS1=
++ cd /data/disk1/home/jzhao469/p3_gap
++ conda activate /data/disk1/home/jzhao469/p3_gap/env
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate /data/disk1/home/jzhao469/p3_gap/env
++ '[' -n '' ']'
++ local ask_conda
+++ PS1=
+++ __conda_exe shell.posix activate /data/disk1/home/jzhao469/p3_gap/env
+++ '[' -n '' ']'
+++ /opt/miniconda3/bin/conda shell.posix activate /data/disk1/home/jzhao469/p3_gap/env
++ ask_conda='export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+PS1='\''(/data/disk1/home/jzhao469/p3_gap/env) '\''
+export PATH='\''/data/disk1/home/jzhao469/p3_gap/env/bin:/opt/miniconda3/condabin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin'\''
+export CONDA_PREFIX='\''/data/disk1/home/jzhao469/p3_gap/env'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''/data/disk1/home/jzhao469/p3_gap/env'\''
+export CONDA_PROMPT_MODIFIER='\''(/data/disk1/home/jzhao469/p3_gap/env) '\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\''
+export _CONDA_ROOT='\''/opt/miniconda3'\'''
++ eval 'export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+PS1='\''(/data/disk1/home/jzhao469/p3_gap/env) '\''
+export PATH='\''/data/disk1/home/jzhao469/p3_gap/env/bin:/opt/miniconda3/condabin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin'\''
+export CONDA_PREFIX='\''/data/disk1/home/jzhao469/p3_gap/env'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''/data/disk1/home/jzhao469/p3_gap/env'\''
+export CONDA_PROMPT_MODIFIER='\''(/data/disk1/home/jzhao469/p3_gap/env) '\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\''
+export _CONDA_ROOT='\''/opt/miniconda3'\'''
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ PS1='(/data/disk1/home/jzhao469/p3_gap/env) '
+++ export PATH=/data/disk1/home/jzhao469/p3_gap/env/bin:/opt/miniconda3/condabin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=/data/disk1/home/jzhao469/p3_gap/env/bin:/opt/miniconda3/condabin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ export CONDA_PREFIX=/data/disk1/home/jzhao469/p3_gap/env
+++ CONDA_PREFIX=/data/disk1/home/jzhao469/p3_gap/env
+++ export CONDA_SHLVL=1
+++ CONDA_SHLVL=1
+++ export CONDA_DEFAULT_ENV=/data/disk1/home/jzhao469/p3_gap/env
+++ CONDA_DEFAULT_ENV=/data/disk1/home/jzhao469/p3_gap/env
+++ export 'CONDA_PROMPT_MODIFIER=(/data/disk1/home/jzhao469/p3_gap/env) '
+++ CONDA_PROMPT_MODIFIER='(/data/disk1/home/jzhao469/p3_gap/env) '
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CONDA_EXE=/opt/miniconda3/bin/conda
+++ _CONDA_EXE=/opt/miniconda3/bin/conda
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ export _CONDA_ROOT=/opt/miniconda3
+++ _CONDA_ROOT=/opt/miniconda3
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ python --version
+Python 3.11.18
++ pip install torch==2.7.1 torchvision==0.22.1
+Looking in indexes: https://mirrors.cernet.edu.cn/pypi/web/simple
+Collecting torch==2.7.1
+  Downloading torch-2.7.1-cp311-cp311-manylinux_2_28_x86_64.whl (821.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 821.2/821.2 MB 38.4 MB/s  0:00:15
+Collecting torchvision==0.22.1
+  Downloading torchvision-0.22.1-cp311-cp311-manylinux_2_28_x86_64.whl (7.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.5/7.5 MB 36.0 MB/s  0:00:00
+Collecting filelock (from torch==2.7.1)
+  Downloading filelock-4.3.2-py3-none-any.whl (244 kB)
+Collecting typing-extensions>=4.10.0 (from torch==2.7.1)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Collecting sympy>=1.13.3 (from torch==2.7.1)
+  Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 38.3 MB/s  0:00:00
+Collecting networkx (from torch==2.7.1)
+  Downloading networkx-3.6.1-py3-none-any.whl (2.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 18.2 MB/s  0:00:00
+Collecting jinja2 (from torch==2.7.1)
+  Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Collecting fsspec (from torch==2.7.1)
+  Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Collecting nvidia-cuda-nvrtc-cu12==12.6.77 (from torch==2.7.1)
+  Downloading nvidia_cuda_nvrtc_cu12-12.6.77-py3-none-manylinux2014_x86_64.whl (23.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 23.7/23.7 MB 36.9 MB/s  0:00:00
+Collecting nvidia-cuda-runtime-cu12==12.6.77 (from torch==2.7.1)
+  Downloading nvidia_cuda_runtime_cu12-12.6.77-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (897 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 897.7/897.7 kB 14.7 MB/s  0:00:00
+Collecting nvidia-cuda-cupti-cu12==12.6.80 (from torch==2.7.1)
+  Downloading nvidia_cuda_cupti_cu12-12.6.80-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (8.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.9/8.9 MB 32.2 MB/s  0:00:00
+Collecting nvidia-cudnn-cu12==9.5.1.17 (from torch==2.7.1)
+  Downloading nvidia_cudnn_cu12-9.5.1.17-py3-none-manylinux_2_28_x86_64.whl (571.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 571.0/571.0 MB 40.7 MB/s  0:00:12
+Collecting nvidia-cublas-cu12==12.6.4.1 (from torch==2.7.1)
+  Downloading nvidia_cublas_cu12-12.6.4.1-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (393.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 393.1/393.1 MB 46.8 MB/s  0:00:08
+Collecting nvidia-cufft-cu12==11.3.0.4 (from torch==2.7.1)
+  Downloading nvidia_cufft_cu12-11.3.0.4-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (200.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 200.2/200.2 MB 49.4 MB/s  0:00:04
+Collecting nvidia-curand-cu12==10.3.7.77 (from torch==2.7.1)
+  Downloading nvidia_curand_cu12-10.3.7.77-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (56.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.3/56.3 MB 51.2 MB/s  0:00:01
+Collecting nvidia-cusolver-cu12==11.7.1.2 (from torch==2.7.1)
+  Downloading nvidia_cusolver_cu12-11.7.1.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (158.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 158.2/158.2 MB 47.6 MB/s  0:00:03
+Collecting nvidia-cusparse-cu12==12.5.4.2 (from torch==2.7.1)
+  Downloading nvidia_cusparse_cu12-12.5.4.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (216.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 216.6/216.6 MB 44.1 MB/s  0:00:04
+Collecting nvidia-cusparselt-cu12==0.6.3 (from torch==2.7.1)
+  Downloading nvidia_cusparselt_cu12-0.6.3-py3-none-manylinux2014_x86_64.whl (156.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 156.8/156.8 MB 48.1 MB/s  0:00:03
+Collecting nvidia-nccl-cu12==2.26.2 (from torch==2.7.1)
+  Downloading nvidia_nccl_cu12-2.26.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (201.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 201.3/201.3 MB 48.4 MB/s  0:00:04
+Collecting nvidia-nvtx-cu12==12.6.77 (from torch==2.7.1)
+  Downloading nvidia_nvtx_cu12-12.6.77-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (89 kB)
+Collecting nvidia-nvjitlink-cu12==12.6.85 (from torch==2.7.1)
+  Downloading nvidia_nvjitlink_cu12-12.6.85-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (19.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 19.7/19.7 MB 36.5 MB/s  0:00:00
+Collecting nvidia-cufile-cu12==1.11.1.6 (from torch==2.7.1)
+  Downloading nvidia_cufile_cu12-1.11.1.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 17.3 MB/s  0:00:00
+Collecting triton==3.3.1 (from torch==2.7.1)
+  Downloading triton-3.3.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (155.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 155.7/155.7 MB 38.7 MB/s  0:00:04
+Collecting numpy (from torchvision==0.22.1)
+  Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 33.2 MB/s  0:00:00
+Collecting pillow!=8.3.*,>=5.3.0 (from torchvision==0.22.1)
+  Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 25.7 MB/s  0:00:00
+Requirement already satisfied: setuptools>=40.8.0 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from triton==3.3.1->torch==2.7.1) (84.2.1)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch==2.7.1)
+  Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 7.9 MB/s  0:00:00
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.7.1)
+  Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Installing collected packages: nvidia-cusparselt-cu12, mpmath, typing-extensions, triton, sympy, pillow, nvidia-nvtx-cu12, nvidia-nvjitlink-cu12, nvidia-nccl-cu12, nvidia-curand-cu12, nvidia-cufile-cu12, nvidia-cuda-runtime-cu12, nvidia-cuda-nvrtc-cu12, nvidia-cuda-cupti-cu12, nvidia-cublas-cu12, numpy, networkx, MarkupSafe, fsspec, filelock, nvidia-cusparse-cu12, nvidia-cufft-cu12, nvidia-cudnn-cu12, jinja2, nvidia-cusolver-cu12, torch, torchvision
+
+Successfully installed MarkupSafe-3.0.4 filelock-4.3.2 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.6.1 numpy-2.4.6 nvidia-cublas-cu12-12.6.4.1 nvidia-cuda-cupti-cu12-12.6.80 nvidia-cuda-nvrtc-cu12-12.6.77 nvidia-cuda-runtime-cu12-12.6.77 nvidia-cudnn-cu12-9.5.1.17 nvidia-cufft-cu12-11.3.0.4 nvidia-cufile-cu12-1.11.1.6 nvidia-curand-cu12-10.3.7.77 nvidia-cusolver-cu12-11.7.1.2 nvidia-cusparse-cu12-12.5.4.2 nvidia-cusparselt-cu12-0.6.3 nvidia-nccl-cu12-2.26.2 nvidia-nvjitlink-cu12-12.6.85 nvidia-nvtx-cu12-12.6.77 pillow-13.0.0 sympy-1.14.0 torch-2.7.1 torchvision-0.22.1 triton-3.3.1 typing-extensions-4.16.0
++ pip install 'numpy>=2' opencv-python-headless scipy pillow matplotlib einops timm==1.0.27 'huggingface-hub>=1.0' av click tqdm pandas h5py trimesh pillow-heif safetensors
+Looking in indexes: https://mirrors.cernet.edu.cn/pypi/web/simple
+Requirement already satisfied: numpy>=2 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (2.4.6)
+Collecting opencv-python-headless
+  Downloading opencv_python_headless-5.1.0.95-cp37-abi3-manylinux_2_28_x86_64.whl (63.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 63.7/63.7 MB 32.3 MB/s  0:00:01
+Collecting scipy
+  Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 44.1 MB/s  0:00:00
+Requirement already satisfied: pillow in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (13.0.0)
+Collecting matplotlib
+  Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 31.9 MB/s  0:00:00
+Collecting einops
+  Downloading einops-0.8.2-py3-none-any.whl (65 kB)
+Collecting timm==1.0.27
+  Downloading timm-1.0.27-py3-none-any.whl (2.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.6/2.6 MB 19.5 MB/s  0:00:00
+Collecting huggingface-hub>=1.0
+  Downloading huggingface_hub-2.5.0-py3-none-any.whl (863 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 863.6/863.6 kB 12.9 MB/s  0:00:00
+Collecting av
+  Downloading av-18.1.1-cp311-abi3-manylinux_2_28_x86_64.whl (36.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 36.6/36.6 MB 41.8 MB/s  0:00:00
+Collecting click
+  Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Collecting tqdm
+  Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+Collecting pandas
+  Downloading pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.4/12.4 MB 34.8 MB/s  0:00:00
+Collecting h5py
+  Downloading h5py-3.16.0-cp311-cp311-manylinux_2_28_x86_64.whl (5.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.0/5.0 MB 21.9 MB/s  0:00:00
+Collecting trimesh
+  Downloading trimesh-5.2.2-py3-none-any.whl (755 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 755.4/755.4 kB 8.6 MB/s  0:00:00
+Collecting pillow-heif
+  Downloading pillow_heif-1.9.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (5.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.7/5.7 MB 23.4 MB/s  0:00:00
+Collecting safetensors
+  Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+Requirement already satisfied: torch in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from timm==1.0.27) (2.7.1)
+Requirement already satisfied: torchvision in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from timm==1.0.27) (0.22.1)
+Collecting pyyaml (from timm==1.0.27)
+  Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 10.7 MB/s  0:00:00
+Collecting contourpy>=1.0.1 (from matplotlib)
+  Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (355 kB)
+Collecting cycler>=0.10 (from matplotlib)
+  Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Collecting fonttools>=4.28.2 (from matplotlib)
+  Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 35.8 MB/s  0:00:00
+Collecting kiwisolver>=1.3.1 (from matplotlib)
+  Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 20.7 MB/s  0:00:00
+Requirement already satisfied: packaging>=20.0 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from matplotlib) (26.4)
+Collecting pyparsing>=3 (from matplotlib)
+  Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Collecting python-dateutil>=2.7 (from matplotlib)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Requirement already satisfied: filelock>=3.10.0 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from huggingface-hub>=1.0) (4.3.2)
+Requirement already satisfied: fsspec>=2023.5.0 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from huggingface-hub>=1.0) (2026.9.0)
+Collecting hf-xet<2.0.0,>=1.6.0 (from huggingface-hub>=1.0)
+  Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 29.2 MB/s  0:00:00
+Collecting httpx2<3,>=2.0.0 (from huggingface-hub>=1.0)
+  Downloading httpx2-2.17.1-py3-none-any.whl (99 kB)
+Requirement already satisfied: typing-extensions>=4.1.0 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from huggingface-hub>=1.0) (4.16.0)
+Collecting anyio>=4.10 (from httpx2<3,>=2.0.0->huggingface-hub>=1.0)
+  Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Collecting httpcore2==2.17.1 (from httpx2<3,>=2.0.0->huggingface-hub>=1.0)
+  Downloading httpcore2-2.17.1-py3-none-any.whl (86 kB)
+Collecting idna>=3.18 (from httpx2<3,>=2.0.0->huggingface-hub>=1.0)
+  Downloading idna-3.20-py3-none-any.whl (69 kB)
+Collecting truststore>=0.10 (from httpx2<3,>=2.0.0->huggingface-hub>=1.0)
+  Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+Collecting h11>=0.16 (from httpcore2==2.17.1->httpx2<3,>=2.0.0->huggingface-hub>=1.0)
+  Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Collecting tzdata (from python-dateutil>=2.7->matplotlib)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Requirement already satisfied: sympy>=1.13.3 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch->timm==1.0.27) (1.14.0)
+Requirement already satisfied: networkx in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch->timm==1.0.27) (3.6.1)
+Requirement already satisfied: jinja2 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch->timm==1.0.27) (3.1.6)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.6.77 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch->timm==1.0.27) (12.6.77)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.6.77 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch->timm==1.0.27) (12.6.77)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.6.80 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch->timm==1.0.27) (12.6.80)
+Requirement already satisfied: nvidia-cudnn-cu12==9.5.1.17 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch->timm==1.0.27) (9.5.1.17)
+Requirement already satisfied: nvidia-cublas-cu12==12.6.4.1 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch->timm==1.0.27) (12.6.4.1)
+Requirement already satisfied: nvidia-cufft-cu12==11.3.0.4 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch->timm==1.0.27) (11.3.0.4)
+Requirement already satisfied: nvidia-curand-cu12==10.3.7.77 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch->timm==1.0.27) (10.3.7.77)
+Requirement already satisfied: nvidia-cusolver-cu12==11.7.1.2 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch->timm==1.0.27) (11.7.1.2)
+Requirement already satisfied: nvidia-cusparse-cu12==12.5.4.2 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch->timm==1.0.27) (12.5.4.2)
+Requirement already satisfied: nvidia-cusparselt-cu12==0.6.3 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch->timm==1.0.27) (0.6.3)
+Requirement already satisfied: nvidia-nccl-cu12==2.26.2 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch->timm==1.0.27) (2.26.2)
+Requirement already satisfied: nvidia-nvtx-cu12==12.6.77 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch->timm==1.0.27) (12.6.77)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.6.85 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch->timm==1.0.27) (12.6.85)
+Requirement already satisfied: nvidia-cufile-cu12==1.11.1.6 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch->timm==1.0.27) (1.11.1.6)
+Requirement already satisfied: triton==3.3.1 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch->timm==1.0.27) (3.3.1)
+Requirement already satisfied: setuptools>=40.8.0 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from triton==3.3.1->torch->timm==1.0.27) (84.2.1)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from sympy>=1.13.3->torch->timm==1.0.27) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from jinja2->torch->timm==1.0.27) (3.0.4)
+Installing collected packages: tzdata, truststore, trimesh, tqdm, scipy, safetensors, pyyaml, pyparsing, pillow-heif, opencv-python-headless, kiwisolver, idna, hf-xet, h5py, h11, fonttools, einops, cycler, contourpy, click, av, python-dateutil, httpcore2, anyio, pandas, matplotlib, httpx2, huggingface-hub, timm
+
+Successfully installed anyio-4.16.0 av-18.1.1 click-8.5.1 contourpy-1.3.3 cycler-0.12.1 einops-0.8.2 fonttools-4.69.1 h11-0.16.0 h5py-3.16.0 hf-xet-1.8.0 httpcore2-2.17.1 httpx2-2.17.1 huggingface-hub-2.5.0 idna-3.20 kiwisolver-1.5.1 matplotlib-3.11.2 opencv-python-headless-5.1.0.95 pandas-3.1.2 pillow-heif-1.9.0 pyparsing-3.3.3 python-dateutil-4.0.0 pyyaml-6.0.4 safetensors-0.8.0 scipy-1.17.1 timm-1.0.27 tqdm-4.70.1 trimesh-5.2.2 truststore-0.10.5 tzdata-2026.6
++ pip install xformers==0.0.31
+Looking in indexes: https://mirrors.cernet.edu.cn/pypi/web/simple
+Collecting xformers==0.0.31
+  Downloading xformers-0.0.31-cp39-abi3-manylinux_2_28_x86_64.whl (117.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 117.1/117.1 MB 45.5 MB/s  0:00:02
+Requirement already satisfied: numpy in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from xformers==0.0.31) (2.4.6)
+Requirement already satisfied: torch==2.7.1 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from xformers==0.0.31) (2.7.1)
+Requirement already satisfied: filelock in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch==2.7.1->xformers==0.0.31) (4.3.2)
+Requirement already satisfied: typing-extensions>=4.10.0 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch==2.7.1->xformers==0.0.31) (4.16.0)
+Requirement already satisfied: sympy>=1.13.3 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch==2.7.1->xformers==0.0.31) (1.14.0)
+Requirement already satisfied: networkx in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch==2.7.1->xformers==0.0.31) (3.6.1)
+Requirement already satisfied: jinja2 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch==2.7.1->xformers==0.0.31) (3.1.6)
+Requirement already satisfied: fsspec in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch==2.7.1->xformers==0.0.31) (2026.9.0)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.6.77 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch==2.7.1->xformers==0.0.31) (12.6.77)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.6.77 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch==2.7.1->xformers==0.0.31) (12.6.77)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.6.80 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch==2.7.1->xformers==0.0.31) (12.6.80)
+Requirement already satisfied: nvidia-cudnn-cu12==9.5.1.17 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch==2.7.1->xformers==0.0.31) (9.5.1.17)
+Requirement already satisfied: nvidia-cublas-cu12==12.6.4.1 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch==2.7.1->xformers==0.0.31) (12.6.4.1)
+Requirement already satisfied: nvidia-cufft-cu12==11.3.0.4 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch==2.7.1->xformers==0.0.31) (11.3.0.4)
+Requirement already satisfied: nvidia-curand-cu12==10.3.7.77 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch==2.7.1->xformers==0.0.31) (10.3.7.77)
+Requirement already satisfied: nvidia-cusolver-cu12==11.7.1.2 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch==2.7.1->xformers==0.0.31) (11.7.1.2)
+Requirement already satisfied: nvidia-cusparse-cu12==12.5.4.2 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch==2.7.1->xformers==0.0.31) (12.5.4.2)
+Requirement already satisfied: nvidia-cusparselt-cu12==0.6.3 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch==2.7.1->xformers==0.0.31) (0.6.3)
+Requirement already satisfied: nvidia-nccl-cu12==2.26.2 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch==2.7.1->xformers==0.0.31) (2.26.2)
+Requirement already satisfied: nvidia-nvtx-cu12==12.6.77 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch==2.7.1->xformers==0.0.31) (12.6.77)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.6.85 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch==2.7.1->xformers==0.0.31) (12.6.85)
+Requirement already satisfied: nvidia-cufile-cu12==1.11.1.6 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch==2.7.1->xformers==0.0.31) (1.11.1.6)
+Requirement already satisfied: triton==3.3.1 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from torch==2.7.1->xformers==0.0.31) (3.3.1)
+Requirement already satisfied: setuptools>=40.8.0 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from triton==3.3.1->torch==2.7.1->xformers==0.0.31) (84.2.1)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from sympy>=1.13.3->torch==2.7.1->xformers==0.0.31) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages (from jinja2->torch==2.7.1->xformers==0.0.31) (3.0.4)
+Installing collected packages: xformers
+Successfully installed xformers-0.0.31
++ pip install --no-deps -e external/ml-depth-pro-2
+Looking in indexes: https://mirrors.cernet.edu.cn/pypi/web/simple
+Obtaining file:///data/disk2/home/jzhao469/p3_gap/external/ml-depth-pro-2
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: depth_pro_2
+  Building editable for depth_pro_2 (pyproject.toml): started
+  Building editable for depth_pro_2 (pyproject.toml): finished with status 'done'
+  Created wheel for depth_pro_2: filename=depth_pro_2-0.1-0.editable-py3-none-any.whl size=10175 sha256=28ef8377ef09c07bb198200349477b2d7bf14e8f935ef8c4ae4ce14161552038
+  Stored in directory: /tmp/pip-ephem-wheel-cache-b3os0s2y/wheels/3e/32/74/ec524785afef69e3d81367055ffa01ecc71cbc6318b29e535a
+Successfully built depth_pro_2
+Installing collected packages: depth_pro_2
+Successfully installed depth_pro_2-0.1
++ pip install --no-deps -e external/UniDepth
+Looking in indexes: https://mirrors.cernet.edu.cn/pypi/web/simple
+Obtaining file:///data/disk2/home/jzhao469/p3_gap/external/UniDepth
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  /tmp/pip-build-env-belh07ko/overlay/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+  !!
+  
+          ********************************************************************************
+          Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+  
+          By 2027-Feb-18, you need to update your project and remove deprecated calls
+          or your builds will no longer be supported.
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    corresp(dist, value, root_dir)
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+  /tmp/pip-build-env-belh07ko/overlay/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+  !!
+  
+          ********************************************************************************
+          Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+  
+          By 2027-Feb-18, you need to update your project and remove deprecated calls
+          or your builds will no longer be supported.
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    corresp(dist, value, root_dir)
+Building wheels for collected packages: unidepth
+  Building editable for unidepth (pyproject.toml): started
+  Building editable for unidepth (pyproject.toml): finished with status 'done'
+  /tmp/pip-build-env-belh07ko/overlay/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+  !!
+  
+          ********************************************************************************
+          Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+  
+          By 2027-Feb-18, you need to update your project and remove deprecated calls
+          or your builds will no longer be supported.
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    corresp(dist, value, root_dir)
+  /tmp/pip-build-env-belh07ko/overlay/lib/python3.11/site-packages/setuptools/command/editable_wheel.py:354: BuildBackendWarning: Editable installation.
+  !!
+  
+          ********************************************************************************
+          Please be careful with folders in your working directory with the same
+          name as your package as they may take precedence during imports.
+          ********************************************************************************
+  
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+  Created wheel for unidepth: filename=unidepth-0.1-0.editable-py3-none-any.whl size=13903 sha256=78480088b142d05c2d21a4b923d5549923046c8143fceecedc3cf3456c6ede1c
+  Stored in directory: /tmp/pip-ephem-wheel-cache-3k3yesg3/wheels/33/3e/97/754cbacce994c6da4b471256ade3827297d58c0945c27f9d47
+Successfully built unidepth
+Installing collected packages: unidepth
+Successfully installed unidepth-0.1
++ pip install --no-deps -e external/utils3d-moge -e external/pipeline
+Looking in indexes: https://mirrors.cernet.edu.cn/pypi/web/simple
+Obtaining file:///data/disk2/home/jzhao469/p3_gap/external/utils3d-moge
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  /tmp/pip-build-env-2u5timwj/overlay/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+  !!
+  
+          ********************************************************************************
+          Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+  
+          By 2027-Feb-18, you need to update your project and remove deprecated calls
+          or your builds will no longer be supported.
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    corresp(dist, value, root_dir)
+  /tmp/pip-build-env-2u5timwj/overlay/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:61: BuildBackendWarning: License classifiers are deprecated.
+  !!
+  
+          ********************************************************************************
+          Please consider removing the following classifiers in favor of a SPDX license expression:
+  
+          License :: OSI Approved :: MIT License
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    dist._finalize_license_expression()
+  /tmp/pip-build-env-2u5timwj/overlay/lib/python3.11/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+  !!
+  
+          ********************************************************************************
+          Please consider removing the following classifiers in favor of a SPDX license expression:
+  
+          License :: OSI Approved :: MIT License
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    self._finalize_license_expression()
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+  /tmp/pip-build-env-2u5timwj/overlay/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+  !!
+  
+          ********************************************************************************
+          Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+  
+          By 2027-Feb-18, you need to update your project and remove deprecated calls
+          or your builds will no longer be supported.
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    corresp(dist, value, root_dir)
+  /tmp/pip-build-env-2u5timwj/overlay/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:61: BuildBackendWarning: License classifiers are deprecated.
+  !!
+  
+          ********************************************************************************
+          Please consider removing the following classifiers in favor of a SPDX license expression:
+  
+          License :: OSI Approved :: MIT License
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    dist._finalize_license_expression()
+  /tmp/pip-build-env-2u5timwj/overlay/lib/python3.11/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+  !!
+  
+          ********************************************************************************
+          Please consider removing the following classifiers in favor of a SPDX license expression:
+  
+          License :: OSI Approved :: MIT License
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    self._finalize_license_expression()
+Obtaining file:///data/disk2/home/jzhao469/p3_gap/external/pipeline
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  /tmp/pip-build-env-i_51xphx/overlay/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+  !!
+  
+          ********************************************************************************
+          Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+  
+          By 2027-Feb-18, you need to update your project and remove deprecated calls
+          or your builds will no longer be supported.
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    corresp(dist, value, root_dir)
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+  /tmp/pip-build-env-i_51xphx/overlay/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+  !!
+  
+          ********************************************************************************
+          Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+  
+          By 2027-Feb-18, you need to update your project and remove deprecated calls
+          or your builds will no longer be supported.
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    corresp(dist, value, root_dir)
+Building wheels for collected packages: utils3d_moge, pipeline
+  Building editable for utils3d_moge (pyproject.toml): started
+  Building editable for utils3d_moge (pyproject.toml): finished with status 'done'
+  /tmp/pip-build-env-2u5timwj/overlay/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+  !!
+  
+          ********************************************************************************
+          Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+  
+          By 2027-Feb-18, you need to update your project and remove deprecated calls
+          or your builds will no longer be supported.
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    corresp(dist, value, root_dir)
+  /tmp/pip-build-env-2u5timwj/overlay/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:61: BuildBackendWarning: License classifiers are deprecated.
+  !!
+  
+          ********************************************************************************
+          Please consider removing the following classifiers in favor of a SPDX license expression:
+  
+          License :: OSI Approved :: MIT License
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    dist._finalize_license_expression()
+  /tmp/pip-build-env-2u5timwj/overlay/lib/python3.11/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+  !!
+  
+          ********************************************************************************
+          Please consider removing the following classifiers in favor of a SPDX license expression:
+  
+          License :: OSI Approved :: MIT License
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    self._finalize_license_expression()
+  /tmp/pip-build-env-2u5timwj/overlay/lib/python3.11/site-packages/setuptools/command/editable_wheel.py:354: BuildBackendWarning: Editable installation.
+  !!
+  
+          ********************************************************************************
+          Please be careful with folders in your working directory with the same
+          name as your package as they may take precedence during imports.
+          ********************************************************************************
+  
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+  Created wheel for utils3d_moge: filename=utils3d_moge-1.7-0.editable-py3-none-any.whl size=13871 sha256=518f1d49888864a9584bdde415e3148d191945ffa73f6b303f348bbdd1301ff4
+  Stored in directory: /tmp/pip-ephem-wheel-cache-l54qca8p/wheels/35/fd/c3/39f729047bc27981670d95c2873dc80292355df6b2f9a50da1
+  Building editable for pipeline (pyproject.toml): started
+  Building editable for pipeline (pyproject.toml): finished with status 'done'
+  /tmp/pip-build-env-i_51xphx/overlay/lib/python3.11/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+  !!
+  
+          ********************************************************************************
+          Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+  
+          By 2027-Feb-18, you need to update your project and remove deprecated calls
+          or your builds will no longer be supported.
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    corresp(dist, value, root_dir)
+  /tmp/pip-build-env-i_51xphx/overlay/lib/python3.11/site-packages/setuptools/command/editable_wheel.py:354: BuildBackendWarning: Editable installation.
+  !!
+  
+          ********************************************************************************
+          Please be careful with folders in your working directory with the same
+          name as your package as they may take precedence during imports.
+          ********************************************************************************
+  
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+  Created wheel for pipeline: filename=pipeline-1.0.0-0.editable-py3-none-any.whl size=6807 sha256=83d36f5a5eebd38fb1cbd2ca740c6637e604fe6305b30acd61b2eaf6d04c2b8c
+  Stored in directory: /tmp/pip-ephem-wheel-cache-l54qca8p/wheels/f2/f1/bc/a0152f6fd14b1d026a5b08130f868c6a0ab57dd5d96e604a63
+Successfully built utils3d_moge pipeline
+Installing collected packages: utils3d_moge, pipeline
+
+Successfully installed pipeline-1.0.0 utils3d_moge-1.7
++ pip install --no-deps -e external/MoGe
+Looking in indexes: https://mirrors.cernet.edu.cn/pypi/web/simple
+Obtaining file:///data/disk2/home/jzhao469/p3_gap/external/MoGe
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: moge
+  Building editable for moge (pyproject.toml): started
+  Building editable for moge (pyproject.toml): finished with status 'done'
+  /tmp/pip-build-env-15us8uyg/overlay/lib/python3.11/site-packages/setuptools/command/editable_wheel.py:354: BuildBackendWarning: Editable installation.
+  !!
+  
+          ********************************************************************************
+          Please be careful with folders in your working directory with the same
+          name as your package as they may take precedence during imports.
+          ********************************************************************************
+  
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+  Created wheel for moge: filename=moge-3.0.0-0.editable-py3-none-any.whl size=13640 sha256=b5cfce7e8083ba2163287d8f4940cfd3e657989ecef80857597bd1e48a4772f5
+  Stored in directory: /tmp/pip-ephem-wheel-cache-m5yh2kic/wheels/f3/e2/0e/21efb8502ac0ae0afd3ca5de50944ab38e0e3c4bedab85b000
+Successfully built moge
+Installing collected packages: moge
+Successfully installed moge-3.0.0
++ python -c 'import torch;print('\''TORCH'\'',torch.__version__,torch.cuda.is_available())'
+TORCH 2.7.1+cu126 True
++ echo SETUP_DONE
+SETUP_DONE

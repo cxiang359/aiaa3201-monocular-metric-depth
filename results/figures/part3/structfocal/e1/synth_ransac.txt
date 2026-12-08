@@ -1,0 +1,1 @@
+synthetic + Kinect noise: pairs 37, angle median 89.85 deg, f median 546.5 (true 542.8)
