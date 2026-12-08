@@ -1,0 +1,10 @@
+# Stage 1b (PREREG_stage1b.md): geometry-only GeoAnchor + multi-camera data (ARKitScenes + SUN RGB-D without NYU),
+# AbsRel-shaped focal loss, evidence bound 1.5, separate fallback thresholds for 2-3 frame clips.
+inherit: geo_only.yaml
+model:
+  bound: 1.5
+loss:
+  f_type: absrel
+data:
+  manifests: [train, sun]
+  store_suffix: _v2

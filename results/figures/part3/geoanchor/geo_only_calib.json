@@ -1,0 +1,20 @@
+{
+ "single": {
+  "kappa": 4.0,
+  "sigma_max": 0.25194159150123596,
+  "n": 1344,
+  "dev_mean_err": 0.24782940199691525,
+  "dev_mean_err_dp2": 0.2988068382460153,
+  "dev_worse_unit": 0.0,
+  "dev_adopted": 0.12425595238095238
+ },
+ "video": {
+  "kappa": 4.0,
+  "sigma_max": Infinity,
+  "n": 69,
+  "dev_mean_err": 0.045523554876284754,
+  "dev_mean_err_dp2": 0.31799865970927954,
+  "dev_worse_unit": 0.0,
+  "dev_adopted": 0.5652173913043478
+ }
+}

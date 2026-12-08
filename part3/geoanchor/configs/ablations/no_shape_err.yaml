@@ -1,0 +1,2 @@
+inherit: ../geo_only.yaml
+drop: [abs, shape_err]

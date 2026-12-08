@@ -1,0 +1,29 @@
+{
+ "single": {
+  "kappa": 4.0,
+  "sigma_max": 0.3636929988861084,
+  "n": 1344,
+  "dev_mean_err": 0.25576510138281655,
+  "dev_mean_err_dp2": 0.2988068382460153,
+  "dev_worse_unit": 0.0,
+  "dev_adopted": 0.10639880952380952
+ },
+ "short": {
+  "kappa": 2.0,
+  "sigma_max": Infinity,
+  "n": 276,
+  "dev_mean_err": 0.11705979449586754,
+  "dev_mean_err_dp2": 0.31806370077243046,
+  "dev_worse_unit": 0.0,
+  "dev_adopted": 0.4492753623188406
+ },
+ "video": {
+  "kappa": 1.5,
+  "sigma_max": Infinity,
+  "n": 69,
+  "dev_mean_err": 0.04018433101178295,
+  "dev_mean_err_dp2": 0.31799865970927954,
+  "dev_worse_unit": 0.0,
+  "dev_adopted": 0.7101449275362319
+ }
+}
