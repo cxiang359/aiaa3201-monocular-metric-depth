@@ -23,6 +23,13 @@ _TL = threading.local()
 
 
 def fetch_member(job):
+    try:
+        return _fetch_member(job)
+    except Exception as ex:  # noqa: BLE001  never stop the whole download for one member; it is retried next run
+        return dict(seq=job[2][0].split("/")[-2], key=os.path.basename(job[2][0])[:-4], f35=None, error=str(ex))
+
+
+def _fetch_member(job):
     url, size, info, out = job
     seq, k = info[0].split("/")[-2], os.path.basename(info[0])[:-4]
     dst = f"{out}/png/{seq}_{k}.png"
@@ -96,7 +103,10 @@ def main():
             recs.append(r)
             if n % 100 == 0:
                 print(f"{n + 1}/{len(jobs)} {r['seq']}_{r['key']} f35={r['f35']}", flush=True)
+    errs = [r for r in recs if r.get("error")]
+    recs = [r for r in recs if not r.get("error")]
     man, skipped = build_manifest(a.out, a.server_root, idx, recs)
+    print(f"FETCH_ERRORS {len(errs)}", flush=True)
     n_img = sum(len(c["frames"]) for c in man)
     print(f"{len(recs)} JPGs read, {sum(1 for r in recs if not r['f35'])} without f35; skipped sequences {skipped}; "
           f"{len(man)} sequences / {n_img} images in the manifest", flush=True)
