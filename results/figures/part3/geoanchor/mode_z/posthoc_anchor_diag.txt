@@ -1,0 +1,13 @@
+SR-RAW B1 short 2.3 mid 6.8 long 20.9 pooled 9.3 | dev 
+SR-RAW E6 short 4.4 mid 7.0 long 3.6 pooled 4.5 | dev 
+SR-RAW TF-A1 short 11.8 mid 9.7 long 14.1 pooled 12.3 | dev 18.07
+SR-RAW TF-A2 short 53.9 mid 53.3 long 55.6 pooled 54.5 | dev 5.23
+SR-RAW TF-A3 short 14.2 mid 12.2 long 16.3 pooled 14.6 | dev 15.5
+SR-RAW TF-A4 short 33.6 mid 31.9 long 35.5 pooled 34.1 | dev 10.49
+PZ test B1 PZ-A arkit 29.5 PZ-B bonn 18.7 PZ-D arkit 30.1
+PZ test FT2 PZ-A arkit 7.4 PZ-B bonn 10.0 PZ-D arkit 7.6
+PZ test E6 PZ-A arkit 11.0 PZ-B bonn 15.0 PZ-D arkit 30.1
+PZ test TF-A1 PZ-A arkit 29.0 PZ-B bonn 12.5 PZ-D arkit 29.3
+PZ test TF-A2 PZ-A arkit 5.9 PZ-B bonn 5.6 PZ-D arkit 7.5
+PZ test TF-A3 PZ-A arkit 23.2 PZ-B bonn 12.3 PZ-D arkit 18.1
+PZ test TF-A4 PZ-A arkit 15.5 PZ-B bonn 8.1 PZ-D arkit 17.2
