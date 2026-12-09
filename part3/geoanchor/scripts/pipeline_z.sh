@@ -14,6 +14,13 @@ M=$G/manifests
 W=${WORKERS:-8}
 stage() { echo "=== $(date '+%F %T') $*"; }
 infer_done() { [ "$(grep -c ZINFER_DONE gz_inf.log 2>/dev/null)" -ge "$1" ]; }
+wait_infer() {  # wait for the n-th ZINFER_DONE; abort (not hang) if the GPU chain died
+  until infer_done "$1"; do
+    pgrep -u "$USER" -f run_zinfer.sh > /dev/null || { echo "GPU chain died: $(grep -v -i warn gz_inf.log | tail -n 3)"; exit 1; }
+    sleep 30
+  done
+  echo "inference failures so far: $(grep -c '^FAIL' gz_inf.log)"
+}
 
 stage "GPU chain"
 cat > $G/run_zinfer.sh <<EOF
@@ -22,13 +29,13 @@ source /opt/miniconda3/etc/profile.d/conda.sh && conda activate ~/p3_gap/env
 export HF_ENDPOINT=https://hf-mirror.com
 cd ~/p3_gap
 P="python $C/precompute/mode_z_infer.py"
-\$P --manifest $M/z_dev.json --single && \$P --manifest $M/z_test.json --single && \$P --manifest $M/z_val.json && \$P --manifest $M/z_train.json
+\$P --manifest $M/z_dev.json --single && \$P --manifest $M/z_val.json && \$P --manifest $M/z_train.json && \$P --manifest $M/z_test.json --single
 EOF
 chmod +x $G/run_zinfer.sh
 rm -f gz_inf.pid; bash launch.sh gz_inf $G/run_zinfer.sh
 
 stage "dev features"
-until infer_done 1; do sleep 30; done
+wait_infer 1
 python $C/precompute/mode_z_features.py --manifest $M/z_dev.json --workers $W | tail -n 2
 python $C/precompute/build_z_store.py --split dev || exit 1
 
@@ -39,14 +46,15 @@ python $C/precompute/z_to_v.py --split dev --workers $W | tail -n 2
 stage "Phase 3 TF selection (dev)"
 python $C/run_eval_z.py --experiment tf --split dev || exit 1
 
-stage "train / val features (loops while DP2 runs)"
+stage "val / train features (loops while DP2 runs; GPU order dev -> val -> train -> test)"
 while true; do
-  d=0; infer_done 4 && d=1
-  python $C/precompute/mode_z_features.py --manifest $M/z_test.json $M/z_val.json $M/z_train.json --workers $W | tail -n 1
+  d=0; infer_done 3 && d=1
+  pgrep -u "$USER" -f run_zinfer.sh > /dev/null || infer_done 3 || { echo "GPU chain died"; exit 1; }
+  python $C/precompute/mode_z_features.py --manifest $M/z_val.json $M/z_train.json --workers $W | tail -n 1
   [ $d = 1 ] && break
   sleep 60
 done
-python $C/precompute/mode_z_features.py --manifest $M/z_test.json $M/z_val.json $M/z_train.json --workers $W | tail -n 1
+python $C/precompute/mode_z_features.py --manifest $M/z_val.json $M/z_train.json --workers $W | tail -n 1
 python $C/precompute/build_z_store.py --split train val || exit 1
 
 stage "Phase 4 learned Mode Z"
@@ -59,18 +67,8 @@ python $C/calibrate_z.py --runs z_l1_s0 z_l2_s0 z_l3_s0 || exit 1
 python $C/run_eval_z.py --experiment final --split dev --runs z_l1_s0 z_l2_s0 z_l3_s0 --workers $W > $G/z_final_dev.txt 2>&1
 tail -n 40 $G/z_final_dev.txt
 
-stage "Phase 6 test: add the downloaded Bonn windows (deterministic regeneration), DP2, features"
-cp $M/z_test.json $M/z_test_before_bonn.json
-python $C/data/make_zoom_manifest.py --size main | tail -n 1
-python - <<PY
-import json
-a = {c["name"]: c for c in json.load(open("$M/z_test_before_bonn.json"))}
-b = {c["name"]: c for c in json.load(open("$M/z_test.json"))}
-same = all(json.dumps(a[k], sort_keys=True) == json.dumps(b[k], sort_keys=True) for k in a)
-print("test PZ-A / PZ-D unchanged by regeneration:", same, "| added:", sorted(set(b) - set(a))[:3], len(set(b) - set(a)))
-assert same and set(a) <= set(b)
-PY
-python $C/precompute/mode_z_infer.py --manifest $M/z_test.json --single | tail -n 1
+stage "Phase 6 test (Bonn windows already in z_test.json, regenerated 12-09 11:55 with all 4 sequences)"
+wait_infer 4
 python $C/precompute/mode_z_features.py --manifest $M/z_test.json --workers $W | tail -n 1
 python $C/precompute/build_z_store.py --split test || exit 1
 python $C/precompute/z_to_v.py --split test --workers $W | tail -n 2

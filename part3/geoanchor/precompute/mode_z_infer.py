@@ -60,7 +60,11 @@ def main():
         if os.path.exists(dst):
             continue
         t0 = time.time()
-        imgs = load_frames(c)
+        try:
+            imgs = load_frames(c)
+        except Exception as ex:  # noqa: BLE001  log and continue; the count is checked by the pipeline
+            print(f"FAIL {c['name']}: {type(ex).__name__}: {ex}", flush=True)
+            continue
         H, W = imgs[0].shape[:2]
         assert (W, H) == (c["W"], c["H"]), (c["name"], W, H)
         s = max(1, int(round(W / a.target_w)))

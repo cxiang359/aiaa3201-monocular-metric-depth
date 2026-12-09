@@ -151,8 +151,11 @@ def identity_controls(sources, rng, prefix, split, extra_meta):
 
 def bonn_windows(seq_dir, name, n_win, rng, split, T=9, step=3):
     """Real camera / object motion + dynamic crop (PZ-B). RGB paired with the nearest depth timestamp."""
+    # only frames present on disk (the local copies of the used dev sequences hold the first 190 frames)
     rgb = [l.split() for l in open(f"{seq_dir}/rgb.txt") if not l.startswith("#")]
+    rgb = [r for r in rgb if os.path.exists(f"{seq_dir}/{r[1]}")]
     dep = [l.split() for l in open(f"{seq_dir}/depth.txt") if not l.startswith("#")]
+    dep = [d for d in dep if os.path.exists(f"{seq_dir}/{d[1]}")]
     dt = np.array([float(d[0]) for d in dep])
     span = (T - 1) * step
     starts = np.linspace(0, len(rgb) - span - 1, n_win).round().astype(int)
@@ -271,6 +274,10 @@ def main():
         assert "NYUdata" not in c["frames"][0]["rgb"]
         if c["dataset"] == "arkit_train":
             assert fd[c["vid"]][1] == "Training"
+    # every referenced file must exist (an unreadable Bonn frame stopped the 2026-12-09 night run)
+    missing = [(c["name"], f[k]) for v in out.values() for c in v for f in c["frames"] for k in ("rgb", "depth")
+               if f.get(k) and not os.path.exists(f[k] if os.path.isabs(f[k]) else f"{DATA}/{f[k]}")]
+    assert not missing, f"{len(missing)} missing files, e.g. {missing[:3]}"
     os.makedirs(MANIFESTS, exist_ok=True)
     tag = "" if a.size == "main" else f"_{a.size}"
     for k, v in out.items():
