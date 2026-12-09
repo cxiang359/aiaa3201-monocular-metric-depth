@@ -226,9 +226,11 @@ def summarize(d, X, depth_rows, methods):
                         focal_signed_mean=float(fm["signed"].mean()), jf=float(fm["jf"].mean()),
                         d10=float(np.mean(fm["frame_abs"] < 0.10)), d25=float(np.mean(fm["frame_abs"] < 0.25)))
             rows = [depth_rows[i][k] for i in sel if depth_rows[i] and k in depth_rows[i]]
-            if rows:
-                for q in rows[0]:
-                    G[k][q] = float(np.mean([r[q] for r in rows]))
+            if rows:  # J(k) exists only for pure-zoom sequences: average each metric over the rows that have it
+                for q in sorted({q for r in rows for q in r}):
+                    v = [r[q] for r in rows if q in r]
+                    G[k][q] = float(np.mean(v))
+                    G[k][f"n_{q}"] = len(v)
                 G[k]["n_depth"] = len(rows)
         out[f"{g[0]} {g[1]}"] = G
     return out
