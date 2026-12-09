@@ -1,0 +1,253 @@
+"""GeoAnchor-U evaluation (UNIFIED_PLAN.md). Re-uses every existing cache; no new GPU inference.
+
+Parts
+  v       --split dev | test | nyu   V / S routing on the stage-1 store (E2 dev / E2 test / NYU 654 x 3):
+                                     dp2, r0 (= E2), ft2 (raw), gt, U_<rule> for the 5 candidate rules.
+                                     NYU is single-image -> S: U must equal Depth Pro 2 bit for bit (asserted).
+  z       --split dev | test | srraw Z routing on the Mode Z store (PZ dev / PZ test / SR-RAW 341):
+                                     B0, B1, FT2, E6, TF (Mode Z, calibrated), O1, U_<rule>_<frame_rule> (5 x 3).
+  select                             the dev selection rule of UNIFIED_PLAN.md 2.5 on all of the above
+                                     (every one of these sets is already used -> all of them are dev for stage 3).
+
+    env/bin/python code/part3/geoanchor/run_eval_u.py --part v --split dev
+    env/bin/python code/part3/geoanchor/run_eval_u.py --part z --split srraw
+    env/bin/python code/part3/geoanchor/run_eval_u.py --part select
+"""
+import argparse
+import json
+import math
+import os
+import sys
+from multiprocessing import Pool
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from geoanchor import unified as U  # noqa: E402
+from paths import GA, MANIFESTS, RUNS, STORE  # noqa: E402
+
+OUT = f"{GA}/u_runs"
+Q = ("abs_rel", "delta1", "rmse")
+ZCFG = [f"U_{r}_{f}" for r in U.RULES for f in U.FRAME_RULES]
+SR_BINS = (("short", 0, 50), ("mid", 50, 100), ("long", 100, 1e9), ("pooled", 0, 1e9))
+
+
+def r3(x):
+    return round(float(x), 3)
+
+
+def not_worse(g, b):
+    return r3(g["abs_rel"]) <= r3(b["abs_rel"]) and r3(g["delta1"]) >= r3(b["delta1"]) and r3(g["rmse"]) <= r3(b["rmse"])
+
+
+# ------------------------------------------------------------------------------------------------ V / S
+def part_v(a):
+    import torch
+    from run_eval import nyu_job, video_job
+    d = torch.load(f"{STORE}/{a.split}.pt", weights_only=False)
+    ft2 = json.load(open(f"{RUNS}/ft_head_v2/focals_{a.split}.json"))
+    clips = {} if a.split == "nyu" else {c["name"]: c for c in json.load(open(f"{MANIFESTS}/{a.split}.json"))}
+    rows, jobs = [], []
+    for i, m in enumerate(d["meta"]):
+        if m["kind"] != "full":
+            continue
+        f0, fs = float(m["f0"]), float(m["r0_focal"])
+        f_gt = f0 * math.exp(float(d["y"][i]))
+        foc = dict(dp2=f0, r0=U.pick(f0, dict(struct=fs), "struct")[0], ft2=float(ft2[m["name"]]), gt=f_gt)
+        src = {}
+        for r in U.RULES:
+            if a.split == "nyu" or m["T"] == 1:  # S: single images are never corrected
+                foc[f"U_{r}"], src[r] = U.single(f0), "single"
+                assert foc[f"U_{r}"] == f0
+            else:
+                foc[f"U_{r}"], src[r] = U.video(f0, fs, float(ft2[m["name"]]), r)
+        rows.append(dict(clip=m["name"], dataset=m["dataset"], crop=float(m["crop_factor"]), T=int(m["T"]), focal=foc,
+                         src=src, focal_err_pct={k: 100 * (v / f_gt - 1) for k, v in foc.items()}))
+        jobs.append((dict(m), foc, clips.get(m["name"])))
+    with Pool(a.workers) as p:
+        mets = p.map(nyu_job if a.split == "nyu" else video_job, jobs, chunksize=2)
+    keep = []
+    for r, mt in zip(rows, mets):
+        if "missing_gt" in mt:
+            continue
+        r["metrics"] = mt
+        keep.append(r)
+    print(f"V {a.split}: {len(keep)} clips with GT ({len(rows) - len(keep)} skipped without GT)")
+    methods = list(keep[0]["focal"])
+    res = dict(split=a.split, rows=keep, groups=group_v(keep, methods))
+    print_v(res["groups"], methods)
+    if a.split == "nyu":
+        same = all(r["focal"][f"U_{x}"] == r["focal"]["dp2"] for r in keep for x in U.RULES)
+        print(f"S check (NYU): U focal bit-identical to Depth Pro 2 on all {len(keep)} images: {same}")
+        res["S_bitwise_identical"] = same
+    json.dump(res, open(f"{OUT}/v_{a.split}.json", "w"), indent=1, default=float)
+
+
+def group_v(rows, methods):
+    G = {}
+    for key in sorted({(r["dataset"], r["crop"]) for r in rows}) + [("pooled", None)]:
+        R = rows if key[0] == "pooled" else [r for r in rows if (r["dataset"], r["crop"]) == key]
+        name = "pooled" if key[0] == "pooled" else f"{key[0]} {key[1]}x"
+        G[name] = dict(n=len(R), **{k: {q: float(np.mean([r["metrics"][k][q] for r in R])) for q in Q} for k in methods},
+                       adopted={x: int(sum(r["src"][x] not in ("dp2", "single") for r in R)) for x in U.RULES},
+                       focal_abs_err_median_pct={k: float(np.median([abs(r["focal_err_pct"][k]) for r in R]))
+                                                 for k in methods})
+    return G
+
+
+def print_v(G, methods):
+    print("group".ljust(16) + " n  " + "".join(f"{k:>21s}" for k in methods))
+    for g, v in G.items():
+        print(f"{g:16s}{v['n']:3d}  " + "".join(f"  {v[k]['abs_rel']:.3f} {v[k]['delta1']:.3f} {v[k]['rmse']:.3f}"
+                                                 for k in methods))
+
+
+# ------------------------------------------------------------------------------------------------ Z
+def z_focals(d):
+    """U_<rule>_<frame_rule> per sequence, as log(f / W) padded to the store's T."""
+    import torch
+    T = d["gt"].shape[1]
+    X = {k: torch.zeros_like(d["gt"]) for k in ZCFG}
+    srcs = {k: [] for k in ZCFG}
+    for n, m in enumerate(d["meta"]):
+        t, W = m["T"], m["W"]
+        f_dp2 = np.array(m["f_frame"], dtype=np.float64)
+        f_ft2 = np.array(m["f_ft2"], dtype=np.float64)
+        am = d["amask"][n, :t, 2].numpy()
+        f_st = np.where(am, np.exp(d["anchors"][n, :t, 2].numpy()) * W, np.nan)
+        edges = {(int(i), int(j)): float(l) for (i, j), l, ok in
+                 zip(d["edge_index"][n].tolist(), d["edge_l"][n].tolist(), d["emask"][n].tolist()) if ok}
+        for r in U.RULES:
+            for fr in U.FRAME_RULES:
+                f, info = U.zoom_sequence(f_dp2, f_st, f_ft2, edges, r, fr)
+                x = np.log(f / W)
+                X[f"U_{r}_{fr}"][n] = torch.tensor(list(x) + [x[-1]] * (T - t), dtype=torch.float64)
+                srcs[f"U_{r}_{fr}"].append(dict(src=info["src"], adopted=int(info["adopted"].sum())))
+    return X, srcs
+
+
+def part_z(a):
+    import torch
+    from run_eval_z import RUNS as ZRUNS, apply_calib, baselines, depth_all, focal_metrics, run_tf, summarize
+    from train_z import load
+    d = load(a.split)
+    X = baselines(d)
+    X = {k: X[k] for k in ("B0", "B1", "FT2", "E6", "O1")}
+    tf = json.load(open(f"{ZRUNS}/select_tf.json"))["config"]
+    x, rms = run_tf(d, tf)
+    X["TF"], _ = apply_calib(x, rms, X["B1"], json.load(open(f"{ZRUNS}/calib_TF.json")))
+    XU, srcs = z_focals(d)
+    X.update(XU)
+    methods = ["B0", "B1", "FT2", "E6", "TF", *ZCFG, "O1"]
+    res = dict(split=a.split, src={k: srcs[k] for k in ZCFG})
+    if a.split == "srraw":
+        res["groups"] = srraw_bins(d, X, [k for k in methods if k != "O1"])
+        for g, G in res["groups"].items():
+            print(f"{g:7s} n={G['n']:4d} " + "  ".join(f"{k} {G[k]['abs_median']:.1f}" for k in methods if k in G))
+    else:
+        rows = depth_all(d, X, {}, a.split, a.workers)
+        S = summarize(d, X, rows, methods)
+        res["summary"] = S
+        for g, G in S.items():
+            print(f"== {g} (n={G['n']})")
+            for k in methods:
+                if k in G:
+                    print(f"  {k:22s} " + "  ".join(f"{q} {G[k][q]:.4f}" for q in
+                                                    ("focal_abs_mean", "jf", "abs_rel", "delta1", "rmse", "t1_jump", "J1")
+                                                    if q in G[k]))
+    json.dump(res, open(f"{OUT}/z_{a.split}.json", "w"), indent=1, default=float)
+
+
+def srraw_bins(d, X, methods):
+    man = {c["name"]: c for c in json.load(open(f"{MANIFESTS}/z_srraw.json"))}
+    mm, err = [], {k: [] for k in methods}
+    for n, m in enumerate(d["meta"]):
+        fr = man[m["name"]]["frames"]
+        for t in range(m["T"]):
+            mm.append(fr[t]["focal_mm"])
+            for k in methods:
+                err[k].append(float(np.expm1(X[k][n, t] - d["gt"][n, t])))
+    mm = np.array(mm)
+    out = {}
+    for name, lo, hi in SR_BINS:
+        s = (mm >= lo) & (mm < hi)
+        out[name] = dict(n=int(s.sum()), **{k: dict(abs_median=100 * float(np.median(np.abs(np.array(err[k])[s]))),
+                                                    signed_median=100 * float(np.median(np.array(err[k])[s])),
+                                                    over25=float(np.mean(np.abs(np.array(err[k])[s]) > 0.25)))
+                                            for k in methods})
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ selection
+def part_select(a):
+    V = [json.load(open(f"{OUT}/v_{s}.json")) for s in ("dev", "test")]
+    rows = [r for v in V for r in v["rows"]]
+    methods = ["dp2", *[f"U_{r}" for r in U.RULES]]
+    G = group_v(rows, methods)
+    unit = [g for g in G if g.endswith(" 1.0x")]
+    vres = {}
+    for r in U.RULES:
+        k = f"U_{r}"
+        vres[r] = dict(unit_ok={g: not_worse(G[g][k], G[g]["dp2"]) for g in unit}, pooled=G["pooled"][k])
+        vres[r]["ok"] = all(vres[r]["unit_ok"].values())
+    ok = [r for r in U.RULES if vres[r]["ok"]]
+    if ok:
+        best = min(G["pooled"][f"U_{r}"]["abs_rel"] for r in ok)
+        rule = next(r for r in U.RULES if r in ok and G["pooled"][f"U_{r}"]["abs_rel"] <= best + 0.001)
+    else:
+        rule = None
+    print(f"V-dev (E2 dev + E2 test, {len(rows)} clips): pooled AbsRel DP2 {G['pooled']['dp2']['abs_rel']:.4f}")
+    for r in U.RULES:
+        print(f"  {r:13s} pooled {vres[r]['pooled']['abs_rel']:.4f} {vres[r]['pooled']['delta1']:.3f} "
+              f"{vres[r]['pooled']['rmse']:.3f}  1.0x ok {vres[r]['ok']}  {vres[r]['unit_ok']}")
+    print(f"  -> V rule: {rule}")
+    Z = {s: json.load(open(f"{OUT}/z_{s}.json")) for s in ("dev", "test", "srraw")}
+    zres = {}
+    if rule:
+        sr = Z["srraw"]["groups"]
+        for fr in U.FRAME_RULES:
+            k = f"U_{rule}_{fr}"
+            pz = {}
+            for s in ("dev", "test"):
+                S = Z[s]["summary"]
+                for g in ("PZ-A arkit", "PZ-B bonn", "PZ-D arkit"):
+                    if g in S:
+                        pz.setdefault(g, []).append((S[g]["n"], S[g][k]["focal_abs_mean"], S[g]["B1"]["focal_abs_mean"]))
+            avg = {g: (sum(n * u for n, u, _ in v) / sum(n for n, _, _ in v), sum(n * b for n, _, b in v) / sum(n for n, _, _ in v))
+                   for g, v in pz.items()}
+            cons = dict(srraw_short=sr["short"][k]["abs_median"] <= sr["short"]["B1"]["abs_median"] + 0.1,
+                        srraw_mid=sr["mid"][k]["abs_median"] <= sr["mid"]["B1"]["abs_median"] + 0.1,
+                        pzd=avg["PZ-D arkit"][0] <= avg["PZ-D arkit"][1] + 0.005)
+            obj = np.mean([avg["PZ-A arkit"][0] / avg["PZ-A arkit"][1], avg["PZ-B bonn"][0] / avg["PZ-B bonn"][1],
+                           sr["pooled"][k]["abs_median"] / sr["pooled"]["B1"]["abs_median"]])
+            zres[fr] = dict(constraints=cons, ok=all(cons.values()), objective=float(obj), pz=avg,
+                            srraw={b: sr[b][k]["abs_median"] for b in ("short", "mid", "long", "pooled")})
+            print(f"  Z {fr:5s} obj {obj:.3f} ok {all(cons.values())} {cons}  PZ-A {avg['PZ-A arkit'][0]:.4f} "
+                  f"PZ-B {avg['PZ-B bonn'][0]:.4f} PZ-D {avg['PZ-D arkit'][0]:.4f}  SR-RAW " +
+                  " ".join(f"{b} {sr[b][k]['abs_median']:.1f}" for b in ("short", "mid", "long", "pooled")))
+        zok = [f for f in U.FRAME_RULES if zres[f]["ok"]]
+        if zok:
+            bo = min(zres[f]["objective"] for f in zok)
+            frame = next(f for f in U.FRAME_RULES if f in zok and zres[f]["objective"] <= bo * 1.01)
+        else:
+            frame = None
+    else:
+        frame = None
+    print(f"  -> Z frame rule: {frame}")
+    json.dump(dict(rule=rule, frame_rule=frame, v=vres, z=zres), open(f"{OUT}/u_choice.json", "w"), indent=1,
+              default=float)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--part", required=True, choices=["v", "z", "select"])
+    ap.add_argument("--split", default="dev")
+    ap.add_argument("--workers", type=int, default=12)
+    a = ap.parse_args()
+    os.makedirs(OUT, exist_ok=True)
+    dict(v=part_v, z=part_z, select=part_select)[a.part](a)
+
+
+if __name__ == "__main__":
+    main()
