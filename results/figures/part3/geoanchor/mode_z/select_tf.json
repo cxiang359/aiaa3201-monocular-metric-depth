@@ -1,0 +1,2353 @@
+{
+ "config": {
+  "anchors": "A2",
+  "tf": 1,
+  "eta": 30.0,
+  "robust": null,
+  "tau": 0.001,
+  "lam_geo": 1.0
+ },
+ "dev_focal": 0.05234592689271185,
+ "grid": [
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 1,
+    "eta": 0.3,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18451676969087705,
+   "identity_focal": 0.3574099900523469,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 1,
+    "eta": 0.3,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.19636292536400213,
+   "identity_focal": 0.3573665530278728,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 1,
+    "eta": 0.3,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.19066192082310837,
+   "identity_focal": 0.35740848041986784,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 1,
+    "eta": 1.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18180758404599115,
+   "identity_focal": 0.357423269956634,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 1,
+    "eta": 1.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18780166683859043,
+   "identity_focal": 0.357423176333096,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 1,
+    "eta": 1.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18383077394982536,
+   "identity_focal": 0.357423269956634,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 1,
+    "eta": 3.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18086290418975312,
+   "identity_focal": 0.3574250962417126,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 1,
+    "eta": 3.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.1822527424583618,
+   "identity_focal": 0.3574250962417126,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 1,
+    "eta": 3.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18092422405722727,
+   "identity_focal": 0.3574250962417126,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 1,
+    "eta": 10.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.1808149313256484,
+   "identity_focal": 0.35742533610519966,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 1,
+    "eta": 10.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18070583059084028,
+   "identity_focal": 0.35742533610519966,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 1,
+    "eta": 10.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18080908149696384,
+   "identity_focal": 0.35742533610519966,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 1,
+    "eta": 30.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18084172451221145,
+   "identity_focal": 0.35742535789169044,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 1,
+    "eta": 30.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18084155290924978,
+   "identity_focal": 0.35742535789169044,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 1,
+    "eta": 30.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18084172451221145,
+   "identity_focal": 0.35742535789169044,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 2,
+    "eta": 0.3,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18451676969087705,
+   "identity_focal": 0.3574099900523469,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 2,
+    "eta": 0.3,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.19636292536400213,
+   "identity_focal": 0.3573665530278728,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 2,
+    "eta": 0.3,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.19066192082310837,
+   "identity_focal": 0.35740848041986784,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 2,
+    "eta": 1.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18180758404599115,
+   "identity_focal": 0.357423269956634,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 2,
+    "eta": 1.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18780166683859043,
+   "identity_focal": 0.357423176333096,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 2,
+    "eta": 1.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18383077394982536,
+   "identity_focal": 0.357423269956634,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 2,
+    "eta": 3.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18086290418975312,
+   "identity_focal": 0.3574250962417126,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 2,
+    "eta": 3.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.1822527424583618,
+   "identity_focal": 0.3574250962417126,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 2,
+    "eta": 3.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18092422405722727,
+   "identity_focal": 0.3574250962417126,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 2,
+    "eta": 10.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.1808149313256484,
+   "identity_focal": 0.35742533610519966,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 2,
+    "eta": 10.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18070583059084028,
+   "identity_focal": 0.35742533610519966,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 2,
+    "eta": 10.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18080908149696384,
+   "identity_focal": 0.35742533610519966,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 2,
+    "eta": 30.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18084172451221145,
+   "identity_focal": 0.35742535789169044,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 2,
+    "eta": 30.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18084155290924978,
+   "identity_focal": 0.35742535789169044,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 2,
+    "eta": 30.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18084172451221145,
+   "identity_focal": 0.35742535789169044,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 3,
+    "eta": 0.3,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.19241988269474258,
+   "identity_focal": 0.3574068263662353,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 3,
+    "eta": 0.3,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.1998337688677236,
+   "identity_focal": 0.3573562946675749,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 3,
+    "eta": 0.3,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.19791328377429765,
+   "identity_focal": 0.3574028296164415,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 3,
+    "eta": 1.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18611924989238823,
+   "identity_focal": 0.35742271869688,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 3,
+    "eta": 1.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.19678216345970478,
+   "identity_focal": 0.35742212768130355,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 3,
+    "eta": 1.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.1940532108245795,
+   "identity_focal": 0.35742271869688,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 3,
+    "eta": 3.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18294815281437332,
+   "identity_focal": 0.3574250201290465,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 3,
+    "eta": 3.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.19283412738994568,
+   "identity_focal": 0.3574250201290465,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 3,
+    "eta": 3.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.1867976072732405,
+   "identity_focal": 0.3574250201290465,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 3,
+    "eta": 10.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18136641669577008,
+   "identity_focal": 0.3574253287426311,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 3,
+    "eta": 10.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.1842467156449068,
+   "identity_focal": 0.3574253287426311,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 3,
+    "eta": 10.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18190059784910287,
+   "identity_focal": 0.3574253287426311,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 3,
+    "eta": 30.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18077452643581224,
+   "identity_focal": 0.35742535708012674,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 3,
+    "eta": 30.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18125255947238791,
+   "identity_focal": 0.35742535708012674,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A1",
+    "tf": 3,
+    "eta": 30.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.180847249096787,
+   "identity_focal": 0.35742535708012674,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 1,
+    "eta": 0.3,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.05617705323775319,
+   "identity_focal": 0.06559139013536242,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 1,
+    "eta": 0.3,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.0636257724845079,
+   "identity_focal": 0.06922229440167744,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 1,
+    "eta": 0.3,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.05845509033494515,
+   "identity_focal": 0.06631837876749716,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 1,
+    "eta": 1.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.05386291159548632,
+   "identity_focal": 0.06535640041629895,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 1,
+    "eta": 1.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.05611728817947218,
+   "identity_focal": 0.0653637776886092,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 1,
+    "eta": 1.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.05433208054638057,
+   "identity_focal": 0.06535640041629895,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 1,
+    "eta": 3.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.05290787878972085,
+   "identity_focal": 0.0653539008623755,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 1,
+    "eta": 3.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.053828839724731556,
+   "identity_focal": 0.0653539008623755,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 1,
+    "eta": 3.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.05299739158720798,
+   "identity_focal": 0.0653539008623755,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 1,
+    "eta": 10.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.05242106773167051,
+   "identity_focal": 0.06535356979417786,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 1,
+    "eta": 10.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.052550994792273494,
+   "identity_focal": 0.06535356979417786,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 1,
+    "eta": 10.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.05242106773167051,
+   "identity_focal": 0.06535356979417786,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 1,
+    "eta": 30.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.05234592689271185,
+   "identity_focal": 0.06535353858032712,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 1,
+    "eta": 30.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.052349070406651946,
+   "identity_focal": 0.06535353858032712,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 1,
+    "eta": 30.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.05234592689271185,
+   "identity_focal": 0.06535353858032712,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 2,
+    "eta": 0.3,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.05617705323775319,
+   "identity_focal": 0.06559139013536242,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 2,
+    "eta": 0.3,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.0636257724845079,
+   "identity_focal": 0.06922229440167744,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 2,
+    "eta": 0.3,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.05845509033494515,
+   "identity_focal": 0.06631837876749716,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 2,
+    "eta": 1.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.05386291159548632,
+   "identity_focal": 0.06535640041629895,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 2,
+    "eta": 1.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.05611728817947218,
+   "identity_focal": 0.0653637776886092,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 2,
+    "eta": 1.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.05433208054638057,
+   "identity_focal": 0.06535640041629895,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 2,
+    "eta": 3.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.05290787878972085,
+   "identity_focal": 0.0653539008623755,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 2,
+    "eta": 3.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.053828839724731556,
+   "identity_focal": 0.0653539008623755,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 2,
+    "eta": 3.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.05299739158720798,
+   "identity_focal": 0.0653539008623755,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 2,
+    "eta": 10.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.05242106773167051,
+   "identity_focal": 0.06535356979417786,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 2,
+    "eta": 10.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.052550994792273494,
+   "identity_focal": 0.06535356979417786,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 2,
+    "eta": 10.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.05242106773167051,
+   "identity_focal": 0.06535356979417786,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 2,
+    "eta": 30.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.05234592689271185,
+   "identity_focal": 0.06535353858032712,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 2,
+    "eta": 30.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.052349070406651946,
+   "identity_focal": 0.06535353858032712,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 2,
+    "eta": 30.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.05234592689271185,
+   "identity_focal": 0.06535353858032712,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 3,
+    "eta": 0.3,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.06152684060013024,
+   "identity_focal": 0.06570851277870371,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 3,
+    "eta": 0.3,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.06725571261619619,
+   "identity_focal": 0.06957039410976011,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 3,
+    "eta": 0.3,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.06467956062437116,
+   "identity_focal": 0.06662169724837057,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 3,
+    "eta": 1.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.05693221096535591,
+   "identity_focal": 0.0653567341956422,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 3,
+    "eta": 1.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.0630816406657817,
+   "identity_focal": 0.06536947448467452,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 3,
+    "eta": 1.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.05998703387030614,
+   "identity_focal": 0.0653567341956422,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 3,
+    "eta": 3.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.05470589223156453,
+   "identity_focal": 0.06535394660930605,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 3,
+    "eta": 3.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.05845957247666133,
+   "identity_focal": 0.06535394660930605,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 3,
+    "eta": 3.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.05537624261022096,
+   "identity_focal": 0.06535394660930605,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 3,
+    "eta": 10.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.05344821533407367,
+   "identity_focal": 0.06535357439289173,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 3,
+    "eta": 10.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.05459633228582395,
+   "identity_focal": 0.06535357439289173,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 3,
+    "eta": 10.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.053853633744729665,
+   "identity_focal": 0.06535357439289173,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 3,
+    "eta": 30.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.05272042005880507,
+   "identity_focal": 0.06535353916483906,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 3,
+    "eta": 30.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.05349059309394499,
+   "identity_focal": 0.06535353916483906,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A2",
+    "tf": 3,
+    "eta": 30.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.052882975636266503,
+   "identity_focal": 0.06535353916483906,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 1,
+    "eta": 0.3,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.15872829748831457,
+   "identity_focal": 0.28900786414533824,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 1,
+    "eta": 0.3,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.17888834354804636,
+   "identity_focal": 0.2881426232045046,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 1,
+    "eta": 0.3,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.17072940321596286,
+   "identity_focal": 0.2886169515950906,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 1,
+    "eta": 1.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.15569457184895694,
+   "identity_focal": 0.2890944586457921,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 1,
+    "eta": 1.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.16623303833766723,
+   "identity_focal": 0.28892401872478946,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 1,
+    "eta": 1.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.15769070548804695,
+   "identity_focal": 0.2890944586457921,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 1,
+    "eta": 3.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.1549778388436366,
+   "identity_focal": 0.28910625971065573,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 1,
+    "eta": 3.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.15593175316698651,
+   "identity_focal": 0.28910625971065573,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 1,
+    "eta": 3.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.1551869691762676,
+   "identity_focal": 0.28910625971065573,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 1,
+    "eta": 10.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.15496700181970058,
+   "identity_focal": 0.2891078122552777,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 1,
+    "eta": 10.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.1550049661063024,
+   "identity_focal": 0.2891078122552777,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 1,
+    "eta": 10.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.1549609545098804,
+   "identity_focal": 0.2891078122552777,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 1,
+    "eta": 30.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.15498056166719126,
+   "identity_focal": 0.2891079558292682,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 1,
+    "eta": 30.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.15497936003375526,
+   "identity_focal": 0.2891079558292682,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 1,
+    "eta": 30.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.15498056166719126,
+   "identity_focal": 0.2891079558292682,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 2,
+    "eta": 0.3,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.16654122980171093,
+   "identity_focal": 0.32795091721918757,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 2,
+    "eta": 0.3,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18319340417513547,
+   "identity_focal": 0.3277205205417376,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 2,
+    "eta": 0.3,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.1766045646418116,
+   "identity_focal": 0.3279316290292194,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 2,
+    "eta": 1.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.16186141730926704,
+   "identity_focal": 0.3280285733486019,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 2,
+    "eta": 1.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.1722154806110851,
+   "identity_focal": 0.32802132619016433,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 2,
+    "eta": 1.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.16446581314697697,
+   "identity_focal": 0.3280285733486019,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 2,
+    "eta": 3.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.16024145543958573,
+   "identity_focal": 0.32805291118518587,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 2,
+    "eta": 3.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.16198134101969958,
+   "identity_focal": 0.32805291118518587,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 2,
+    "eta": 3.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.16055476010186825,
+   "identity_focal": 0.32805291118518587,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 2,
+    "eta": 10.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.15976786957768008,
+   "identity_focal": 0.3280613600367654,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 2,
+    "eta": 10.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.15998006680989899,
+   "identity_focal": 0.3280613600367654,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 2,
+    "eta": 10.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.15975636510515853,
+   "identity_focal": 0.3280613600367654,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 2,
+    "eta": 30.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.1596759374273173,
+   "identity_focal": 0.3280637479742829,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 2,
+    "eta": 30.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.15966909987522945,
+   "identity_focal": 0.3280637479742829,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 2,
+    "eta": 30.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.1596759374273173,
+   "identity_focal": 0.3280637479742829,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 3,
+    "eta": 0.3,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.17489675772124572,
+   "identity_focal": 0.3279425771956233,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 3,
+    "eta": 0.3,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18620738058320152,
+   "identity_focal": 0.32770194715926815,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 3,
+    "eta": 0.3,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18280859607524091,
+   "identity_focal": 0.32791343483568286,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 3,
+    "eta": 1.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.16763156264711346,
+   "identity_focal": 0.3280258764635788,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 3,
+    "eta": 1.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.18077819198303374,
+   "identity_focal": 0.32801264002161545,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 3,
+    "eta": 1.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.17561975089839726,
+   "identity_focal": 0.3280258764635788,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 3,
+    "eta": 3.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.16287390370129717,
+   "identity_focal": 0.32805211831014075,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 3,
+    "eta": 3.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.17333959243847483,
+   "identity_focal": 0.32805211831014075,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 3,
+    "eta": 3.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.16771116452977278,
+   "identity_focal": 0.32805211831014075,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 3,
+    "eta": 10.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.16077961061608811,
+   "identity_focal": 0.3280611452797265,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 3,
+    "eta": 10.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.16455922648119203,
+   "identity_focal": 0.3280611452797265,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 3,
+    "eta": 10.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.1615486143449005,
+   "identity_focal": 0.3280611452797265,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 3,
+    "eta": 30.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.1598760900213207,
+   "identity_focal": 0.32806368029986394,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 3,
+    "eta": 30.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.160804302569353,
+   "identity_focal": 0.32806368029986394,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A3",
+    "tf": 3,
+    "eta": 30.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.1601837434024046,
+   "identity_focal": 0.32806368029986394,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 1,
+    "eta": 0.3,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.1167580067362582,
+   "identity_focal": 0.20697929421299582,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 1,
+    "eta": 0.3,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.13193229087588,
+   "identity_focal": 0.20666629211178028,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 1,
+    "eta": 0.3,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.12463717703250653,
+   "identity_focal": 0.20692762975650775,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 1,
+    "eta": 1.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.11369483583157593,
+   "identity_focal": 0.20702800996921794,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 1,
+    "eta": 1.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.12041996258336862,
+   "identity_focal": 0.20701857008232705,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 1,
+    "eta": 1.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.11459038646529217,
+   "identity_focal": 0.20702800996921794,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 1,
+    "eta": 3.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.11267701787608629,
+   "identity_focal": 0.20703469413493436,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 1,
+    "eta": 3.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.11348052629223232,
+   "identity_focal": 0.20703469413493436,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 1,
+    "eta": 3.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.11295361510335598,
+   "identity_focal": 0.20703469413493436,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 1,
+    "eta": 10.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.11255434743489962,
+   "identity_focal": 0.20703557350557106,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 1,
+    "eta": 10.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.11265780134622783,
+   "identity_focal": 0.20703557350557106,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 1,
+    "eta": 10.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.11255374935104356,
+   "identity_focal": 0.20703557350557106,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 1,
+    "eta": 30.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.11255010374830623,
+   "identity_focal": 0.20703565413167305,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 1,
+    "eta": 30.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.11255049119054186,
+   "identity_focal": 0.20703565413167305,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 1,
+    "eta": 30.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.11255010374830623,
+   "identity_focal": 0.20703565413167305,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 2,
+    "eta": 0.3,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.11049600116237226,
+   "identity_focal": 0.21837291125063932,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 2,
+    "eta": 0.3,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.12315552272336297,
+   "identity_focal": 0.2182840784239497,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 2,
+    "eta": 0.3,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.11717580195256344,
+   "identity_focal": 0.21837291125063932,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 2,
+    "eta": 1.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.10675649435737017,
+   "identity_focal": 0.21843124451607004,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 2,
+    "eta": 1.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.11316246460763277,
+   "identity_focal": 0.21843124451607004,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 2,
+    "eta": 1.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.10791879041200603,
+   "identity_focal": 0.21843124451607004,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 2,
+    "eta": 3.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.10548465716987418,
+   "identity_focal": 0.21844904837796575,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 2,
+    "eta": 3.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.10667002972113665,
+   "identity_focal": 0.21844904837796575,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 2,
+    "eta": 3.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.10570508920341237,
+   "identity_focal": 0.21844904837796575,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 2,
+    "eta": 10.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.10496746486176854,
+   "identity_focal": 0.2184551926419127,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 2,
+    "eta": 10.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.10520137075950534,
+   "identity_focal": 0.2184551926419127,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 2,
+    "eta": 10.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.10496653138747251,
+   "identity_focal": 0.2184551926419127,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 2,
+    "eta": 30.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.10490223365982174,
+   "identity_focal": 0.21845692722750978,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 2,
+    "eta": 30.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.10489847991331494,
+   "identity_focal": 0.21845692722750978,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 2,
+    "eta": 30.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.10490223365982174,
+   "identity_focal": 0.21845692722750978,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 3,
+    "eta": 0.3,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.11738539874995088,
+   "identity_focal": 0.21836711681806714,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 3,
+    "eta": 0.3,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.12619840218343864,
+   "identity_focal": 0.21826539271348633,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 3,
+    "eta": 0.3,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.12311546187722665,
+   "identity_focal": 0.21836711681806714,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 3,
+    "eta": 1.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.1116274531283148,
+   "identity_focal": 0.21842951956552464,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 3,
+    "eta": 1.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.12112753330241234,
+   "identity_focal": 0.21842951956552464,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 3,
+    "eta": 1.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.11665123902875338,
+   "identity_focal": 0.21842951956552464,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 3,
+    "eta": 3.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.10789440316709756,
+   "identity_focal": 0.21844856309662233,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 3,
+    "eta": 3.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.11507269963457215,
+   "identity_focal": 0.21844856309662233,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 3,
+    "eta": 3.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.11058620914441943,
+   "identity_focal": 0.21844856309662233,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 3,
+    "eta": 10.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.10597807731287395,
+   "identity_focal": 0.21845506477330198,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 3,
+    "eta": 10.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.10825458485058331,
+   "identity_focal": 0.21845506477330198,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 3,
+    "eta": 10.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.10649003971088522,
+   "identity_focal": 0.21845506477330198,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 3,
+    "eta": 30.0,
+    "robust": null,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.10519356288433662,
+   "identity_focal": 0.21845688792128676,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 3,
+    "eta": 30.0,
+    "robust": 0.02,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.10592080056357746,
+   "identity_focal": 0.21845688792128676,
+   "identity_b1": 0.35721125298460954
+  },
+  {
+   "config": {
+    "anchors": "A4",
+    "tf": 3,
+    "eta": 30.0,
+    "robust": 0.05,
+    "tau": 0.001,
+    "lam_geo": 1.0
+   },
+   "dev_focal": 0.10544378327243792,
+   "identity_focal": 0.21845688792128676,
+   "identity_b1": 0.35721125298460954
+  }
+ ]
+}
