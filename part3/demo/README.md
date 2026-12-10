@@ -2,6 +2,8 @@
 
 **Canvas demo package.** [Download `depth_results.zip`](depth_results.zip). It contains the course RGB/Depth Anything V2-Small/Video Depth Anything-Small comparison on all 70 frames of the clip (`1_side_by_side/`, original 24 fps plus a half-speed copy and a still frame), the H+/E12d application on NYU `001136` (`2_application/application_blur.png` and `application_blur.mp4`), and a `README.txt` with the settings. Both application panels use the same blur settings.
 
+**Report figure assets.** [Download `part3_submission_assets.zip`](part3_submission_assets.zip) for the three full NYU case figures (`001136`, `001401`, `000089`), the depth-aware blur PNG and MP4, the Part 3 RGB / H+ / E12d rollercoaster comparison, and the verification record.
+
 ![Three official NYU test cases, showing paired depth error](nyu_case_metrics.svg)
 
 The cases are the highest, median and lowest absolute AbsRel gains on the 654-image NYU test set. See [case metrics and captions](cases.csv) and [independent file checks](verification.json). RGB and depth use original image coordinates. In the course figures the depth colour scale is 0–10 m and absolute error is drawn on a shared 0–2 m scale over the official scoring support.
