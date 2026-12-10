@@ -134,8 +134,14 @@ DP2-H+ 45.95 ms and 6.04 GiB; MoGe-2-L 57.12 ms and 3.20 GiB; MA-Student 57.13 m
 time is about 3.5× that of DP2-H+; end-to-end latency was not measured
 ([`results/runtime/nyu_model_runtime.csv`](results/runtime/nyu_model_runtime.csv)).
 
+## Visual examples
+
+The [NYU case figures and blur demonstration](https://github.com/cxiang359/aiaa3201-monocular-metric-depth/blob/d79cc1e3eb619d089524bb628ab61f7e08cf7afe/part3/demo/part3_submission_assets.zip) include examples of improvement, near-median change and regression. The [case table](results/failure_cases/nyu_cases.csv) records the scores. The [course demo package](https://github.com/cxiang359/aiaa3201-monocular-metric-depth/blob/d79cc1e3eb619d089524bb628ab61f7e08cf7afe/part3/demo/depth_results.zip) includes the required side-by-side video. Rendering instructions and blur settings are in the [original demo notes](https://github.com/cxiang359/aiaa3201-monocular-metric-depth/blob/d79cc1e3eb619d089524bb628ab61f7e08cf7afe/part3/demo/README.md).
+
 ## Provenance
 
 Developed by Chenrui Xiang on branch `part3-research-log`. This folder is a cleaned copy: the
 method code was restructured and renamed, and `tests/test_coscale.py` checks that all nine
 predictions stay bitwise identical to the evaluated release on synthetic inputs.
+
+The [original reproduction guide](https://github.com/cxiang359/aiaa3201-monocular-metric-depth/blob/d79cc1e3eb619d089524bb628ab61f7e08cf7afe/part3/REPRODUCE.md) documents the evaluated release.

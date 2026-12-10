@@ -42,3 +42,11 @@ part3/coscale/work/
 
 # Keep the small archived result bundle of CoScale
 !part3/coscale/results/archive/*.tar.gz
+
+# LaTeX build outputs for the compiled report
+/report/latex/main.aux
+/report/latex/main.bbl
+/report/latex/main.blg
+/report/latex/main.brf
+/report/latex/main.log
+/report/latex/main.out
