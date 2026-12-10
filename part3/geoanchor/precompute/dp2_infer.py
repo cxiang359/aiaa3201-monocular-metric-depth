@@ -111,7 +111,7 @@ def run_manifest(a, model, transform, tap, dev):
 
 
 def run_nyu(a, model, transform, tap, dev):
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), "structfocal"))
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), "research", "structfocal"))
     import e7_nyu
     files = {os.path.basename(f)[:-3]: f for f in e7_nyu.test_files(a.h5, a.splits)}
     for zf in e7_nyu.ZOOMS:

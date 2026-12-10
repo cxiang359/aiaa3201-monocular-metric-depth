@@ -1,65 +1,0 @@
-fatal: not a git repository (or any of the parent directories): .git
-{
-  "run_id": "mc_davis_drift-straight_da2",
-  "part": "1b",
-  "method": "Depth Anything V2-vits (frame-wise)",
-  "output": "relative depth (affine-invariant inverse depth, larger = nearer)",
-  "repo_commit": "unknown",
-  "upstream_commit": "a561b84",
-  "checkpoint": "data/weights/depth_anything_v2_vits.pth",
-  "frames": "results/raw/clips/davis_drift-straight/frames.npz",
-  "num_frames": 50,
-  "frame_hw": [
-    360,
-    640
-  ],
-  "input_size": 518,
-  "precision": "fp32",
-  "latency_ms_mean": 67.32117399573326,
-  "latency_ms_std": 5.200462256079365,
-  "latency_note": "per frame, model forward incl. resize, after warm-up, cuda-synchronized",
-  "peak_gpu_mem_mb": 375.36474609375,
-  "gpu": "NVIDIA RTX A6000",
-  "torch": "2.1.1+cu121",
-  "cuda": "12.1",
-  "python": "3.10.22",
-  "command": "part1/mono_baseline/run_da2_framewise.py --frames results/raw/clips/davis_drift-straight/frames.npz --out_dir results/raw/clips/davis_drift-straight/da2 --run_id mc_davis_drift-straight_da2",
-  "depth_range": [
-    0.0,
-    12.110186576843262
-  ]
-}
-  0%|          | 0/2 [00:00<?, ?it/s] 50%|█████     | 1/2 [00:01<00:01,  1.99s/it]100%|██████████| 2/2 [00:03<00:00,  1.51s/it]100%|██████████| 2/2 [00:03<00:00,  1.58s/it]
-  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:01<00:02,  1.14s/it] 67%|██████▋   | 2/3 [00:02<00:01,  1.27s/it]100%|██████████| 3/3 [00:03<00:00,  1.24s/it]100%|██████████| 3/3 [00:03<00:00,  1.23s/it]
-fatal: not a git repository (or any of the parent directories): .git
-{
-  "run_id": "mc_davis_drift-straight_vda",
-  "part": "2b",
-  "method": "Video Depth Anything-vits (offline, relative)",
-  "output": "relative depth, one scale/shift for the whole clip",
-  "repo_commit": "unknown",
-  "upstream_commit": "4f5ae23",
-  "checkpoint": "data/weights/video_depth_anything_vits.pth",
-  "frames": "results/raw/clips/davis_drift-straight/frames.npz",
-  "num_frames": 50,
-  "frame_hw": [
-    360,
-    640
-  ],
-  "input_size": 518,
-  "precision": "fp16 (autocast)",
-  "latency_ms_per_frame": 78.19885985925794,
-  "latency_note": "whole clip through infer_video_depth (windows, stitching, resize back) / num_frames, after warm-up",
-  "total_seconds": 3.909942992962897,
-  "peak_gpu_mem_mb": 2689.2197265625,
-  "gpu": "NVIDIA RTX A6000",
-  "torch": "2.1.1+cu121",
-  "cuda": "12.1",
-  "python": "3.10.22",
-  "command": "part2/video_depth/run_vda.py --frames results/raw/clips/davis_drift-straight/frames.npz --meta results/raw/clips/davis_drift-straight/meta.json --out_dir results/raw/clips/davis_drift-straight/vda --run_id mc_davis_drift-straight_vda",
-  "depth_range": [
-    0.0,
-    16.603633880615234
-  ]
-}
-CLIP_DONE davis_drift-straight

@@ -1,65 +1,0 @@
-fatal: not a git repository (or any of the parent directories): .git
-{
-  "run_id": "mc_davis_train_da2",
-  "part": "1b",
-  "method": "Depth Anything V2-vits (frame-wise)",
-  "output": "relative depth (affine-invariant inverse depth, larger = nearer)",
-  "repo_commit": "unknown",
-  "upstream_commit": "a561b84",
-  "checkpoint": "data/weights/depth_anything_v2_vits.pth",
-  "frames": "results/raw/clips/davis_train/frames.npz",
-  "num_frames": 80,
-  "frame_hw": [
-    360,
-    640
-  ],
-  "input_size": 518,
-  "precision": "fp32",
-  "latency_ms_mean": 58.93209564965218,
-  "latency_ms_std": 0.4726791901681829,
-  "latency_note": "per frame, model forward incl. resize, after warm-up, cuda-synchronized",
-  "peak_gpu_mem_mb": 375.36474609375,
-  "gpu": "NVIDIA RTX A6000",
-  "torch": "2.1.1+cu121",
-  "cuda": "12.1",
-  "python": "3.10.22",
-  "command": "part1/mono_baseline/run_da2_framewise.py --frames results/raw/clips/davis_train/frames.npz --out_dir results/raw/clips/davis_train/da2 --run_id mc_davis_train_da2",
-  "depth_range": [
-    0.22336982190608978,
-    7.150977611541748
-  ]
-}
-  0%|          | 0/2 [00:00<?, ?it/s] 50%|█████     | 1/2 [00:02<00:02,  2.56s/it]100%|██████████| 2/2 [00:03<00:00,  1.75s/it]100%|██████████| 2/2 [00:03<00:00,  1.87s/it]
-  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:01<00:03,  1.12s/it] 50%|█████     | 2/4 [00:02<00:02,  1.12s/it] 75%|███████▌  | 3/4 [00:03<00:01,  1.13s/it]100%|██████████| 4/4 [00:04<00:00,  1.12s/it]100%|██████████| 4/4 [00:04<00:00,  1.12s/it]
-fatal: not a git repository (or any of the parent directories): .git
-{
-  "run_id": "mc_davis_train_vda",
-  "part": "2b",
-  "method": "Video Depth Anything-vits (offline, relative)",
-  "output": "relative depth, one scale/shift for the whole clip",
-  "repo_commit": "unknown",
-  "upstream_commit": "4f5ae23",
-  "checkpoint": "data/weights/video_depth_anything_vits.pth",
-  "frames": "results/raw/clips/davis_train/frames.npz",
-  "num_frames": 80,
-  "frame_hw": [
-    360,
-    640
-  ],
-  "input_size": 518,
-  "precision": "fp16 (autocast)",
-  "latency_ms_per_frame": 59.33260228484869,
-  "latency_note": "whole clip through infer_video_depth (windows, stitching, resize back) / num_frames, after warm-up",
-  "total_seconds": 4.746608182787895,
-  "peak_gpu_mem_mb": 2689.2197265625,
-  "gpu": "NVIDIA RTX A6000",
-  "torch": "2.1.1+cu121",
-  "cuda": "12.1",
-  "python": "3.10.22",
-  "command": "part2/video_depth/run_vda.py --frames results/raw/clips/davis_train/frames.npz --meta results/raw/clips/davis_train/meta.json --out_dir results/raw/clips/davis_train/vda --run_id mc_davis_train_vda",
-  "depth_range": [
-    0.9312608242034912,
-    9.011383056640625
-  ]
-}
-CLIP_DONE davis_train

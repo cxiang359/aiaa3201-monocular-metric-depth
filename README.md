@@ -38,15 +38,17 @@ scale jumps when applied frame by frame to video) are reported in Sec. 5.8 and 6
 | [`part2/video_depth/`](part2/video_depth) | Video Depth Anything-Small, side-by-side video, flicker and drift measurements | J. Zhao |
 | [`part3/coscale/`](part3/coscale) | **CoScale** (main method): code, frozen configuration, tests, all result tables | C. Xiang (method), cleaned for release |
 | [`part3/metric_scale_calibration/`](part3/metric_scale_calibration), [`part3/round2_calibration_refinement/`](part3/round2_calibration_refinement) | global-factor and scale + shift calibration of UniDepthV2-S | C. Xiang |
-| [`part3/geoanchor/`](part3/geoanchor) | focal-only correction of Depth Pro 2 (analysis in Sec. 5.6) | J. Zhao |
-| `part3/structfocal/`, `geoanchor_checks/`, `focal_gap/`, `improve_a/`, `improve_b/`, `multiclip/` | earlier exploration (see [`part3/README.md`](part3/README.md)) | J. Zhao |
+| [`part3/geoanchor/`](part3/geoanchor) | focal-only correction of Depth Pro 2 (Sec. 5.6) and the scale diagnosis of Sec. 3.4 | J. Zhao |
 | [`report/latex/`](report/latex) | report source; figures are drawn by `report/latex/figsrc/*.py` | both |
-| `report/audit/`, `report/peer_review_checks/` | audit and peer-review checks of Parts 1–2 | both |
-| `results/` | small result tables and logs of Parts 1B/2B and the focal exploration | J. Zhao |
+| `report/audit/` | audit of the Part 1A/2A results | C. Xiang |
+| `results/` | result tables and logs of Parts 1B/2B and GeoAnchor | J. Zhao |
 
 The method names used in code and tables follow the report (`dp2_hplus`, `coscale_s`, `coscale`, ...);
 [`part3/coscale/README.md`](part3/coscale/README.md#method-names) maps them to the experiment
 numbers of the development logs.
+
+Earlier exploration that is not needed to reproduce the report (temporal post-processing of relative
+video depth, multi-clip study, planning notes) stays on branches `part1b-2b` and `GeoAnchor`.
 
 ## Getting started
 

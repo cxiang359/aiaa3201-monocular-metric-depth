@@ -25,9 +25,9 @@ under-estimating the focal length. Depth = f / (W · inverse depth) with the vid
 
 | Stage | Files | Outcome |
 | --- | --- | --- |
-| 1, 1b – learned focal module | `PREREG_stage1*.md`, `RESULTS_stage1*.md`, `train.py`, `geoanchor/models.py` | no gain over a training-free structural estimate (0.246 / 0.167 vs. 0.165 AbsRel); single-camera training learned that camera's field of view |
-| 2 – zoom sequences (Mode Z) | `PREREG_stage2.md`, `RESULTS_stage2.md`, `train_z.py`, `run_eval_z.py`, `run_eval_srraw.py` | ARKit zoom AbsRel −39.9%; fails on real optical zoom (SR-RAW focal error 48.9% vs. 9.3%) because the FT2 anchor collapses at long focal lengths |
-| 3 – unified rules (GeoAnchor-U) | `UNIFIED_PLAN.md`, `STAGE3_PLAN.md`, `PREREG_stage3.md`, `RESULTS_stage3.md`, `run_eval_u.py` | passes digital zoom (U4) and narrow-FoV optical zoom (U6); fails no-harm on normal ARKit clips by 0.002 AbsRel (U2), synthetic-zoom depth (U5) and the temporal criterion by 0.0005 (U3) |
+| 1, 1b – learned focal module | `docs/PREREG_stage1*.md`, `docs/RESULTS_stage1*.md`, `train.py`, `geoanchor/models.py` | no gain over a training-free structural estimate (0.246 / 0.167 vs. 0.165 AbsRel); single-camera training learned that camera's field of view |
+| 2 – zoom sequences (Mode Z) | `docs/PREREG_stage2.md`, `docs/RESULTS_stage2.md`, `train_z.py`, `run_eval_z.py`, `run_eval_srraw.py` | ARKit zoom AbsRel −39.9%; fails on real optical zoom (SR-RAW focal error 48.9% vs. 9.3%) because the FT2 anchor collapses at long focal lengths |
+| 3 – unified rules (GeoAnchor-U) | `docs/UNIFIED_PLAN.md`, `docs/PREREG_stage3.md`, `docs/RESULTS_stage3.md`, `run_eval_u.py` | passes digital zoom (U4) and narrow-FoV optical zoom (U6); fails no-harm on normal ARKit clips by 0.002 AbsRel (U2), synthetic-zoom depth (U5) and the temporal criterion by 0.0005 (U3) |
 
 Stage reports are in Chinese; the tables and verdicts are summarised above and in the report.
 
@@ -36,14 +36,25 @@ Stage reports are in Chinese; the tables and verdicts are summarised above and i
 | Path | Content |
 | --- | --- |
 | `geoanchor/` | `unified.py` (GeoAnchor-U rules), `graph_z.py` and `lsq.py` (zoom graph least squares), `models.py`, `losses*.py`, `features.py`, `fallback.py` (learned stages) |
-| `geo/` | registration, structural focal votes, vanishing points; `_legacy.py` imports the frozen scripts of `part3/structfocal` and `part3/geoanchor_checks` |
+| `geo/` | registration, structural focal votes, vanishing points; `_legacy.py` puts `research/structfocal` and `research/geoanchor_checks` on the import path |
 | `data/` | dataset fetchers and manifest builders (ARKitScenes, SUN RGB-D, SR-RAW, InFlux++, zoom generator) |
 | `precompute/` | Depth Pro 2 inference and feature stores (GPU) |
 | `baselines/ft_focal_head.py` | fine-tuned focal head (FT2) |
 | `run_eval*.py`, `calibrate*.py`, `train*.py` | evaluation, dev-only calibration, training |
 | `scripts/` | server pipelines (`pipeline*.sh`), summaries |
-| `tests/` | `test_core.py`, `test_mode_z.py`, `test_unified.py`, `check_geo_regression.py` |
+| `tests/` | `test_core.py`, `test_mode_z.py`, `test_unified.py` (CPU), `check_geo_regression.py` (needs caches) |
 | `configs/` | stage-1 configs and ablations |
+| `docs/` | design plans, pre-registrations and stage results (Chinese); `README_zh.md` is the original server README |
+| `research/` | frozen precursor scripts, imported but not modified; usage lines inside them refer to the original layout `part3/<name>/` |
+
+`research/` holds the work that GeoAnchor builds on:
+
+| Folder | Content | Used in the report |
+| --- | --- | --- |
+| `research/feasibility/nyu_scale_decomposition.py` | per-image scale error vs. AbsRel of UniDepthV2-S on NYU | Sec. 3.4 (correlation 0.845) |
+| `research/focal_gap/` | Depth Pro 2 with predicted vs. true focal length on Bonn; video focal consensus | Sec. 3.4 (AbsRel 0.298 → 0.102) |
+| `research/structfocal/` | StructFocal (E0–E7): structural focal votes, one-sided gate (R0), ZoomAnchor (E6), SR-RAW (E4), FocalUnshrink (E5), NYU check (E7) | baselines R0 and E6 inside GeoAnchor |
+| `research/geoanchor_checks/` | risk checks 1–7 before GeoAnchor (focal response, registration, votes, vanishing points) | design of GeoAnchor |
 
 ## Running
 
@@ -58,5 +69,5 @@ bash part3/geoanchor/scripts/pipeline_z.sh            # Mode Z: inference -> fea
 python part3/geoanchor/run_eval_u.py --help           # GeoAnchor-U evaluation from cached predictions
 ```
 
-Result tables: `results/figures/part3/geoanchor/` (stage 1–2) and
-`results/figures/part3/geoanchor/unified/` (stage 3: `final3_test.json`, `*_test.log`).
+Result tables: `results/figures/part3/geoanchor/` (stage 1–2), `results/figures/part3/geoanchor/unified/`
+(stage 3: `final3_test.json`, `*_test.log`), and `results/figures/part3/{focal_gap,feasibility}/` for Sec. 3.4.

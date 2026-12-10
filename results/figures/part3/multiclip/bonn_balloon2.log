@@ -1,65 +1,0 @@
-fatal: not a git repository (or any of the parent directories): .git
-{
-  "run_id": "mc_bonn_balloon2_da2",
-  "part": "1b",
-  "method": "Depth Anything V2-vits (frame-wise)",
-  "output": "relative depth (affine-invariant inverse depth, larger = nearer)",
-  "repo_commit": "unknown",
-  "upstream_commit": "a561b84",
-  "checkpoint": "data/weights/depth_anything_v2_vits.pth",
-  "frames": "results/raw/clips/bonn_balloon2/frames.npz",
-  "num_frames": 110,
-  "frame_hw": [
-    480,
-    640
-  ],
-  "input_size": 518,
-  "precision": "fp32",
-  "latency_ms_mean": 59.04475716789338,
-  "latency_ms_std": 9.887553010030256,
-  "latency_note": "per frame, model forward incl. resize, after warm-up, cuda-synchronized",
-  "peak_gpu_mem_mb": 337.85986328125,
-  "gpu": "NVIDIA RTX A6000",
-  "torch": "2.1.1+cu121",
-  "cuda": "12.1",
-  "python": "3.10.22",
-  "command": "part1/mono_baseline/run_da2_framewise.py --frames results/raw/clips/bonn_balloon2/frames.npz --out_dir results/raw/clips/bonn_balloon2/da2 --run_id mc_bonn_balloon2_da2",
-  "depth_range": [
-    0.3481800854206085,
-    10.387598991394043
-  ]
-}
-  0%|          | 0/2 [00:00<?, ?it/s] 50%|█████     | 1/2 [00:02<00:02,  2.05s/it]100%|██████████| 2/2 [00:03<00:00,  1.60s/it]100%|██████████| 2/2 [00:03<00:00,  1.67s/it]
-  0%|          | 0/5 [00:00<?, ?it/s] 20%|██        | 1/5 [00:01<00:04,  1.25s/it] 40%|████      | 2/5 [00:02<00:03,  1.25s/it] 60%|██████    | 3/5 [00:03<00:02,  1.21s/it] 80%|████████  | 4/5 [00:04<00:01,  1.08s/it]100%|██████████| 5/5 [00:05<00:00,  1.01s/it]100%|██████████| 5/5 [00:05<00:00,  1.09s/it]
-fatal: not a git repository (or any of the parent directories): .git
-{
-  "run_id": "mc_bonn_balloon2_vda",
-  "part": "2b",
-  "method": "Video Depth Anything-vits (offline, relative)",
-  "output": "relative depth, one scale/shift for the whole clip",
-  "repo_commit": "unknown",
-  "upstream_commit": "4f5ae23",
-  "checkpoint": "data/weights/video_depth_anything_vits.pth",
-  "frames": "results/raw/clips/bonn_balloon2/frames.npz",
-  "num_frames": 110,
-  "frame_hw": [
-    480,
-    640
-  ],
-  "input_size": 518,
-  "precision": "fp16 (autocast)",
-  "latency_ms_per_frame": 52.60847979225218,
-  "latency_note": "whole clip through infer_video_depth (windows, stitching, resize back) / num_frames, after warm-up",
-  "total_seconds": 5.78693277714774,
-  "peak_gpu_mem_mb": 2062.94677734375,
-  "gpu": "NVIDIA RTX A6000",
-  "torch": "2.1.1+cu121",
-  "cuda": "12.1",
-  "python": "3.10.22",
-  "command": "part2/video_depth/run_vda.py --frames results/raw/clips/bonn_balloon2/frames.npz --meta results/raw/clips/bonn_balloon2/meta.json --out_dir results/raw/clips/bonn_balloon2/vda --run_id mc_bonn_balloon2_vda",
-  "depth_range": [
-    0.8317587971687317,
-    23.761249542236328
-  ]
-}
-CLIP_DONE bonn_balloon2

@@ -1,65 +1,0 @@
-fatal: not a git repository (or any of the parent directories): .git
-{
-  "run_id": "mc_davis_bmx-trees_da2",
-  "part": "1b",
-  "method": "Depth Anything V2-vits (frame-wise)",
-  "output": "relative depth (affine-invariant inverse depth, larger = nearer)",
-  "repo_commit": "unknown",
-  "upstream_commit": "a561b84",
-  "checkpoint": "data/weights/depth_anything_v2_vits.pth",
-  "frames": "results/raw/clips/davis_bmx-trees/frames.npz",
-  "num_frames": 80,
-  "frame_hw": [
-    360,
-    640
-  ],
-  "input_size": 518,
-  "precision": "fp32",
-  "latency_ms_mean": 58.04971884354018,
-  "latency_ms_std": 0.7789480381706059,
-  "latency_note": "per frame, model forward incl. resize, after warm-up, cuda-synchronized",
-  "peak_gpu_mem_mb": 375.36474609375,
-  "gpu": "NVIDIA RTX A6000",
-  "torch": "2.1.1+cu121",
-  "cuda": "12.1",
-  "python": "3.10.22",
-  "command": "part1/mono_baseline/run_da2_framewise.py --frames results/raw/clips/davis_bmx-trees/frames.npz --out_dir results/raw/clips/davis_bmx-trees/da2 --run_id mc_davis_bmx-trees_da2",
-  "depth_range": [
-    0.0,
-    7.657454490661621
-  ]
-}
-  0%|          | 0/2 [00:00<?, ?it/s] 50%|█████     | 1/2 [00:02<00:02,  2.12s/it]100%|██████████| 2/2 [00:03<00:00,  1.83s/it]100%|██████████| 2/2 [00:03<00:00,  1.87s/it]
-  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:01<00:05,  1.70s/it] 50%|█████     | 2/4 [00:03<00:03,  1.70s/it] 75%|███████▌  | 3/4 [00:05<00:01,  1.69s/it]100%|██████████| 4/4 [00:06<00:00,  1.62s/it]100%|██████████| 4/4 [00:06<00:00,  1.65s/it]
-fatal: not a git repository (or any of the parent directories): .git
-{
-  "run_id": "mc_davis_bmx-trees_vda",
-  "part": "2b",
-  "method": "Video Depth Anything-vits (offline, relative)",
-  "output": "relative depth, one scale/shift for the whole clip",
-  "repo_commit": "unknown",
-  "upstream_commit": "4f5ae23",
-  "checkpoint": "data/weights/video_depth_anything_vits.pth",
-  "frames": "results/raw/clips/davis_bmx-trees/frames.npz",
-  "num_frames": 80,
-  "frame_hw": [
-    360,
-    640
-  ],
-  "input_size": 518,
-  "precision": "fp16 (autocast)",
-  "latency_ms_per_frame": 85.55745710036717,
-  "latency_note": "whole clip through infer_video_depth (windows, stitching, resize back) / num_frames, after warm-up",
-  "total_seconds": 6.844596568029374,
-  "peak_gpu_mem_mb": 2689.2197265625,
-  "gpu": "NVIDIA RTX A6000",
-  "torch": "2.1.1+cu121",
-  "cuda": "12.1",
-  "python": "3.10.22",
-  "command": "part2/video_depth/run_vda.py --frames results/raw/clips/davis_bmx-trees/frames.npz --meta results/raw/clips/davis_bmx-trees/meta.json --out_dir results/raw/clips/davis_bmx-trees/vda --run_id mc_davis_bmx-trees_vda",
-  "depth_range": [
-    0.0,
-    11.8989896774292
-  ]
-}
-CLIP_DONE davis_bmx-trees

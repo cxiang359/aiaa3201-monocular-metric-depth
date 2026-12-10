@@ -1,65 +1,0 @@
-fatal: not a git repository (or any of the parent directories): .git
-{
-  "run_id": "mc_vda_tokyo_walk_da2",
-  "part": "1b",
-  "method": "Depth Anything V2-vits (frame-wise)",
-  "output": "relative depth (affine-invariant inverse depth, larger = nearer)",
-  "repo_commit": "unknown",
-  "upstream_commit": "a561b84",
-  "checkpoint": "data/weights/depth_anything_v2_vits.pth",
-  "frames": "results/raw/clips/vda_tokyo_walk/frames.npz",
-  "num_frames": 110,
-  "frame_hw": [
-    360,
-    640
-  ],
-  "input_size": 518,
-  "precision": "fp32",
-  "latency_ms_mean": 59.09830381331796,
-  "latency_ms_std": 0.8718958221433465,
-  "latency_note": "per frame, model forward incl. resize, after warm-up, cuda-synchronized",
-  "peak_gpu_mem_mb": 375.36474609375,
-  "gpu": "NVIDIA RTX A6000",
-  "torch": "2.1.1+cu121",
-  "cuda": "12.1",
-  "python": "3.10.22",
-  "command": "part1/mono_baseline/run_da2_framewise.py --frames results/raw/clips/vda_tokyo_walk/frames.npz --out_dir results/raw/clips/vda_tokyo_walk/da2 --run_id mc_vda_tokyo_walk_da2",
-  "depth_range": [
-    0.0,
-    8.708044052124023
-  ]
-}
-  0%|          | 0/2 [00:00<?, ?it/s] 50%|█████     | 1/2 [00:01<00:01,  1.89s/it]100%|██████████| 2/2 [00:03<00:00,  1.45s/it]100%|██████████| 2/2 [00:03<00:00,  1.51s/it]
-  0%|          | 0/5 [00:00<?, ?it/s] 20%|██        | 1/5 [00:01<00:04,  1.11s/it] 40%|████      | 2/5 [00:02<00:03,  1.11s/it] 60%|██████    | 3/5 [00:03<00:02,  1.11s/it] 80%|████████  | 4/5 [00:04<00:01,  1.10s/it]100%|██████████| 5/5 [00:05<00:00,  1.10s/it]100%|██████████| 5/5 [00:05<00:00,  1.10s/it]
-fatal: not a git repository (or any of the parent directories): .git
-{
-  "run_id": "mc_vda_tokyo_walk_vda",
-  "part": "2b",
-  "method": "Video Depth Anything-vits (offline, relative)",
-  "output": "relative depth, one scale/shift for the whole clip",
-  "repo_commit": "unknown",
-  "upstream_commit": "4f5ae23",
-  "checkpoint": "data/weights/video_depth_anything_vits.pth",
-  "frames": "results/raw/clips/vda_tokyo_walk/frames.npz",
-  "num_frames": 110,
-  "frame_hw": [
-    360,
-    640
-  ],
-  "input_size": 518,
-  "precision": "fp16 (autocast)",
-  "latency_ms_per_frame": 52.70760342986746,
-  "latency_note": "whole clip through infer_video_depth (windows, stitching, resize back) / num_frames, after warm-up",
-  "total_seconds": 5.797836377285421,
-  "peak_gpu_mem_mb": 2689.2197265625,
-  "gpu": "NVIDIA RTX A6000",
-  "torch": "2.1.1+cu121",
-  "cuda": "12.1",
-  "python": "3.10.22",
-  "command": "part2/video_depth/run_vda.py --frames results/raw/clips/vda_tokyo_walk/frames.npz --meta results/raw/clips/vda_tokyo_walk/meta.json --out_dir results/raw/clips/vda_tokyo_walk/vda --run_id mc_vda_tokyo_walk_vda",
-  "depth_range": [
-    0.0,
-    13.35130500793457
-  ]
-}
-CLIP_DONE vda_tokyo_walk

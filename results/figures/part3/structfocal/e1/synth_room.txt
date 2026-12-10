@@ -1,6 +1,0 @@
-noise 0.00 f0 460: video f=546.9 (+0.8%)  votes 57  single-frame median|err| 0.7%
-noise 0.00 f0 640: video f=547.6 (+0.9%)  votes 59  single-frame median|err| 0.9%
-noise 0.01 f0 460: video f=542.0 (-0.2%)  votes 54  single-frame median|err| 1.0%
-noise 0.01 f0 640: video f=543.7 (+0.2%)  votes 54  single-frame median|err| 1.0%
-noise 0.03 f0 460: video f=506.3 (-6.7%)  votes 60  single-frame median|err| 6.5%
-noise 0.03 f0 640: video f=509.0 (-6.2%)  votes 63  single-frame median|err| 6.3%
