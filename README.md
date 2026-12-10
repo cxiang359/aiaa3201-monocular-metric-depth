@@ -108,8 +108,8 @@ Detailed run notes of Parts 1A/2A and of the global-factor baseline are in the R
 ## Deliverables
 
 * Report: CVPR camera-ready PDF (8 pages + references and supplement), submitted on Canvas.
-* `depth_results.zip` (course clip side-by-side RGB / DA V2-S / VDA-S video and the background-blur
-  application) is submitted on Canvas; a copy is in branch `part3-research-log` (`part3/demo/`).
+* [Canvas demo package](part3/coscale/demo/depth_results.zip) contains the course RGB / DA V2-S / VDA-S video and the background-blur application.
+* [Part 3 figure assets](part3/coscale/demo/part3_submission_assets.zip) include the three NYU comparisons, background-blur outputs and the RGB / H+ / CoScale video.
 * Efficiency of every model (time, peak GPU memory, hardware, precision, input size) is listed in the
   report (Tables 1 and 4) and in `part3/coscale/results/runtime/`.
 

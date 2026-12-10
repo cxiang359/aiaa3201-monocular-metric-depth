@@ -136,7 +136,7 @@ time is about 3.5× that of DP2-H+; end-to-end latency was not measured
 
 ## Visual examples
 
-The [NYU case figures and blur demonstration](https://github.com/cxiang359/aiaa3201-monocular-metric-depth/blob/d79cc1e3eb619d089524bb628ab61f7e08cf7afe/part3/demo/part3_submission_assets.zip) include examples of improvement, near-median change and regression. The [case table](results/failure_cases/nyu_cases.csv) records the scores. The [course demo package](https://github.com/cxiang359/aiaa3201-monocular-metric-depth/blob/d79cc1e3eb619d089524bb628ab61f7e08cf7afe/part3/demo/depth_results.zip) includes the required side-by-side video. Rendering instructions and blur settings are in the [original demo notes](https://github.com/cxiang359/aiaa3201-monocular-metric-depth/blob/d79cc1e3eb619d089524bb628ab61f7e08cf7afe/part3/demo/README.md).
+The [NYU case figures and blur demonstration](demo/part3_submission_assets.zip) include examples of improvement, near-median change and regression. The [case table](results/failure_cases/nyu_cases.csv) records the scores. The [course demo package](demo/depth_results.zip) includes the required side-by-side video. The [blur renderer](demo/render_blur.py) applies the same settings to both depth maps. The submitted example uses a 2.75 m threshold, a 0.50 m transition and a 10 px Gaussian radius.
 
 ## Provenance
 
