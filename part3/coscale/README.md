@@ -140,7 +140,7 @@ The [NYU case figures and blur demonstration](demo/part3_submission_assets.zip) 
 
 ## Provenance
 
-Developed by Chenrui Xiang on branch `part3-research-log`. This folder is a cleaned copy: the
+Developed by Chenrui Xiang; the full development history is kept in tag `archive/part3-research-log`. This folder is a cleaned copy: the
 method code was restructured and renamed, and `tests/test_coscale.py` checks that all nine
 predictions stay bitwise identical to the evaluated release on synthetic inputs.
 

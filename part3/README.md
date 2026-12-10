@@ -15,4 +15,4 @@ from one development-fitted factor to a per-image factor estimated from cross-mo
 
 Earlier exploration that the report only mentions in passing (temporal post-processing of
 relative video depth, the multi-clip study, the optical-flow expansion test, planning notes and
-peer-review checks) is kept on branches `part1b-2b` and `GeoAnchor` and is not needed to reproduce the report.
+peer-review checks) is kept in tags `archive/part1b-2b` and `archive/GeoAnchor` and is not needed to reproduce the report.

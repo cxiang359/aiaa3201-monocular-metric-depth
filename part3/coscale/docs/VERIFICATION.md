@@ -1,4 +1,4 @@
-> Archived from branch `part3-research-log`. Method names follow the final report (see `part3/coscale/README.md#method-names`); file links refer to that branch's layout.
+> Archived from tag `archive/part3-research-log`. Method names follow the final report (see `part3/coscale/README.md#method-names`); file links refer to that tag's layout.
 
 # Release verification
 
