@@ -45,9 +45,6 @@ The method names used in code and tables follow the report (`dp2_hplus`, `coscal
 [`part3/coscale/README.md`](part3/coscale/README.md#method-names) maps them to the experiment
 numbers of the development logs.
 
-Earlier exploration that is not needed to reproduce the report (temporal post-processing of relative
-video depth, multi-clip study, planning notes) stays on branches `part1b-2b` and `GeoAnchor`.
-
 ## Getting started
 
 Datasets, weights and upstream checkouts are not stored in git. Each part pins its own environment
