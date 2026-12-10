@@ -1,6 +1,6 @@
 # Difficult cases and depth-aware application
 
-**Canvas demo package.** [Download `depth_results.zip`](depth_results.zip). It contains the course RGB/Depth Anything V2-Small/Video Depth Anything-Small comparison (`part1b_2b_davis.mp4`) and the H+/E12d application on NYU `001136` (`application_blur.png` and `application_blur.mp4`). Both application panels use the same blur settings.
+**Canvas demo package.** [Download `depth_results.zip`](depth_results.zip). It contains the course RGB/Depth Anything V2-Small/Video Depth Anything-Small comparison on all 70 frames of the clip (`1_side_by_side/`, original 24 fps plus a half-speed copy and a still frame), the H+/E12d application on NYU `001136` (`2_application/application_blur.png` and `application_blur.mp4`), and a `README.txt` with the settings. Both application panels use the same blur settings.
 
 ![Three official NYU test cases, showing paired depth error](nyu_case_metrics.svg)
 
