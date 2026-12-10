@@ -1,0 +1,17 @@
+Sintel temporal CPU diagnostic, frozen before looking at temporal scores (2026-12-08).
+Use the existing sealed H+ and E12d maps, same six 50-frame Final sequences.
+Fit on the same 8-pixel grid with 4-pixel offset for both methods, where both predictions
+are finite positive and GT is within [.001,1000] meters. Fit one inverse-depth affine
+transform per method per 50-frame clip, starting with OLS then exactly six stable
+80%-smallest-squared-residual trims and a final OLS; no per-frame alignment.
+Seed tracks only on the first frame at the same fixed grid; use conservative continuous
+in-bounds positions, nearest-neighbor flow/mask/depth lookup, source invalid/occlusion
+masks and shared positive finite aligned predictions and in-range GT at both endpoints.
+Retire traces permanently at first invalidity; do not reseed. Average adjacent absolute
+log-depth-error changes per track, then equal weight over surviving tracks and clips.
+Additionally disclose pair-level switch/no-switch and point-pair weighted statistics.
+This nearest-neighbor optical-flow track construction is our adaptation of Appendix F,
+not a bit-for-bit replication of the paper's video protocol. Report surviving counts
+and restrict claims to the sampled visible tracks. Smoke on cave_4 frames 14 to 15
+starts its own grid in frame 14 and reuses the full clip alignment; it is not a clip-level result.
+No change to the frozen per-frame inference or metric-distance benchmark.

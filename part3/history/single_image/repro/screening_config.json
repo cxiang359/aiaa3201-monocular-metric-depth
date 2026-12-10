@@ -1,0 +1,60 @@
+{
+  "status": "screened_not_frozen",
+  "seed": 1207,
+  "selection": {
+    "screen": 30,
+    "expanded": 124,
+    "dev_families": [
+      "ambush",
+      "bamboo",
+      "bandage",
+      "market",
+      "mountain",
+      "shaman",
+      "sleeping"
+    ],
+    "holdout_families": [
+      "alley",
+      "cave",
+      "temple"
+    ],
+    "holdout_executed": false,
+    "render": "Final",
+    "single_rgb": [
+      1024,
+      436
+    ]
+  },
+  "valid_gt_m": [
+    0.001,
+    1000
+  ],
+  "prediction_bad_values": {
+    "positive_infinity": 1000,
+    "nan": 0.001,
+    "negative_infinity": 0.001
+  },
+  "score": {
+    "scene_equal": true,
+    "also_image_equal": true,
+    "delta_1_threshold_strict": 1.25,
+    "bootstrap_units": "scene_family",
+    "bootstrap_replicates": 3000
+  },
+  "e5": {
+    "coverage": 0.25,
+    "mad": 0.25,
+    "grid_mad": 0.3,
+    "min_scale": 0.5,
+    "max_scale": 2,
+    "conflict": 0.5,
+    "focal_weight": 0.5,
+    "depth_weight": 0.5,
+    "anchor": 0.35,
+    "fixed_log_weights": [
+      0.65,
+      0.35
+    ],
+    "simple_mean": "arithmetic_scale"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "config": {
+    "model": "hplus",
+    "revision": "depth_pro_2 0.1",
+    "torch": "2.9.1+cu130",
+    "cuda": "13.0",
+    "resolution_level": 9,
+    "precision": "bf16",
+    "implementation": "2f1fcf8bca9bfb34c8c17bf686e968a71c3bc6220ae733de7253c169c186ed70",
+    "hplus_sha256": "cfc532336019abd2128b04be2c2967175522e46de69222ef72b87c6675ee3b17",
+    "focal_sha256": "8f567d1c97ff916137288668f6bd306ce2094da2e2b852b0e4539dbb139c8c86",
+    "hplus_config_sha256": "8714dd43218f8f850e19334ca80494bef619d2abecead783c854e045f27cc8b6"
+  },
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "load_s": 20.336456215,
+  "images": [
+    {
+      "id": "0000",
+      "focal_px": 1645.828369140625,
+      "valid_fraction": 1.0,
+      "seconds": 0.9456791280000516,
+      "reserved_gib": 6.73828125,
+      "focal_override_check": "pass"
+    }
+  ]
+}

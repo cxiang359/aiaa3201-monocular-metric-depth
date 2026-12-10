@@ -1,0 +1,151 @@
+{
+  "cases": [
+    {
+      "sample": "001136",
+      "group": "best",
+      "rank": 1,
+      "gain": 0.31250053709948344,
+      "branch": "scaled_hplus",
+      "scale": 0.7707111796432972,
+      "region_xywh": [
+        340,
+        84,
+        76,
+        76
+      ],
+      "local_error_h": 1.3319563104918128,
+      "local_error_e12d": 0.3660819493545923,
+      "metrics": {
+        "E0_H+": {
+          "absrel": 0.3681696300546889,
+          "delta1": 0.0012240107310529846,
+          "rmse": 0.8288241575176023
+        },
+        "E5_adaptive": {
+          "absrel": 0.05566909295520547,
+          "delta1": 0.9999329309188464,
+          "rmse": 0.18063439897605263
+        },
+        "E12d": {
+          "absrel": 0.05566909295520547,
+          "delta1": 0.9999329309188464,
+          "rmse": 0.18063439897605263
+        }
+      },
+      "arrays": {
+        "E0_H+": "56fbc80cd5a0f661728c0b0e7bc6c82103895dfcdd90c76b1f43c9658b1f9c6d",
+        "E5_adaptive": "967deda2db581ac3769ae388b6e87d8ab7e12090ade057e49f8e46ebf4909150",
+        "E12d": "967deda2db581ac3769ae388b6e87d8ab7e12090ade057e49f8e46ebf4909150"
+      },
+      "rgb_sha256": "fc8effeb39f9b3af6d3d14a0533633887b0358db6ec6f121be660073fb96b0b3",
+      "pixels": 238560
+    },
+    {
+      "sample": "001401",
+      "group": "median",
+      "rank": 327,
+      "gain": 0.0016553105085828634,
+      "branch": "scaled_hplus",
+      "scale": 0.9939064313844215,
+      "region_xywh": [
+        34,
+        174,
+        76,
+        76
+      ],
+      "local_error_h": 1.9057597276093303,
+      "local_error_e12d": 1.8796828614266035,
+      "metrics": {
+        "E0_H+": {
+          "absrel": 0.11850789698965854,
+          "delta1": 0.8495724346076459,
+          "rmse": 0.5402068496820963
+        },
+        "E5_adaptive": {
+          "absrel": 0.11685258648107567,
+          "delta1": 0.850637156270959,
+          "rmse": 0.531533851488118
+        },
+        "E12d": {
+          "absrel": 0.11685258648107567,
+          "delta1": 0.850637156270959,
+          "rmse": 0.531533851488118
+        }
+      },
+      "arrays": {
+        "E0_H+": "1873bbc042014852ed6d3acf1157b479f8f3a3831c6debaecc7e8aeaf7006480",
+        "E5_adaptive": "9057528427d19e8f64dfa45119718b84953eeacb7fcd80c9eeda3ba10203d620",
+        "E12d": "9057528427d19e8f64dfa45119718b84953eeacb7fcd80c9eeda3ba10203d620"
+      },
+      "rgb_sha256": "918b80aa41b03d6abe1a5e14a0642f6bbf05972c222adc3af026118c19a652ed",
+      "pixels": 238560
+    },
+    {
+      "sample": "000089",
+      "group": "worst",
+      "rank": 654,
+      "gain": -0.10962403821659894,
+      "branch": "scaled_hplus",
+      "scale": 1.106214929026014,
+      "region_xywh": [
+        458,
+        88,
+        76,
+        76
+      ],
+      "local_error_h": 0.8921364031505057,
+      "local_error_e12d": 1.7017928321710538,
+      "metrics": {
+        "E0_H+": {
+          "absrel": 0.3255650312078205,
+          "delta1": 0.5380114017437961,
+          "rmse": 1.8927740841048288
+        },
+        "E5_adaptive": {
+          "absrel": 0.43518906942441943,
+          "delta1": 0.12193578135479544,
+          "rmse": 2.1139752704949255
+        },
+        "E12d": {
+          "absrel": 0.43518906942441943,
+          "delta1": 0.12193578135479544,
+          "rmse": 2.1139752704949255
+        }
+      },
+      "arrays": {
+        "E0_H+": "cb3f28fe0eb757e4b5a44b416f28b1487f979280e76993cef4d2f581abf25e1a",
+        "E5_adaptive": "0c1f6564dce831a32ec033ae1739f5724d4b249ea0641c70ce2e6e4dc66a94c8",
+        "E12d": "0c1f6564dce831a32ec033ae1739f5724d4b249ea0641c70ce2e6e4dc66a94c8"
+      },
+      "rgb_sha256": "d8cc53c2944015d8e64218badd8f4f82ca84e16bb8c5e8c592d0a06ccf4b4f7d",
+      "pixels": 238560
+    }
+  ],
+  "blur": {
+    "sample": "001136",
+    "threshold_m": 2.75,
+    "transition_m": 0.5,
+    "gaussian_radius_px": 10,
+    "changed_over_0_05": 137990,
+    "h_strong_pixels": 87819,
+    "e_strong_pixels": 11190,
+    "pixels": 307200
+  },
+  "rollercoaster": {
+    "frames": 70,
+    "fps": 24,
+    "gt_depth": false,
+    "color_limits_metres": [
+      1,
+      100
+    ],
+    "depth_color_space": "log10",
+    "branches": {
+      "scaled_hplus": 70
+    },
+    "switches": 0,
+    "switch_frames": [],
+    "video_sha256": "6ae49613f561b2aa08f0031ca4c04b28c38b9aba8113aa3e0cffb26cf4c64a8f"
+  },
+  "config_file_sha256": "cb4c90549770b180374f832746b37c09cfdbe7c1d1612f7cfd5b487b49eebc9c"
+}

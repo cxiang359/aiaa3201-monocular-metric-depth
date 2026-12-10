@@ -1,0 +1,5 @@
+case,image_id,method,branch,absrel,absrel_student,fixed_pixels,spoiled_pixels,changed_pixels,error_reduced,error_added,figure_local_name
+Bandage extreme,bandage_1/0043,E12c,student,0.17351595098411357,0.17351595098411357,0,0,0,0.0,0.0,E12c_bandage_1_0043.png
+Ambush extreme,ambush_6/0008,E12c,e10,5.036347143412802,71.91389310531794,46494,1653,271691,527671.2530012105,1951.701281249912,E12c_ambush_6_0008.png
+Sleeping largest loss,sleeping_1/0043,E12c,e10,0.35969751979196435,0.16223341182164683,263614,0,288319,271870.30559402134,0.0,E12c_sleeping_1_0043.png
+Ordinary example,mountain_1/0015,E12c,e10,0.8045477148378855,0.8351519130593666,0,1,25982,0.0,1813.2896011721068,E12c_mountain_1_0015.png

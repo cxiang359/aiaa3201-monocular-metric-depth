@@ -1,0 +1,12 @@
+dataset,branch,filled,images
+diode,scaled_hplus,False,506
+diode,scaled_hplus,True,236
+diode,student,False,1
+diode,student,True,28
+eth3d,scaled_hplus,False,287
+eth3d,scaled_hplus,True,134
+eth3d,student,False,1
+eth3d,student,True,32
+kitti,scaled_hplus,False,474
+kitti,scaled_hplus,True,525
+kitti,student,False,1

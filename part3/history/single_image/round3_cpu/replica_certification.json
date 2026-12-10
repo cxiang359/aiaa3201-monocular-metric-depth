@@ -1,0 +1,19 @@
+{
+  "replica_E12c": [
+    0.7471743564914876,
+    0.415716332313424,
+    54.67636268464231
+  ],
+  "replica_branches": {
+    "e10": 111,
+    "student": 13
+  },
+  "replica_image_absrel": 0.5660657729616937,
+  "replica_no_ambush_absrel": 0.5341253784785309,
+  "baseline_rows": 1116,
+  "baseline_max_diff": 0.0,
+  "exact_real_branch_checks": 124,
+  "previous_cap_checks": 27,
+  "previous_cap_max_diff": 0.0,
+  "full_sealed_predictions": 3100
+}

@@ -1,7 +1,7 @@
 # Part 3 研究记录｜从选题到第五轮跨数据集验证
 
 AIAA3201 Project 3 · Monocular Metric Depth Estimation and Video Consistency  
-整理日期：2026-12-09。第五轮状态以当日实验仓库提交 `5b6b5737` 为准。
+公开整理日期：2026-12-10。最终代码、数据口径和结果见 [Part 3 总览](README.md)。
 
 **我们研究的是单张 RGB 的米制深度估计。** 给三个预训练模型同一张照片，用它们输出的互补信息校准整图距离，并尝试处理无效像素。主对照为同批实际运行的 Depth Pro 2-H+ 单图模式。视频实验用于检查将该方案逐帧应用时的稳定性。
 
@@ -9,11 +9,11 @@ AIAA3201 Project 3 · Monocular Metric Depth Estimation and Video Consistency
 
 ## 1. 研究问题怎么定下来
 
-课程 Part 1 和 Part 2 建立了两条基础线：一条从双目和单图模型考察距离精度，一条对比逐帧 Depth Anything V2 与 Video Depth Anything 的稳定性。已有 NYU 课程实验中，在 UniDepthV2 ViT-S 上，仅用开发集拟合的常数倍率就把 AbsRel 从 0.110923 降到 0.103204；再加偏移后为 0.101196，随后用引导滤波只额外降到 0.101071，边缘 F1 却从 0.4965 降到 0.4445。这使我们优先追问**距离的绝对尺度能否校准**。这些数值来自旧课程基线，不参与后面相对 H+ 的提升计算。[课程内消融与基线](https://github.com/starryxiang/sherry/blob/5b6b57378664f23ad394068f7e82e9c56237d80f/261203/REPORT.md)
+课程 Part 1 和 Part 2 建立了两条基础线：一条从双目和单图模型考察距离精度，一条对比逐帧 Depth Anything V2 与 Video Depth Anything 的稳定性。已有 NYU 课程实验中，在 UniDepthV2 ViT-S 上，仅用开发集拟合的常数倍率就把 AbsRel 从 0.110923 降到 0.103204；再加偏移后为 0.101196，随后用引导滤波只额外降到 0.101071，边缘 F1 却从 0.4965 降到 0.4445。这使我们优先追问**距离的绝对尺度能否校准**。这些数值来自旧课程基线，不参与后面相对 H+ 的提升计算。[课程内消融与基线](history/literature/REPORT.md)
 
-12 月 3 日的调研按任务区分了单图米制深度、视频米制深度和对齐后的视频相对深度。单图候选包括 UniDepth v1、MoGe-2，以及能用公开权重复跑的 Depth Pro 2。视频相对深度工作可以参考其时序指标，但经过对齐的成绩无法回答原始距离是多少米。Depth Pro 2 同时支持单图和视频，并有可选的焦距估计模块，便于验证「相机尺度估计是否拖累绝对距离」这个问题。MetricAnything Student-PointMap 可以提供另一套焦距估计，MoGe-2-L 可以提供另一份米制几何预测。[选题调研与各论文口径](https://github.com/starryxiang/sherry/blob/5b6b57378664f23ad394068f7e82e9c56237d80f/261203/REPORT.md)
+12 月 3 日的调研按任务区分了单图米制深度、视频米制深度和对齐后的视频相对深度。单图候选包括 UniDepth v1、MoGe-2，以及能用公开权重复跑的 Depth Pro 2。视频相对深度工作可以参考其时序指标，但经过对齐的成绩无法回答原始距离是多少米。Depth Pro 2 同时支持单图和视频，并有可选的焦距估计模块，便于验证「相机尺度估计是否拖累绝对距离」这个问题。MetricAnything Student-PointMap 可以提供另一套焦距估计，MoGe-2-L 可以提供另一份米制几何预测。[选题调研与各论文口径](history/literature/REPORT.md)
 
-老师允许 Part 3 自选方案，评价看探索、同一评测协议下的提升、其他指标是否同步以及实现与报告质量。Project 1 的超分辨率示例仅用于参考如何在同一测试集上列对照、清楚写出指标与样本范围。我们最终用官方 H 和焦距模块组成的 **Depth Pro 2-H+** 作主对照，报告以实际跑出的 H+ 分数为分母，保留两个辅助模型各自的成绩。论文表的数字只用于选题和复现核查。5% 与 10% 按相对提升计算，助教统一评测和最终评分仍待完成。[第四轮冻结任务与比较原则](https://github.com/starryxiang/sherry/blob/5b6b57378664f23ad394068f7e82e9c56237d80f/261207/TASK_ROUND4_EVAL.md)
+老师允许 Part 3 自选方案，评价看探索、同一评测协议下的提升、其他指标是否同步以及实现与报告质量。Project 1 的超分辨率示例仅用于参考如何在同一测试集上列对照、清楚写出指标与样本范围。我们最终用官方 H 和焦距模块组成的 **Depth Pro 2-H+** 作主对照，报告以实际跑出的 H+ 分数为分母，保留两个辅助模型各自的成绩。论文表的数字只用于选题和复现核查。5% 与 10% 按相对提升计算，助教统一评测和最终评分仍待完成。[第四轮冻结任务与比较原则](e12d/PROTOCOL.md)
 
 ### 单图之前的路线｜视频关键帧校准
 
@@ -21,7 +21,7 @@ AIAA3201 Project 3 · Monocular Metric Depth Estimation and Video Consistency
 
 12 月 5 日实测了 DynamicReplica 官方验证数据中 8 段左目短片，每段 16 帧，4 段开发、4 段留出。H+ 的开发组 δ₁ 已达 **99.9484%**。即使事后拿真值选最优倍率，δ₁ 相对只提高 **0.00157%**，AbsRel 反而由 **3.80% 增到 5.43%**。留出组同样接近饱和。于是按事先的门槛暂停这一视频路线，Student 关键帧融合和 jitter 在该预实验中均未执行。该结论限于这 8 段短片。
 
-后面转向单图，并将 **AbsRel** 作为主指标。新问题是：**给一张 RGB，能不能判断 H+ 是否把整个场景估得偏近或偏远，在纠正尺度的同时保住局部深度精度？** Sintel 单图有较大的米制误差，也包含不同的合成场景，适合找失败例。课程 NYU 测试用来检验这种方法到了真实室内还能不能奏效。[视频计划](https://github.com/starryxiang/sherry/blob/5b6b57378664f23ad394068f7e82e9c56237d80f/261205/PLAN.md) · [DynamicReplica 实测](https://github.com/starryxiang/sherry/blob/5b6b57378664f23ad394068f7e82e9c56237d80f/261205/REPORT.md) · [转向单图的任务书](https://github.com/starryxiang/sherry/blob/5b6b57378664f23ad394068f7e82e9c56237d80f/261207/TASK.md)
+后面转向单图，并将 **AbsRel** 作为主指标。新问题是：**给一张 RGB，能不能判断 H+ 是否把整个场景估得偏近或偏远，在纠正尺度的同时保住局部深度精度？** Sintel 单图有较大的米制误差，也包含不同的合成场景，适合找失败例。课程 NYU 测试用来检验这种方法到了真实室内还能不能奏效。[视频计划](history/video_pilot/PLAN.md) · [DynamicReplica 实测](history/video_pilot/REPORT.md) · [转向单图的任务书](history/single_image/TASK.md)
 
 ## 2. 第一至第三轮｜在开发集上设计方案
 
@@ -34,7 +34,7 @@ AIAA3201 Project 3 · Monocular Metric Depth Estimation and Video Consistency
 - **实际可用的融合。** E5 自适应版的 δ₁ 从 H+ 的 39.01% 提到 **45.59%**，但 AbsRel **3.3857** 仍高于 Student，也高于简单平均版的 **2.2354**。简单平均在逐图等权时又从 Student 的 1.2234 退化到 3.0216，说明改善跟少数样本和加权方式有关。
 - **为何做第二轮。** 发现有的 H+ 像素给出正无穷，而真实深度仍有限。整张图乘倍率无法把正无穷改成有效数，所以改用已有缓存区分尺度误差与局部错误。第一轮未接触正式留出的场景族。
 
-[第一轮报告和三模型对照](https://github.com/starryxiang/sherry/blob/5b6b57378664f23ad394068f7e82e9c56237d80f/261207/REPORT.md)
+[第一轮报告和三模型对照](history/single_image/REPORT.md)
 
 ### 第二轮｜看清失误像素，再比较整图选择与局部修复
 
@@ -42,7 +42,7 @@ AIAA3201 Project 3 · Monocular Metric Depth Estimation and Video Consistency
 - **实测。** E6 在开发集上切换 13 张图，序列等权 AbsRel 为 **0.9649**。E8 从 Student 的 **2.8659** 降至 **0.8248**，δ₁ 从 **35.88%** 提至 **40.55%**，RMSE 从 **79.86 m** 降至 **57.26 m**，7 个族有 5 个改善。去掉 Ambush 后，E8 的 AbsRel **0.6041** 高于 Student 的 **0.5665**；用 100 m 联合截断时领先仅约 **0.6%**。按族配对抽样的区间也跨零。
 - **为何做第三轮。** 少数严重失误能拉动均值。需要保留「Student 只补洞」这一简单对照，检查整图选择和更复杂的局部规则是否各有独立贡献。七折仍来自同一批开发图，正式留出保持封存。
 
-[第二轮报告、误差分解和折外结果](https://github.com/starryxiang/sherry/blob/5b6b57378664f23ad394068f7e82e9c56237d80f/261207/round2_cpu/REPORT.md)
+[第二轮报告、误差分解和折外结果](history/single_image/round2_cpu/REPORT.md)
 
 ### 第三轮｜复现组合，验证复杂模块是否值得保留
 
@@ -50,7 +50,7 @@ AIAA3201 Project 3 · Monocular Metric Depth Estimation and Video Consistency
 - **实测。** 按折复现的 **E12c** 为 **0.7472 / 41.57% / 54.68 m**（AbsRel / δ₁ / RMSE）。可部署的 **E12c_fixed** 为 **0.7915 / 39.21% / 54.44 m**，只胜 Student 的 4/7 个族，去掉 Ambush 后落后约 1.5%。简单的 **Student 主图、H+ 补洞** 的 AbsRel 更低，为 **0.6735**，但 δ₁ 降到 **35.74%**。新增邻域和一致性规则没有稳定胜出。
 - **留下什么。** 保留简单补洞和 E12c 固定版作为对照，保留 **E12d** 作为可冻结的候选。E12d 在开发集上为 **0.9608 / 44.74% / 53.99 m**，相对 H+ 三项均改善。第三轮报告当时建议先暂缓正式验证；第四轮另行决定冻结 E12d，检验它相对 H+ 的收益能否复现。
 
-[第三轮报告和方法消融](https://github.com/starryxiang/sherry/blob/5b6b57378664f23ad394068f7e82e9c56237d80f/261207/round3_cpu/REPORT.md)
+[第三轮报告和方法消融](history/single_image/round3_cpu/REPORT.md)
 
 ## 3. 冻结方法｜一张 RGB 如何变成一张深度图
 
@@ -62,7 +62,7 @@ AIAA3201 Project 3 · Monocular Metric Depth Estimation and Video Consistency
 
 官方 H 权重版本为 `68426c7`，焦距权重为 `622659d`。推理使用单图模式、H+ BF16、MoGe 和 Student FP16。模型权重、预处理、配置哈希均有冻结记录。整体输出为原图坐标的相机光轴 Z 深度（米）。可用 RGB 哈希加模型配置校验预测缓存，再在 CPU 上重复融合、封存和评分。每张图的三个模型前向供九套对照复用。九套对照包括 H+、MoGe、Student、E5、E6、E12e（仅在 Student 分支补洞）、E12d、Student 主图加 H+ 补洞和 E12c_fixed。
 
-[官方 H 权重](https://huggingface.co/apple/DepthPro2-H/tree/68426c7) · [官方焦距权重](https://huggingface.co/apple/DepthPro2-focal/tree/622659d) · [冻结配置](https://github.com/starryxiang/sherry/blob/5b6b57378664f23ad394068f7e82e9c56237d80f/261207/round4_eval/frozen_config.json) · [倍率实现](https://github.com/starryxiang/sherry/blob/5b6b57378664f23ad394068f7e82e9c56237d80f/261207/round4_eval/fusion.py) · [E12d 实现与输出规则](https://github.com/starryxiang/sherry/blob/5b6b57378664f23ad394068f7e82e9c56237d80f/261207/round4_eval/e12d.py)
+[官方 H 权重](https://huggingface.co/apple/DepthPro2-H/tree/68426c7) · [官方焦距权重](https://huggingface.co/apple/DepthPro2-focal/tree/622659d) · [冻结配置](e12d/frozen_config.json) · [倍率实现](e12d/fusion.py) · [E12d 实现与输出规则](e12d/e12d.py)
 
 ## 4. 第四轮｜冻结后测试独立场景、全量集和视频
 
@@ -82,29 +82,27 @@ AIAA3201 Project 3 · Monocular Metric Depth Estimation and Video Consistency
 
 **视频。** 用相同 RGB 帧顺序对比 H+ 与 E12d 逐帧推理。官方光流和共可见轨迹支持六段 Sintel 的定量分析，整段只做一次逆深度仿射拟合以测抖动，该对齐仅用于这项时序诊断。序列与轨迹等权的 jitter 降 **48.8%**，共享点对等权降 **8.04%**，相邻帧对等权却升 **0.78%**。约 93.5% 的主口径净改善来自 Temple_3，去掉它只降 7.2%。过山车 70 帧按原速和固定色标并排展示，全部走校准后的 H+ 分支，只有定性结果。其他 17 个 Sintel 序列尚无已完成的定量 jitter 报告。
 
-**运行与判断。** 补齐 640 + 654 + 70 张/帧的三模型预测共 4,092 次前向，GPU 整批约 20 分 10 秒，融合和评分可以从保存的缓存用 CPU 复跑。已有推理入口、冻结配置、逐图和分组统计、消融与资源日志；统一色标的静态改善／失败案例还待导出。第四轮支持「尺度校准在 NYU 上有效」，同时显示 E12d 的整图切换泛化有限。全量 Sintel 和 NYU 对同批 H+ 的成绩达到 10% 档数值，独立 Sintel 未过 5% 且 δ₁ 下降。助教统一评测结果待定。
+**运行与判断。** 补齐 640 + 654 + 70 张/帧的三模型预测共 4,092 次前向，GPU 整批约 20 分 10 秒，融合和评分可以从保存的缓存用 CPU 复跑。已有推理入口、冻结配置、逐图和分组统计、消融与资源日志；三张 NYU 静态案例已在后续制作并核验，见 [演示和图注](demo/README.md)。第四轮支持「尺度校准在 NYU 上有效」，同时显示 E12d 的整图切换泛化有限。全量 Sintel 和 NYU 对同批 H+ 的成绩达到 10% 档数值，独立 Sintel 未过 5% 且 δ₁ 下降。助教统一评测结果待定。
 
-[冻结协议](https://github.com/starryxiang/sherry/blob/5b6b57378664f23ad394068f7e82e9c56237d80f/261207/round4_eval/PROTOCOL.md) · [独立留出结果](https://github.com/starryxiang/sherry/blob/5b6b57378664f23ad394068f7e82e9c56237d80f/261207/round4_eval/holdout_300/RESULTS.md) · [第四轮终评与消融](https://github.com/starryxiang/sherry/blob/5b6b57378664f23ad394068f7e82e9c56237d80f/261207/round4_eval/REPORT.md) · [视频聚合敏感性](https://github.com/starryxiang/sherry/blob/5b6b57378664f23ad394068f7e82e9c56237d80f/261207/round4_eval/temporal_holdout/SENSITIVITY.md) · [指标表和复跑索引](https://github.com/starryxiang/sherry/blob/5b6b57378664f23ad394068f7e82e9c56237d80f/261207/round4_eval/completion/README.md)
+[冻结协议](e12d/PROTOCOL.md) · [独立留出结果](e12d/holdout_300/RESULTS.md) · [第四轮终评与消融](results/ROUND4.md) · [视频聚合敏感性](e12d/temporal_holdout/SENSITIVITY.md) · [指标表和复跑索引](results/README.md)
 
-## 5. 第五轮｜让三套新数据检验泛化
+## 5. 第五轮｜冻结 E12d 后的外部验证
 
-**为什么继续。** NYU 说明校准可能迁移到真实室内，Sintel 留出说明换场景时整图选择容易失败。第五轮固定沿用同一个 E12d 对 H+ 的主比较，同时预先指定 E5、E12c_fixed 为次要候选，保留九套输出和三个原始模型。不同数据集用相同方法设置，各自按事先写好的标签和距离范围处理。
+三套正式划分共 2,225 张均已完成，并复核了九种方法对每张图的评分。冻结 E12d 的 AbsRel 在三套都下降；KITTI 和 ETH3D 的 δ₁、RMSE 亦改善。DIODE 的准确像素比例下降，室内子组退化明显。
 
-| 新数据集与协议草案 | 截至 12 月 9 日已完成 | 后续验证 |
-|---|---|---|
-| **DIODE Depth** 官方验证 771 张，325 室内 + 446 室外 | 完整官方归档校验通过，RGB、深度、掩码均配对；用已知平面核对标签支持光轴 Z 的定义 | 冻结标签定义与清单，主表用官方有效掩码与 0.001–350 m，分列室内外，另报 80 m 敏感性 |
-| **KITTI Depth Prediction** 官方 selected validation 1,000 张 | 已用合成 PNG 验证格式适配；官方真实数据待授权获取 | 对齐同相机 RGB 和公开真值，16 位深度除以 256 得米，0 为无效，主表 0.001–80 m |
-| **ETH3D** 公开有深度的 13 个高分辨率场景，454 个视角 | 已获 meadow 场景 15 个视角并配对；核对一个原分辨率样本及其坐标，其他 12 场景待准备 | 用原始带畸变 RGB 匹配公开光轴 Z 深度，逐视角独立预测；0.001–100 m，场景等权 |
+| 数据集 | 张数 | AbsRel 降幅 | δ₁ 变化 | RMSE 降幅 |
+| --- | ---: | ---: | ---: | ---: |
+| DIODE 验证集 | 771 | 7.32% | −3.08 个百分点 | 5.23% |
+| KITTI selected validation | 1,000 | 25.30% | +7.06 个百分点 | 12.49% |
+| ETH3D 13 个公开训练场景 | 454 | 20.97% | +5.15 个百分点 | 15.80% |
 
-CPU 预检已完成五项单元测试和合成数据的端到端评分检查，包含 RGB 匹配、缓存校验、九方法预测封存、独立评分与聚合。**截至这一提交，正式数据清单尚未全部冻结，新数据集尚无真实模型推理或成绩。** 先准备完整数据和缓存盘点，再用 GPU 补缺失的三模型预测。若无缓存命中，计划上限为 **2,225 张、6,675 次基础前向**，实际用量要等缓存核对和小批计时。ETH3D 原分辨率大，采用分批封存和评分。
+KITTI 的 E5 几乎与 E12d 持平；ETH3D 的 E5 在 AbsRel 和 δ₁ 上优于 E12d，但 RMSE 稍高。DIODE 的 δ₁ 在仅做尺度校准时已下降，全图切换和补洞对该指标的额外影响更小。这些结果支持尺度校准在多个基准有用，也说明目前的选择与回退规则跨场景仍有局限。
 
-本轮结论逐数据集报告 AbsRel、δ₁、RMSE，分开统计 AbsRel 改善数、三项同时改善数，以及三项同向且单项过 5% 或 10% 的数量。再看相对各辅助模型的差距和最差案例。只有三套完成且至少两套三项同向改善，才描述为「本轮三个新基准中的多数胜过 H+」。若看了这些结果再选新的主方法或改参数，需要另一批数据重新独立验证。
-
-[第五轮任务](https://github.com/starryxiang/sherry/blob/5b6b57378664f23ad394068f7e82e9c56237d80f/261207/TASK_ROUND5_GENERALIZATION.md) · [CPU 进度与数据核验](https://github.com/starryxiang/sherry/blob/5b6b57378664f23ad394068f7e82e9c56237d80f/261207/round5_generalization/preflight.md) · [协议草案](https://github.com/starryxiang/sherry/blob/5b6b57378664f23ad394068f7e82e9c56237d80f/261207/round5_generalization/protocol_draft.md)
+[正式协议](external/PROTOCOL.md) · [第五轮完整报告](results/ROUND5.md) · [主表](external/results/main_metrics.csv) · [配对消融](external/results/paired_ablation.csv) · [计时](external/results/model_runtime.csv)
 
 ## 6. 提交时怎么陈述现有证据
 
 - **方法贡献。** 把另一个模型的焦距估计和第三个模型的深度尺度用来保守校准 H+。在 NYU 上，大部分收益来自这一步。把三个基础模型都列出，方便评审区分「改进 H+」与「比直接使用任一单模型更强」。
 - **失败与修正依据。** 124 张开发集用于找规则，300 张独立留出用于检验能否换场景。两者差距给出了整图切换可靠性不足的证据。展示全量、留出和各场景，不只给整体均值。
 - **课程评分。** 同批实测的 NYU 和全量 Sintel 在数值上出现超过 10% 且指标同向的结果。当前跨场景证据仍有局限，课程得分以老师和助教统一评测与报告审查为准。
-- **交接。** 上文包含核心方案、口径和结果，链接到固定版本的组内实验记录。部分明细链接需要实验仓库权限。公开分支的本文可直接阅读，运行脚本和完整指标明细通过带版本的来源索引追溯。
+- **交接。** 本公开分支提供冻结实现、复跑说明、各轮主表和代表性案例的复现入口。课程报告和最终演示 ZIP 由小组提交。

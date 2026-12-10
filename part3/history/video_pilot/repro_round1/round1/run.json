@@ -1,0 +1,9 @@
+{
+  "model": "DepthPro2-H+",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "torch": "2.9.1+cu130",
+  "precision": "bf16",
+  "window": 16,
+  "overlap": 4,
+  "load_seconds": 14.307621091999863
+}

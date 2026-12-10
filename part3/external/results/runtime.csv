@@ -1,0 +1,7 @@
+stage,dataset,scope,start_or_observation_cst,end_cst,wall_seconds,peak_gpu_gib,notes
+pilot,diode,4 images x 3 models,2026-12-09 17:15,,46.233,7.19,Wrapper including model load and writes; H+ reserved peak
+pilot,eth3d,2 native images x 3 models,2026-12-09 17:15,,,45.9,H+ native pilot around 16–19 s per image; peak is not a minimum requirement
+formal,diode,last verified batch,,2026-12-09 20:23:05,,,Completion stamp; not isolated GPU time
+formal,kitti,last verified batch,,2026-12-09 20:39:14,,,Completion stamp; not isolated GPU time
+formal,eth3d,first to last completed batch,2026-12-09 20:47:12,2026-12-10 04:34:57,28065,,Compute plus scoring and staging after first stamp; not itemized GPU billing
+billing,all,actual paid amount,,,,,Not verified from billing portal

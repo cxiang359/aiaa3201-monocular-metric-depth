@@ -1,0 +1,16 @@
+{
+  "frames": 70,
+  "fps": 24.0,
+  "gt_depth": false,
+  "color_limits_metres": [
+    1,
+    100
+  ],
+  "depth_color_space": "log10",
+  "branches": {
+    "scaled_hplus": 70
+  },
+  "switches": 0,
+  "switch_frames": [],
+  "video_sha256": "6ae49613f561b2aa08f0031ca4c04b28c38b9aba8113aa3e0cffb26cf4c64a8f"
+}

@@ -1,0 +1,32 @@
+{
+  "kind": "round1_gt_oracle_not_rgb_only",
+  "aggregate": "pixel",
+  "min_gt_exclusive_m": 0.0,
+  "max_gt_inclusive_m": null,
+  "invalid_prediction_policy": "zero_for_absrel_and_delta1_miss",
+  "jitter": "not_evaluated",
+  "groups": {
+    "dev": {
+      "baseline_delta1": 0.9992919879621678,
+      "oracle_delta1": 0.9994890648761467,
+      "baseline_absrel": 0.03657912782296541,
+      "oracle_absrel": 0.0679459816875218,
+      "clips": 1,
+      "pixels": 7372756,
+      "delta1_points": 0.01970769139789663,
+      "relative_gain": 0.0001972165456673585,
+      "recommendation": "stop_below_5_percent"
+    },
+    "all": {
+      "baseline_delta1": 0.9992919879621678,
+      "oracle_delta1": 0.9994890648761467,
+      "baseline_absrel": 0.03657912782296541,
+      "oracle_absrel": 0.0679459816875218,
+      "clips": 1,
+      "pixels": 7372756,
+      "delta1_points": 0.01970769139789663,
+      "relative_gain": 0.0001972165456673585,
+      "recommendation": "report_only"
+    }
+  }
+}

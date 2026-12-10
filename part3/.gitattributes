@@ -1,0 +1,3 @@
+# run_gpu.py is content-addressed by the archived frozen configuration.
+e12d/run_gpu.py -text
+e12d/frozen_config.json -text

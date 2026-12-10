@@ -3,6 +3,13 @@ AIAA 3201 · Project 3
 
 从双目几何和逐帧单目基线出发，复现单图度量深度与视频深度模型，探索轻量改进，并完成深度应用 Demo。
 
+## Part 3 公开提交入口
+
+- [Part 3 E12d 方法、代码和实验结果](part3/README.md)
+- [环境、权重、单图推理和 NYU 评测](part3/REPRODUCE.md)
+- [案例、应用和课程提交清单](part3/SUBMISSION_CHECKLIST.md)
+- [Part 1A／2A 双目与单图米制深度](https://github.com/cxiang359/aiaa3201-monocular-metric-depth/tree/part1a-2a) · [Part 1B／2B 逐帧与视频深度](https://github.com/cxiang359/aiaa3201-monocular-metric-depth/tree/part1b-2b)
+
 ## 成员与分工
 
 | 成员 | Part 1 | Part 2 |
@@ -56,7 +63,7 @@ Part 3、评价协议、报告和最终 Demo 共同完成；通过分支与 Pull
 
 ## 环境与实验管理
 
-当前处于开发准备阶段，安装、推理与评价命令将在模块实现后补充。
+Part 3 的安装、推理和评测命令见 [复现说明](part3/REPRODUCE.md)。Part 1 和 Part 2 的说明见对应分支。
 
 1. 克隆仓库：`git clone https://github.com/cxiang359/aiaa3201-monocular-metric-depth.git`。
 2. 按所选模型官方实现准备环境，记录 Python、依赖版本、GPU/CUDA、上游 commit 和 checkpoint。
@@ -69,7 +76,7 @@ Part 3、评价协议、报告和最终 Demo 共同完成；通过分支与 Pull
 ## 提交物
 
 - **报告**：CVPR LaTeX 格式，6–8 页（不含参考文献），camera-ready；包含引言、相关工作、方法、定量/定性实验、消融、失败案例与结论。摘要末尾注明公开 GitHub 链接，引用课程推荐论文、数据集、模型及外部代码。
-- **arXiv**：按项目技术说明上传最终报告，在 Canvas 提交首页注明 arXiv ID；发布要求以课程最终通知为准。
+- **arXiv（可选）**：如选择投稿，使用 camera-ready 模板并在 Canvas 首页注明 arXiv ID。
 - **代码**：公开 GitHub 仓库，README 提供依赖、数据准备、权重来源、运行与评价命令及代表性结果。
 - **Depth Demo & Video**：提交必需片段的处理后视频及可运行或录制的应用 Demo，展示 RGB、预测深度和应用输出，打包为 `depth results.zip`。
 - **进度展示**：4 分钟录像，介绍方法、实验与下一步计划；至少完成 Part 1，争取完成 Part 2。

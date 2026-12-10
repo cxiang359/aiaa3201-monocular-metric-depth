@@ -1,0 +1,7 @@
+/work/
+/.venv/
+__pycache__/
+*.npz
+*.npy
+*.pt
+*.safetensors

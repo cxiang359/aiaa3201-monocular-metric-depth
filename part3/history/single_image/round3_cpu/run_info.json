@@ -1,0 +1,43 @@
+{
+  "cpu_only": true,
+  "logical_cpus": 2,
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "pillow": "13.0.0",
+  "replica": {
+    "predict": {
+      "images": 124,
+      "peak_rss_kib": 110960,
+      "phase": "replica",
+      "time_s": 54.910200376000006
+    },
+    "score": {
+      "images": 124,
+      "peak_rss_kib": 145116,
+      "phase": "replica",
+      "time_s": 437.42425715300004
+    }
+  },
+  "replica_clean": {
+    "predict": {
+      "images": 124,
+      "peak_rss_kib": 108416,
+      "phase": "replica",
+      "time_s": 59.129916122
+    }
+  },
+  "full": {
+    "predict": {
+      "images": 124,
+      "peak_rss_kib": 129980,
+      "phase": "full",
+      "time_s": 90.54924624300008
+    },
+    "score": {
+      "images": 124,
+      "peak_rss_kib": 212064,
+      "phase": "full",
+      "time_s": 499.212645383
+    }
+  }
+}

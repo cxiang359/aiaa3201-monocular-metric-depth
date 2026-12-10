@@ -1,0 +1,16 @@
+{
+  "status": "frozen_as_offline_reference_only",
+  "method": "X_student_primary",
+  "required_prediction_caches": [
+    "student",
+    "hplus"
+  ],
+  "valid_if": "model mask is true, finite and >0",
+  "fill": "Student invalid AND raw H+ valid",
+  "invalid_conflict": "keep Student unchanged",
+  "no_formal_holdout_test": true,
+  "smoke": {
+    "opaque": "0000.png",
+    "sha256": "6f7f49b4fafbfa42d3e231e228586d2b8ed7ebd27209a181034a81462d78f955"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "audit": {
+    "eth3d": {
+      "count": 454,
+      "empty": 0,
+      "minimum": 114860
+    },
+    "kitti": {
+      "count": 1000,
+      "empty": 0,
+      "minimum": 18674
+    }
+  },
+  "code": {
+    "aggregate.py": "457639a865bec2961ee2fad5617d80564ef2a114edb8819f1cf99ce08742f6e0",
+    "inventory.py": "a2e1bc271de72a5abf93ad0e1a3eec94b6378682d3101d2f7fb29777579b1c80",
+    "paired_lists.py": "34b11e9dbb8fc8af4028d1442af13ede460f239479b6b647ff8cb5be4ab1eddb",
+    "protocol_draft.md": "d9b3547c81748146e385defdff357e3113cfadc7813f0d4900b6e6d9c2c41008",
+    "read7z.py": "4c3277711bbc998efd5153084a826bb545ca174f54df7468a242c4169fda6a0f",
+    "score_external.py": "00865aea9b03f13d646462b33be710f10692cd045b63647c05d78c8c677100a3",
+    "seal_cpu.py": "d20d411da16f1b9c6723b927b3c70f80ec5a5675ed84e9fa900cb4c084cb0986",
+    "stage_rgb.py": "2a95768d65c14d323d85310bcf33a09e6e226706f3624b019eb5d9810bcc6244"
+  },
+  "counts": {
+    "diode": 771,
+    "eth3d": 454,
+    "kitti": 1000
+  },
+  "engines": {
+    "comparators.py": "a7fe5961dd8a72913f9b1917833ce1c6ae8e9cde7fd4d3e72897bb47a5f9367a",
+    "e12d.py": "4186d12a8a210f37edfaedb2c15e21ea42c33869876b644db62fdea8f0c875eb",
+    "frozen_config.json": "cb4c90549770b180374f832746b37c09cfdbe7c1d1612f7cfd5b487b49eebc9c",
+    "fusion.py": "c90d7dfe7299923d0b35915c61892303555bb2222585e22b6b279ce36f98ef52",
+    "infer_rgb.py": "87e00ae7317e22ca2a4b29605e67a68b39b42afb3f97e96b1981bc2dc4592774",
+    "repair.py": "9b1a4f92eabef26390c9ede423a03dea08e53585c219448f66ad2b6532009ed3",
+    "run_gpu.py": "2f1fcf8bca9bfb34c8c17bf686e968a71c3bc6220ae733de7253c169c186ed70"
+  },
+  "inputs": {
+    "diode_mask_audit.json": "e3db5f3ab453a3729a66cd417f12c3031e3006ba587d3390b299d5729fbc5579",
+    "staged_diode/rgb_manifest.csv": "93abfc1c4757c40b9ccb841ca7ce7aac6763b10521267144f094b7b897582291",
+    "staged_diode/truth_manifest.csv": "5cd3fae26600e23e5b5534888bfe2ed822ffc34861930227d407cb542245303b",
+    "verified_cpu_inputs/eth3d_archives.csv": "5abaa45ecbbc7abe8e1aa431e5868974a714b44f883b1861ffefce4361e51a79",
+    "verified_cpu_inputs/eth3d_depth_archive_index.csv": "f1c384b3fb05efe1aaf0fbcd9b213864be037a36d418b04cfa1195a439a5331b",
+    "verified_cpu_inputs/eth3d_mask_audit.csv": "e329ad16695eb2b23bfc9ba6c0ecaa8b73a96e8e076754f18e6b342fb759d031",
+    "verified_cpu_inputs/eth3d_rgb_archive_index.csv": "144a8db7b3216f92c963b123c12aa65fe05fafcda0902cd477a6d78344310d61",
+    "verified_cpu_inputs/kitti_depth_archive_index.csv": "73197a23d6284f392f9022d499e12b151f87606e6748e64ecde5fe1d5ab66119",
+    "verified_cpu_inputs/kitti_inventory_summary.json": "a9c53af85554f6d0b35d043c29e06a3fd31e57a6197afa6683ab7567249d73f5",
+    "verified_cpu_inputs/kitti_rgb_archive_index.csv": "01f16564eb5a52534e75019a920919b24710921f8b391400d098338b9ae85528"
+  },
+  "state": "Verified source inventories frozen before scoring. No new score read. Runtime gates remain mandatory.",
+  "task_ref": "2667276b0ceafce2f45cfa29bb980132499cb7db",
+  "manifest": {
+    "name": "frozen_manifest.csv.gz",
+    "rows": 2225,
+    "sha256_gzip": "1af730eac65df2e61fcce093d3732b6ca92f093adb79d2aa51667124fc729bb1",
+    "sha256_csv": "69b26f551d0093df4afa90ac44600ea917b0e204f18955a21d09e611e7fbcbcc"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "sintel": {
+    "samples": 1064,
+    "main_rows": 9576,
+    "rows_all_protocols": 85329,
+    "branch_counts": {
+      "scaled_hplus": 878,
+      "student": 186
+    },
+    "holdout_crosscheck": 300
+  },
+  "nyu": {
+    "samples": 654,
+    "main_rows": 5886,
+    "rows_all_protocols": 5886,
+    "branch_counts": {
+      "scaled_hplus": 649,
+      "student": 5
+    },
+    "holdout_crosscheck": null
+  }
+}

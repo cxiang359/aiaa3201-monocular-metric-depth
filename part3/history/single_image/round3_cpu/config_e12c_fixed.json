@@ -1,0 +1,22 @@
+{
+  "status": "fixed_development_comparator_not_promoted",
+  "method": "E12c_fixed",
+  "required_prediction_caches": [
+    "student",
+    "hplus",
+    "moge"
+  ],
+  "tie_route": "E10",
+  "global_calibration": "reuse E5_adaptive",
+  "params": {
+    "aux_tol": 0.3,
+    "discrepancy": 0.7,
+    "support": 0.6,
+    "mix": 0.75
+  },
+  "no_formal_holdout_test": true,
+  "smoke": {
+    "opaque": "0000.png",
+    "sha256": "2ed6102c729fea6e4c9c818b84546a77a0247407f9ca39805a4b2dee632b87dd"
+  }
+}

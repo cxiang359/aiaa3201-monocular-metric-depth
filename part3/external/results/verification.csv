@@ -1,0 +1,4 @@
+dataset,images,score_rows,batches,subbatches
+diode,771,13878,5,65
+kitti,1000,9000,6,84
+eth3d,454,4086,76,454
