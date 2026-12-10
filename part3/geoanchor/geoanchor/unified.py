@@ -19,7 +19,8 @@ TAU = 1.15
 WIDE = math.log(1.2)
 RESID = 0.05
 RULES = ("struct", "ft2", "struct_first", "min", "max")
-FRAME_RULES = ("all", "zoom", "ratio")
+FRAME_RULES = ("all", "ratio")          # stage-3 selection (STAGE3_PLAN M3); "zoom" kept for ablations only
+ANCHORS = ("widest", "wideset")         # stage 3 (M1): widest frame only; "wideset" = UNIFIED_PLAN v1 (ablation)
 
 
 def _ok(v):
@@ -117,15 +118,17 @@ def _to_widest(f, rel, W):
     return math.exp(float(np.median(v))) if v else float("nan")
 
 
-def zoom_sequence(f_dp2, f_struct, f_ft2, edges, rule, frame_rule, tau=TAU):
+def zoom_sequence(f_dp2, f_struct, f_ft2, edges, rule, frame_rule, tau=TAU, anchor="widest"):
     """Z: per-frame focals for a declared zoom sequence.
 
     f_dp2 [T]: Depth Pro 2 per-frame focal (the fallback, always valid); f_struct, f_ft2 [T]: per-frame candidates
     (NaN where missing). Each connected component of the registration graph is handled on its own; isolated frames
     keep Depth Pro 2.
-      1. rel_i = l_i - min l (>= 0, magnification over the component's widest frame); wide set W = {rel_i < WIDE};
+      1. rel_i = l_i - min l (>= 0, magnification over the component's widest frame); anchor set W =
+         widest: the widest frame(s) only (rel_i < 1e-9; stage 3, M1, = E6's anchor);
+         wideset: {rel_i < WIDE} (UNIFIED_PLAN v1);
       2. every candidate is referred to the widest frame and pooled over W (median); the anchor a is chosen ONCE for
-         the whole wide set with the same one-sided gate as V;
+         the whole anchor set with the same one-sided gate as V;
       3. propagated focal p_i = a * exp(rel_i);
       4. frame rule: all -> p_i; zoom -> p_i on magnified frames (rel_i >= WIDE), and on wide frames only if the
          anchor came from a candidate; ratio -> p_i where p_i / f_dp2_i >= tau.
@@ -144,7 +147,12 @@ def zoom_sequence(f_dp2, f_struct, f_ft2, edges, rule, frame_rule, tau=TAU):
             continue
         rel = l - l[c].min()
         rel_all[c] = rel[c]
-        W = [i for i in c if rel[i] < WIDE]
+        if anchor == "widest":
+            W = [i for i in c if rel[i] < 1e-9]
+        elif anchor == "wideset":
+            W = [i for i in c if rel[i] < WIDE]
+        else:
+            raise ValueError(anchor)
         a0 = _to_widest(f_dp2, rel, W)
         a, src = pick(a0, dict(struct=_to_widest(f_struct, rel, W), ft2=_to_widest(f_ft2, rel, W)), rule, tau)
         srcs.append(src)

@@ -55,14 +55,19 @@ def test_optical_like_recovers_trajectory():
     f_true = 600 * z
     dp2 = f_true * z ** -0.25
     ft2 = f_true * 0.5
-    prop = f_true * np.exp(np.median(np.log(z[z < 1.2]) * -0.25))  # anchor = DP2 pooled over the wide frames
-    out, info = U.zoom_sequence(dp2, np.full(6, NAN), ft2, exact_edges(z), "max", "all")
+    out, info = U.zoom_sequence(dp2, np.full(6, NAN), ft2, exact_edges(z), "max", "all")  # widest anchor (M1)
+    assert info["src"] == ["dp2"] and np.allclose(out, f_true, rtol=1e-9)
+    out, _ = U.zoom_sequence(dp2, np.full(6, NAN), ft2, exact_edges(z), "max", "ratio")
+    take = f_true / dp2 >= U.TAU
+    assert np.allclose(out[take], f_true[take], rtol=1e-9) and np.array_equal(out[~take], dp2[~take])
+    prop = f_true * np.exp(np.median(np.log(z[z < 1.2]) * -0.25))  # wideset: DP2 pooled over the wide frames
+    out, info = U.zoom_sequence(dp2, np.full(6, NAN), ft2, exact_edges(z), "max", "all", anchor="wideset")
     assert info["src"] == ["dp2"] and np.allclose(out, prop, rtol=1e-9)
-    out, info = U.zoom_sequence(dp2, np.full(6, NAN), ft2, exact_edges(z), "max", "ratio")
+    out, info = U.zoom_sequence(dp2, np.full(6, NAN), ft2, exact_edges(z), "max", "ratio", anchor="wideset")
     take = prop / dp2 >= U.TAU
     assert take[-1] and not take[0]
     assert np.allclose(out[take], prop[take], rtol=1e-9) and np.array_equal(out[~take], dp2[~take])
-    out, _ = U.zoom_sequence(dp2, np.full(6, NAN), ft2, exact_edges(z), "max", "zoom")
+    out, _ = U.zoom_sequence(dp2, np.full(6, NAN), ft2, exact_edges(z), "max", "zoom", anchor="wideset")
     mag = z >= 1.2
     assert np.allclose(out[mag], prop[mag], rtol=1e-9) and np.array_equal(out[~mag], dp2[~mag])
 
