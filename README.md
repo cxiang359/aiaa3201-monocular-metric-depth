@@ -4,7 +4,7 @@ AIAA 3201 Introduction to Computer Vision, Project 3 · HKUST(GZ)
 Jinghan Zhao · Chenrui Xiang
 
 This repository contains the code, evaluation protocols and result tables of our final report
-([`report/latex`](report/latex), CVPR format). We build the course baselines (stereo, frame-wise
+(CVPR format, submitted on Canvas). We build the course baselines (stereo, frame-wise
 and video relative depth, single-image metric depth), trace most of the metric error of
 monocular depth models to one image-wide scale, and propose **CoScale**, a training-free,
 single-image calibration of Depth Pro 2-H+ that reads a focal-length cue and a depth cue from two
@@ -39,7 +39,6 @@ scale jumps when applied frame by frame to video) are reported in Sec. 5.8 and 6
 | [`part3/coscale/`](part3/coscale) | **CoScale** (main method): code, frozen configuration, tests, all result tables | C. Xiang (method), cleaned for release |
 | [`part3/metric_scale_calibration/`](part3/metric_scale_calibration), [`part3/round2_calibration_refinement/`](part3/round2_calibration_refinement) | global-factor and scale + shift calibration of UniDepthV2-S | C. Xiang |
 | [`part3/geoanchor/`](part3/geoanchor) | focal-only correction of Depth Pro 2 (Sec. 5.6) and the scale diagnosis of Sec. 3.4 | J. Zhao |
-| [`report/latex/`](report/latex) | report source; figures are drawn by `report/latex/figsrc/*.py` | both |
 | `report/audit/` | audit of the Part 1A/2A results | C. Xiang |
 | `results/` | result tables and logs of Parts 1B/2B and GeoAnchor | J. Zhao |
 
@@ -104,7 +103,7 @@ Detailed run notes of Parts 1A/2A and of the global-factor baseline are in the R
 
 ## Deliverables
 
-* Report: `report/latex/main.tex` (CVPR camera-ready template, 8 pages + references and supplement).
+* Report: CVPR camera-ready PDF (8 pages + references and supplement), submitted on Canvas.
 * `depth_results.zip` (course clip side-by-side RGB / DA V2-S / VDA-S video and the background-blur
   application) is submitted on Canvas; a copy is in branch `part3-research-log` (`part3/demo/`).
 * Efficiency of every model (time, peak GPU memory, hardware, precision, input size) is listed in the

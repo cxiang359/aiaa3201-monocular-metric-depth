@@ -1,0 +1,222 @@
+\begin{thebibliography}{31}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Baruch et~al.(2021)]{baruch2021arkitscenes}
+Gilad Baruch et~al.
+\newblock {ARKitScenes}: A diverse real-world dataset for {3D} indoor scene
+  understanding using mobile {RGB-D} data.
+\newblock In \emph{NeurIPS Datasets and Benchmarks}, 2021.
+
+\bibitem[Bochkovskii et~al.(2025)Bochkovskii, Delaunoy, Germain, Santos, Zhou,
+  Richter, and Koltun]{bochkovskii2025depthpro}
+Aleksei Bochkovskii, Ama{\"e}l Delaunoy, Hugo Germain, Marcel Santos, Yichao
+  Zhou, Stephan~R. Richter, and Vladlen Koltun.
+\newblock Depth pro: Sharp monocular metric depth in less than a second.
+\newblock In \emph{ICLR}, 2025.
+
+\bibitem[Bradski(2000)]{bradski2000opencv}
+Gary Bradski.
+\newblock The {OpenCV} library.
+\newblock Dr. Dobb's Journal of Software Tools, 2000.
+
+\bibitem[Butler et~al.(2012)Butler, Wulff, Stanley, and
+  Black]{butler2012sintel}
+Daniel~J. Butler, Jonas Wulff, Garrett~B. Stanley, and Michael~J. Black.
+\newblock A naturalistic open source movie for optical flow evaluation.
+\newblock In \emph{ECCV}, 2012.
+
+\bibitem[Chen et~al.(2025)Chen, Guo, Zhu, Zhang, Huang, Feng, and
+  Kang]{chen2025vda}
+Sili Chen, Hengkai Guo, Shengnan Zhu, Feihu Zhang, Zilong Huang, Jiashi Feng,
+  and Bingyi Kang.
+\newblock Video depth anything: Consistent depth estimation for super-long
+  videos.
+\newblock In \emph{CVPR}, 2025.
+
+\bibitem[Geiger et~al.(2012)Geiger, Lenz, and Urtasun]{geiger2012kitti}
+Andreas Geiger, Philip Lenz, and Raquel Urtasun.
+\newblock Are we ready for autonomous driving? {The} {KITTI} vision benchmark
+  suite.
+\newblock In \emph{CVPR}, 2012.
+
+\bibitem[Hirschm{\"u}ller(2008)]{hirschmuller2008sgm}
+Heiko Hirschm{\"u}ller.
+\newblock Stereo processing by semiglobal matching and mutual information.
+\newblock \emph{IEEE Transactions on Pattern Analysis and Machine
+  Intelligence}, 30\penalty0 (2):\penalty0 328--341, 2008.
+
+\bibitem[Hu et~al.(2026)Hu, Mihajlovic, Duong, Lipson, Dong, Delaunoy, Richter,
+  and Koltun]{hu2026depthpro2}
+Peiyun Hu, Marko Mihajlovic, Lyndon Duong, Lahav Lipson, Wei Dong, Ama{\"e}l
+  Delaunoy, Stephan~R. Richter, and Vladlen Koltun.
+\newblock Depth pro 2: Sharp and temporally consistent metric monocular depth.
+\newblock \emph{arXiv preprint arXiv:2611.26603}, 2026.
+
+\bibitem[Karaev et~al.(2023)Karaev, Rocco, Graham, Neverova, Vedaldi, and
+  Rupprecht]{karaev2023dynamicstereo}
+Nikita Karaev, Ignacio Rocco, Benjamin Graham, Natalia Neverova, Andrea
+  Vedaldi, and Christian Rupprecht.
+\newblock {DynamicStereo}: Consistent dynamic depth from stereo videos.
+\newblock In \emph{CVPR}, 2023.
+
+\bibitem[Li et~al.(2025)Li, Tucker, Cole, Wang, Jin, Ye, Kanazawa, Holynski,
+  and Snavely]{li2025megasam}
+Zhengqi Li, Richard Tucker, Forrester Cole, Qianqian Wang, Linyi Jin, Vickie
+  Ye, Angjoo Kanazawa, Aleksander Holynski, and Noah Snavely.
+\newblock {MegaSaM}: Accurate, fast, and robust structure and motion from
+  casual dynamic videos.
+\newblock In \emph{CVPR}, 2025.
+
+\bibitem[Liang et~al.(2025)Liang, Bhattacharjee, Dey, Moschopoulos, Wang, Liao,
+  Tan, Wang, Kayan, Alexandropoulos, and Deng]{influx2025}
+Erich Liang, Roma Bhattacharjee, Sreemanti Dey, Rafael Moschopoulos, Caitlin
+  Wang, Michel Liao, Grace Tan, Andrew Wang, Karhan Kayan, Stamatis
+  Alexandropoulos, and Jia Deng.
+\newblock {InFlux}: A benchmark for self-calibration of dynamic intrinsics of
+  video cameras.
+\newblock In \emph{NeurIPS Datasets and Benchmarks Track}, 2025.
+
+\bibitem[Ma et~al.(2026)Ma, Yang, Di, Zhang, Cui, Li, Xie, and
+  Chen]{metricanything2026}
+Baorui Ma, Jiahui Yang, Donglin Di, Xuancheng Zhang, Jianxun Cui, Hao Li, Yan
+  Xie, and Wei Chen.
+\newblock {MetricAnything}: Scaling metric depth pretraining with noisy
+  heterogeneous sources.
+\newblock \emph{arXiv preprint arXiv:2601.22054}, 2026.
+
+\bibitem[Noor and Arifin(2026)]{zoominscaleout2026}
+Rabeya Noor and Khandoker~Nosiba Arifin.
+\newblock Zoom in, scale out: Metric depth models mistake digital zoom for
+  moving closer.
+\newblock \emph{arXiv preprint arXiv:2611.17903}, 2026.
+
+\bibitem[Palazzolo et~al.(2019)Palazzolo, Behley, Lottes, Gigu{\`e}re, and
+  Stachniss]{palazzolo2019bonn}
+Emanuele Palazzolo, Jens Behley, Philipp Lottes, Philippe Gigu{\`e}re, and
+  Cyrill Stachniss.
+\newblock {ReFusion}: {3D} reconstruction in dynamic environments for {RGB-D}
+  cameras exploiting residuals.
+\newblock In \emph{IROS}, 2019.
+
+\bibitem[Piccinelli et~al.(2024)Piccinelli, Yang, Sakaridis, Segu, Li,
+  Van~Gool, and Yu]{piccinelli2024unidepth}
+Luigi Piccinelli, Yung-Hsu Yang, Christos Sakaridis, Mattia Segu, Siyuan Li,
+  Luc Van~Gool, and Fisher Yu.
+\newblock {UniDepth}: Universal monocular metric depth estimation.
+\newblock In \emph{CVPR}, 2024.
+
+\bibitem[Piccinelli et~al.(2025{\natexlab{a}})Piccinelli, Sakaridis, Yang,
+  Segu, Li, Abbeloos, and Van~Gool]{piccinelli2025unidepthv2}
+Luigi Piccinelli, Christos Sakaridis, Yung-Hsu Yang, Mattia Segu, Siyuan Li,
+  Wim Abbeloos, and Luc Van~Gool.
+\newblock {UniDepthV2}: Universal monocular metric depth estimation made
+  simpler.
+\newblock \emph{arXiv preprint arXiv:2502.20110}, 2025{\natexlab{a}}.
+
+\bibitem[Piccinelli et~al.(2025{\natexlab{b}})]{piccinelli2025unik3d}
+Luigi Piccinelli et~al.
+\newblock {UniK3D}: Universal camera monocular {3D} estimation.
+\newblock In \emph{CVPR}, 2025{\natexlab{b}}.
+
+\bibitem[Ranftl et~al.(2021)Ranftl, Bochkovskiy, and Koltun]{ranftl2021dpt}
+Ren{\'e} Ranftl, Alexey Bochkovskiy, and Vladlen Koltun.
+\newblock Vision transformers for dense prediction.
+\newblock In \emph{ICCV}, 2021.
+
+\bibitem[Ranftl et~al.(2022)Ranftl, Lasinger, Hafner, Schindler, and
+  Koltun]{ranftl2022midas}
+Ren{\'e} Ranftl, Katrin Lasinger, David Hafner, Konrad Schindler, and Vladlen
+  Koltun.
+\newblock Towards robust monocular depth estimation: Mixing datasets for
+  zero-shot cross-dataset transfer.
+\newblock \emph{IEEE Transactions on Pattern Analysis and Machine
+  Intelligence}, 2022.
+
+\bibitem[Scharstein et~al.(2014)Scharstein, Hirschm{\"u}ller, Kitajima,
+  Krathwohl, Ne{\v{s}}i{\'c}, Wang, and Westling]{scharstein2014middlebury}
+Daniel Scharstein, Heiko Hirschm{\"u}ller, York Kitajima, Greg Krathwohl, Nera
+  Ne{\v{s}}i{\'c}, Xi Wang, and Porter Westling.
+\newblock High-resolution stereo datasets with subpixel-accurate ground truth.
+\newblock In \emph{GCPR}, 2014.
+
+\bibitem[Sch{\"o}ps et~al.(2017)Sch{\"o}ps, Sch{\"o}nberger, Galliani, Sattler,
+  Schindler, Pollefeys, and Geiger]{schops2017eth3d}
+Thomas Sch{\"o}ps, Johannes~L. Sch{\"o}nberger, Silvano Galliani, Torsten
+  Sattler, Konrad Schindler, Marc Pollefeys, and Andreas Geiger.
+\newblock A multi-view stereo benchmark with high-resolution images and
+  multi-camera videos.
+\newblock In \emph{CVPR}, 2017.
+
+\bibitem[Silberman et~al.(2012)Silberman, Hoiem, Kohli, and
+  Fergus]{silberman2012nyu}
+Nathan Silberman, Derek Hoiem, Pushmeet Kohli, and Rob Fergus.
+\newblock Indoor segmentation and support inference from {RGBD} images.
+\newblock In \emph{ECCV}, 2012.
+
+\bibitem[Sturm et~al.(2012)Sturm, Engelhard, Endres, Burgard, and
+  Cremers]{sturm2012tum}
+J{\"u}rgen Sturm, Nikolas Engelhard, Felix Endres, Wolfram Burgard, and Daniel
+  Cremers.
+\newblock A benchmark for the evaluation of {RGB-D} {SLAM} systems.
+\newblock In \emph{IROS}, 2012.
+
+\bibitem[Teed and Deng(2020)]{teed2020raft}
+Zachary Teed and Jia Deng.
+\newblock {RAFT}: Recurrent all-pairs field transforms for optical flow.
+\newblock In \emph{ECCV}, 2020.
+
+\bibitem[Uhrig et~al.(2017)Uhrig, Schneider, Schneider, Franke, Brox, and
+  Geiger]{uhrig2017kittidepth}
+Jonas Uhrig, Nick Schneider, Lukas Schneider, Uwe Franke, Thomas Brox, and
+  Andreas Geiger.
+\newblock Sparsity invariant {CNNs}.
+\newblock In \emph{3DV}, 2017.
+
+\bibitem[Vasiljevic et~al.(2019)Vasiljevic, Kolkin, Zhang, Luo, Wang, Dai,
+  Daniele, Mostajabi, Basart, Walter, and Shakhnarovich]{vasiljevic2019diode}
+Igor Vasiljevic, Nick Kolkin, Shanyi Zhang, Ruotian Luo, Haochen Wang,
+  Falcon~Z. Dai, Andrea~F. Daniele, Mohammadreza Mostajabi, Steven Basart,
+  Matthew~R. Walter, and Gregory Shakhnarovich.
+\newblock {DIODE}: A dense indoor and outdoor {DEpth} dataset.
+\newblock \emph{arXiv preprint arXiv:1908.00463}, 2019.
+
+\bibitem[Veicht et~al.(2024)Veicht, Sarlin, Lindenberger, and
+  Pollefeys]{veicht2024geocalib}
+Alexander Veicht, Paul-Edouard Sarlin, Philipp Lindenberger, and Marc
+  Pollefeys.
+\newblock {GeoCalib}: Learning single-image calibration with geometric
+  optimization.
+\newblock In \emph{ECCV}, 2024.
+
+\bibitem[Wang et~al.(2025)Wang, Xu, Dong, Deng, Xiang, Lv, Sun, Tong, and
+  Yang]{wang2025moge2}
+Ruicheng Wang, Sicheng Xu, Yue Dong, Yu Deng, Jianfeng Xiang, Zelong Lv,
+  Guangzhong Sun, Xin Tong, and Jiaolong Yang.
+\newblock {MoGe-2}: Accurate monocular geometry with metric scale and sharp
+  details.
+\newblock In \emph{NeurIPS}, 2025.
+
+\bibitem[Yang et~al.(2024{\natexlab{a}})Yang, Kang, Huang, Xu, Feng, and
+  Zhao]{yang2024depthanything}
+Lihe Yang, Bingyi Kang, Zilong Huang, Xiaogang Xu, Jiashi Feng, and Hengshuang
+  Zhao.
+\newblock Depth anything: Unleashing the power of large-scale unlabeled data.
+\newblock In \emph{CVPR}, 2024{\natexlab{a}}.
+
+\bibitem[Yang et~al.(2024{\natexlab{b}})Yang, Kang, Huang, Zhao, Xu, Feng, and
+  Zhao]{yang2024depthanythingv2}
+Lihe Yang, Bingyi Kang, Zilong Huang, Zhen Zhao, Xiaogang Xu, Jiashi Feng, and
+  Hengshuang Zhao.
+\newblock Depth anything {V2}.
+\newblock In \emph{NeurIPS}, 2024{\natexlab{b}}.
+
+\bibitem[Zhang et~al.(2019)Zhang, Chen, Ng, and Koltun]{zhang2019srraw}
+Xuaner Zhang, Qifeng Chen, Ren Ng, and Vladlen Koltun.
+\newblock Zoom to learn, learn to zoom.
+\newblock In \emph{CVPR}, 2019.
+
+\end{thebibliography}
