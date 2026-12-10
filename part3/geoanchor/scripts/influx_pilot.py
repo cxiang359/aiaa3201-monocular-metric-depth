@@ -85,7 +85,12 @@ def frames():
     man = []
     for s in json.load(open(f"{ROOT}/{SET}_videos.json")):
         v = s["video"]
-        p = hf_hub_download(REPO, f"influx/videos/{v}.mp4", repo_type="dataset", cache_dir=f"{ROOT}/hf")
+        try:  # cache only: the 2026-12-10 val download stopped at 58/64 under HF rate limiting (PREREG_stage3 deviation)
+            p = hf_hub_download(REPO, f"influx/videos/{v}.mp4", repo_type="dataset", cache_dir=f"{ROOT}/hf",
+                                local_files_only=True)
+        except Exception:
+            print(f"{v}: not downloaded - SKIP", flush=True)
+            continue
         n = len(g[v])
         idx = sorted(set(np.round(np.linspace(0, n - 1, T)).astype(int).tolist()))
         cap = cv2.VideoCapture(p)
