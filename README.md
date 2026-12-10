@@ -94,11 +94,15 @@ python -u run_part2.py --device cuda --output results/nyu_cuda_new && python ver
 cd part3/coscale
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
+
+# GPU inference on Linux with a BF16-capable CUDA device
+python -m pip install torch==2.9.1 torchvision==0.24.1 --index-url https://download.pytorch.org/whl/cu130
+python -m pip install -r requirements-gpu.txt
 python scripts/setup_models.py --base work/models --apple work/apple
 python scripts/infer.py image.png --base work/models --apple work/apple --out work/one --cache-root work/cache
 ```
 
-The full NYU, Sintel and external-dataset commands are in [`part3/coscale/README.md`](part3/coscale/README.md).
+See the [CoScale reproduction guide](part3/coscale/README.md#reproduce) for model setup and NYU evaluation, and the [external evaluation guide](part3/coscale/docs/EXTERNAL_README.md) for KITTI, ETH3D and DIODE.
 Detailed run notes of Parts 1A/2A and of the global-factor baseline are in the READMEs of those folders (Chinese).
 
 ## Deliverables
