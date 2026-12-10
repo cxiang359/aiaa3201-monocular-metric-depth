@@ -56,7 +56,7 @@ Footnote for the table: DA V2-S end-to-end is the per-frame `infer_image` call, 
 
 ## 二、每个结论的证据来源
 
-文件都在 `results/figures/part1b_2b_davis/`（简称 F）和 `results/logs/`（简称 L）。pair t 表示第 t 帧与第 t+1 帧。
+文件都在 `part2/video_depth/results/part1b_2b_davis/`（简称 F）和 `part2/video_depth/results/logs/`（简称 L）。pair t 表示第 t 帧与第 t+1 帧。
 
 | 结论 | 证据文件 | 看哪里 / 怎么得到 |
 | --- | --- | --- |

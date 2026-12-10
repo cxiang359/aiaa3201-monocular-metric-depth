@@ -21,8 +21,7 @@ Thumbs.db
 *.onnx
 
 # Generated large outputs
-/results/raw/
-/results/videos/
+/results/
 wandb/
 runs/
 *.mp4

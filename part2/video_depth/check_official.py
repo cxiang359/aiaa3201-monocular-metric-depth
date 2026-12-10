@@ -44,7 +44,7 @@ def main():
     p.add_argument("--frames", default="results/raw/davis_frames/frames.npz")
     p.add_argument("--video", default="external/Video-Depth-Anything/assets/example_videos/davis_rollercoaster.mp4")
     p.add_argument("--vda_root", default="external/Video-Depth-Anything")
-    p.add_argument("--out", default="results/logs/p2b_vda_official_check.json")
+    p.add_argument("--out", default="part2/video_depth/results/logs/p2b_vda_official_check.json")
     args = p.parse_args()
 
     res = {"official_cmd": "run.py --encoder vits --max_len 100 --max_res 640 --save_npz (default FP16, input_size 518)"}

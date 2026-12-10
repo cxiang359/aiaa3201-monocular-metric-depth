@@ -110,8 +110,8 @@ def main():
         "command": " ".join(sys.argv),
         "depth_range": [float(depth.min()), float(depth.max())],
     }
-    os.makedirs("results/logs", exist_ok=True)
-    for path in (os.path.join(args.out_dir, "run_log.json"), os.path.join("results/logs", f"{args.run_id}.json")):
+    os.makedirs("part2/video_depth/results/logs", exist_ok=True)
+    for path in (os.path.join(args.out_dir, "run_log.json"), os.path.join("part2/video_depth/results/logs", f"{args.run_id}.json")):
         with open(path, "w") as f:
             json.dump(log, f, indent=2)
     print(json.dumps(log, indent=2))

@@ -1,6 +1,6 @@
 # GeoAnchor 阶段 1b 结果（2026-12-08，cv-a6000）
 
-预设：`PREREG_stage1b.md`（在任何 1b 结果之前写定）。完整表格：`results/figures/part3/geoanchor/summary.md`。
+预设：`PREREG_stage1b.md`（在任何 1b 结果之前写定）。完整表格：`part3/geoanchor/results/summary.md`。
 
 **证据强度提醒**：阶段 1b 的四项改动来自阶段 1 在同一测试集上的失败分析，所以本轮 E2 测试集和 NYU 是**二次使用**。下面的数字只能作为"倾向"，干净的结论需要新的测试数据（见最后一节）。
 

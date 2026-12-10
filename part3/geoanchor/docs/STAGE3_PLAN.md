@@ -1,6 +1,6 @@
 # Stage 3：统一方案的改进和完整评测计划
 
-起草于 2026-12-10 凌晨。依据：`UNIFIED_PLAN.md`（第七节 dev 结果）、InFlux-Real 试跑（`results/figures/part3/geoanchor/unified/influx_pilot.log`）、老师 12-07 的回信、`part3/evaluation-plan.md`。
+起草于 2026-12-10 凌晨。依据：`UNIFIED_PLAN.md`（第七节 dev 结果）、InFlux-Real 试跑（`part3/geoanchor/results/unified/influx_pilot.log`）、老师 12-07 的回信、`part3/evaluation-plan.md`。
 
 本文是计划，不是预设。第一、二节的改动在 dev 上定下后，第三到六节冻结写进 `PREREG_stage3.md`，提交后才打开任何 test 数据。
 

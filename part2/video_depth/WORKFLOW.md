@@ -11,8 +11,8 @@
 
 文中引用的数字都来自原始深度重算的结果（提交 `298407e`）：
 
-- `results/figures/part1b_2b_davis/flicker_metrics.json`
-- `results/logs/*_timing*.json`
+- `part2/video_depth/results/part1b_2b_davis/flicker_metrics.json`
+- `part2/video_depth/results/logs/*_timing*.json`
 
 ---
 
@@ -171,10 +171,10 @@ VDA 由两部分组成：
 
 - D1：`part1b-2b-observations.md` 已按原始数据重写。
 - D2：新增 `flicker_qualitative.png` 和 `flicker_curves.json`，`*_approx` 文件已删除。
-- D3：官方 `run.py` 输出与我们的逐位相同，见 `results/logs/p2b_vda_official_check.json`。
+- D3：官方 `run.py` 输出与我们的逐位相同，见 `part2/video_depth/results/logs/p2b_vda_official_check.json`。
 - D4：两个 README 已改为 70 帧。
 - D5：新增 `hard_cases.py`，生成 `hard_cases.png` 和 `hard_cases.json`。
-- D6：效率表写进 `part2/video_depth/README.md`，纯 GPU 前向时间见 `results/logs/p1b2b_forward_bench.json`。
+- D6：效率表写进 `part2/video_depth/README.md`，纯 GPU 前向时间见 `part2/video_depth/results/logs/p1b2b_forward_bench.json`。
 
 **D3 的注意点**：官方 `run.py` 读视频用的是同一个 `read_video_frames(max_len=100, max_res=640)`，`extract_frames.py` 也调用它，所以输入帧应完全相同。FP16 有微小的非确定性，比较时看相对误差（如 < 1e-3）和相关系数，不要求逐位相等。
 
@@ -245,7 +245,7 @@ VDA 由两部分组成：
 
 ### 阶段 2 完成情况与结果（2026-11-14）
 
-已实现为 `part2/video_depth/temporal_eval.py`（M1–M5 共用一套光流与掩码）。Farnebäck 和 RAFT 各跑一遍，服务器上共约 1 分钟。结果在 `results/figures/part1b_2b_davis/temporal_eval/`，汇总表见 `temporal_eval.md`。
+已实现为 `part2/video_depth/temporal_eval.py`（M1–M5 共用一套光流与掩码）。Farnebäck 和 RAFT 各跑一遍，服务器上共约 1 分钟。结果在 `part2/video_depth/results/part1b_2b_davis/temporal_eval/`，汇总表见 `temporal_eval.md`。
 
 与原计划相比的改动：
 

@@ -162,7 +162,7 @@ DP2 和 FT2 失败时都是**把焦距猜小**，向各自训练集常见的视�
 
 ## 七、dev 结果（2026-12-09 23:47，cv-a6000；只用已用过的数据，test 未碰）
 
-运行前的规则指纹：`results/figures/part3/geoanchor/unified/u_prerun_sha.txt`（23:33 记录）。代码：`geoanchor/unified.py`、`run_eval_u.py`；单元测试 `tests/test_unified.py` 8 项全过，其中包括与 E6 求解器逐数值一致的检查。完整输出：`results/figures/part3/geoanchor/unified/`。
+运行前的规则指纹：`part3/geoanchor/results/unified/u_prerun_sha.txt`（23:33 记录）。代码：`geoanchor/unified.py`、`run_eval_u.py`；单元测试 `tests/test_unified.py` 8 项全过，其中包括与 E6 求解器逐数值一致的检查。完整输出：`part3/geoanchor/results/unified/`。
 
 **S 档（NYU 654 × 3）**：1962 张图的焦距与 DP2 逐位相同。
 

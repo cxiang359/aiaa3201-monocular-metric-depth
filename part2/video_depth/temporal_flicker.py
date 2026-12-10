@@ -138,7 +138,7 @@ def main():
     p.add_argument("--frames", default="results/raw/davis_frames/frames.npz")
     p.add_argument("--da2", default="results/raw/part1b_da2/depth.npz")
     p.add_argument("--vda", default="results/raw/part2b_vda/depth.npz")
-    p.add_argument("--norm", default="results/figures/part1b_2b_davis/norm_params.json")
+    p.add_argument("--norm", default="part2/video_depth/results/part1b_2b_davis/norm_params.json")
     p.add_argument("--video", default="results/videos/part1b_2b_davis.mp4")
     p.add_argument("--header", type=int, default=28, help="title bar height in the side-by-side video")
     p.add_argument("--cmap", default="inferno")
@@ -151,7 +151,7 @@ def main():
     p.add_argument("--xt_y", type=int, default=180, help="row of the x-t slice")
     p.add_argument("--xt_x", type=int, nargs=2, default=[270, 420], help="column range of the x-t zoom")
     p.add_argument("--xt_t", type=int, nargs=2, default=[30, 69], help="frame range of the x-t zoom")
-    p.add_argument("--out", default="results/figures/part1b_2b_davis")
+    p.add_argument("--out", default="part2/video_depth/results/part1b_2b_davis")
     args = p.parse_args()
 
     rgb, V, rel = (load_raw if args.source == "raw" else load_video)(args)

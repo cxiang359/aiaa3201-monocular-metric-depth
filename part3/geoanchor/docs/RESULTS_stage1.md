@@ -1,6 +1,6 @@
 # GeoAnchor 阶段 1 结果（2026-12-08，cv-a6000）
 
-预设：`PREREG_stage1.md`（含第 7 节：dev 诊断后、测试前的修订）。完整表格：`results/figures/part3/geoanchor/summary.md`；逐段结果：`*_eval_test.json`。
+预设：`PREREG_stage1.md`（含第 7 节：dev 诊断后、测试前的修订）。完整表格：`part3/geoanchor/results/summary.md`；逐段结果：`*_eval_test.json`。
 
 ## 一句话结论
 

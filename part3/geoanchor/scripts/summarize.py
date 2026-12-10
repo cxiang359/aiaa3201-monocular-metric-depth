@@ -1,4 +1,4 @@
-"""Collect eval_<split>.json of every run into one Markdown table + JSON (results/figures/part3/geoanchor/).
+"""Collect eval_<split>.json of every run into one Markdown table + JSON (part3/geoanchor/results/).
 
     env/bin/python code/part3/geoanchor/scripts/summarize.py --out /data/disk1/scratch/jzhao469/geoanchor/summary
 """

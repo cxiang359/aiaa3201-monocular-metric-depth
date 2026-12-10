@@ -438,14 +438,14 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--frames", default="results/raw/davis_frames/frames.npz")
     p.add_argument("--methods", nargs="+", default=DEFAULT_METHODS, help="name|depth.npz[|norm key]")
-    p.add_argument("--norm", default="results/figures/part1b_2b_davis/norm_params.json")
+    p.add_argument("--norm", default="part2/video_depth/results/part1b_2b_davis/norm_params.json")
     p.add_argument("--flows", nargs="+", default=["farneback", "raft"], choices=["farneback", "raft"])
     p.add_argument("--fg", type=float, default=0.05)
     p.add_argument("--fb", type=float, default=2.0)
     p.add_argument("--edge_ratio", type=float, default=1.05)
     p.add_argument("--ks", nargs="+", default=["1", "5", "10", "20"])
     p.add_argument("--blend", nargs="*", default=["24-31", "46-53", "68-69"])
-    p.add_argument("--out", default="results/figures/part1b_2b_davis/temporal_eval")
+    p.add_argument("--out", default="part2/video_depth/results/part1b_2b_davis/temporal_eval")
     args = p.parse_args()
     args.ks = [str(int(k)) for k in args.ks]
     args.ks_int = [int(k) for k in args.ks]

@@ -4,7 +4,7 @@ Depth Anything V2-Small runs independently on every frame of `davis_rollercoaste
 The project asks for the first 100 frames, but the clip shipped with Video-Depth-Anything has
 only **70 frames** (24 fps, resized to 640×360 by `--max_res 640`), so all 70 are used. The
 extraction and the official VDA `run.py --max_len 100` both stop at 70 (checked:
-`results/logs/p2b_vda_official_check.json`). Its output is **relative depth** (affine-invariant inverse
+`part2/video_depth/results/logs/p2b_vda_official_check.json`). Its output is **relative depth** (affine-invariant inverse
 depth, larger = nearer); it is never converted to meters or aligned to ground truth.
 The same frames feed the Video Depth Anything run in `part2/video_depth/`.
 
@@ -53,7 +53,7 @@ Outputs (local only, ignored by git):
 | --- | --- |
 | `results/raw/davis_frames/frames.npz`, `meta.json` | 70 RGB frames (640×360, 24 fps), reader used |
 | `results/raw/part1b_da2/depth.npz` | `depth`: float32 `[70, 360, 640]`, no normalization |
-| `results/logs/<run_id>.json` | GPU, precision (FP32), input size 518, ms/frame, peak MB, commits, command |
+| `part2/video_depth/results/logs/<run_id>.json` | GPU, precision (FP32), input size 518, ms/frame, peak MB, commits, command |
 
 ## Notes
 

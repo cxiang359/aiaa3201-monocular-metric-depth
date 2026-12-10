@@ -17,7 +17,7 @@ pip install imageio-ffmpeg   # run.py writes its mp4s before the npz and fails w
   --input_video ./assets/example_videos/davis_rollercoaster.mp4 \
   --output_dir ../../results/raw/part2b_vda_official \
   --encoder vits --max_len 100 --max_res 640 --save_npz)
-python part2/video_depth/check_official.py      # -> results/logs/p2b_vda_official_check.json
+python part2/video_depth/check_official.py      # -> part2/video_depth/results/logs/p2b_vda_official_check.json
 
 # side-by-side video + temporal diagnostics (Part 1b and 2b)
 python part2/video_depth/compare_visualize.py --frames_idx 10 31 32 54 66
@@ -48,25 +48,25 @@ Outputs:
 | Path | Content | Git |
 | --- | --- | --- |
 | `results/raw/part2b_vda/depth.npz` | `depth`: float32 `[70, 360, 640]` | ignored |
-| `results/logs/<run_id>.json` | GPU, FP16, input size, ms/frame, peak MB, commits | ignored |
+| `part2/video_depth/results/logs/<run_id>.json` | GPU, FP16, input size, ms/frame, peak MB, commits | ignored |
 | `results/videos/part1b_2b_davis.mp4` | RGB, DA V2-S, VDA-S side by side, labelled relative depth | ignored (goes into `depth_results.zip`) |
-| `results/figures/part1b_2b_davis/frames.png` | selected frames, optional zoom | commit |
-| `results/figures/part1b_2b_davis/xt_slice.png` | one row over time; flicker = horizontal bands | commit |
-| `results/figures/part1b_2b_davis/pixel_curves.png` | displayed value of fixed pixels over time | commit |
-| `results/figures/part1b_2b_davis/temporal_change.png`, `metrics.json` | optional rough indicator | commit |
-| `results/figures/part1b_2b_davis/norm_params.json` | clip-level normalization per method | commit |
-| `results/figures/part1b_2b_davis/flicker_metrics.json`, `flicker_curves.json` | flow-compensated metrics (raw depth) and the per-pair curves | commit |
-| `results/figures/part1b_2b_davis/flicker_analysis.png`, `flicker_qualitative.png` | curves with VDA cross-fade zones; residual maps + x-t zoom | commit |
-| `results/figures/part1b_2b_davis/hard_cases.png`, `hard_cases.json` | three difficult cases | commit |
-| `results/figures/part1b_2b_davis/temporal_eval/` | M1–M5: `temporal_eval.md` (tables), `summary.json`, per-flow curves, `m1/m2/m3_*.png` | commit |
-| `results/logs/p2b_vda_official_check.json` | official `run.py` vs `run_vda.py` | commit |
-| `results/logs/p1b2b_forward_bench.json` | GPU-forward-only timing | commit |
+| `part2/video_depth/results/part1b_2b_davis/frames.png` | selected frames, optional zoom | commit |
+| `part2/video_depth/results/part1b_2b_davis/xt_slice.png` | one row over time; flicker = horizontal bands | commit |
+| `part2/video_depth/results/part1b_2b_davis/pixel_curves.png` | displayed value of fixed pixels over time | commit |
+| `part2/video_depth/results/part1b_2b_davis/temporal_change.png`, `metrics.json` | optional rough indicator | commit |
+| `part2/video_depth/results/part1b_2b_davis/norm_params.json` | clip-level normalization per method | commit |
+| `part2/video_depth/results/part1b_2b_davis/flicker_metrics.json`, `flicker_curves.json` | flow-compensated metrics (raw depth) and the per-pair curves | commit |
+| `part2/video_depth/results/part1b_2b_davis/flicker_analysis.png`, `flicker_qualitative.png` | curves with VDA cross-fade zones; residual maps + x-t zoom | commit |
+| `part2/video_depth/results/part1b_2b_davis/hard_cases.png`, `hard_cases.json` | three difficult cases | commit |
+| `part2/video_depth/results/part1b_2b_davis/temporal_eval/` | M1–M5: `temporal_eval.md` (tables), `summary.json`, per-flow curves, `m1/m2/m3_*.png` | commit |
+| `part2/video_depth/results/logs/p2b_vda_official_check.json` | official `run.py` vs `run_vda.py` | commit |
+| `part2/video_depth/results/logs/p1b2b_forward_bench.json` | GPU-forward-only timing | commit |
 
 ## Rules the scripts enforce
 
 - Same frames and colormap for both methods; one fixed normalization per method over the whole clip, never per frame.
 - Labels say "relative depth"; colors are not a shared metric scale.
-- A Part 3 improvement reuses the unchanged method's normalization: `--norm_from results/figures/part1b_2b_davis/norm_params.json`.
+- A Part 3 improvement reuses the unchanged method's normalization: `--norm_from part2/video_depth/results/part1b_2b_davis/norm_params.json`.
 - No depth ground truth exists for this clip: report "more stable / more consistent", never "more accurate".
 
 ## Efficiency (D6)
@@ -83,14 +83,14 @@ NVIDIA RTX A6000, torch 2.1.1 + CUDA 12.1, Small (ViT-S) models, 640×360 frames
 
 What each column measures:
 
-- **End-to-end, DA V2-S** (`results/logs/p1b_da2s_timing.json`): one call of `infer_image` per frame,
+- **End-to-end, DA V2-S** (`part2/video_depth/results/logs/p1b_da2s_timing.json`): one call of `infer_image` per frame,
   i.e. CPU resize/normalize + host-to-device copy + forward + resize back. The CPU part alone
   is about 44 ms (`da2_cpu_preprocess_ms`), so most of the 63 ms is not the network.
 - **End-to-end, VDA-S** (`p2b_vdas_timing*.json`): the whole clip through `infer_video_depth`
   divided by 70. That includes CPU preprocessing of 98 frames (the clip is padded to 4 windows),
   4 forward passes, resizing back and scale/shift stitching. It is a throughput number, not a
   per-frame latency: the first depth map is only available after a full 32-frame window.
-- **GPU forward only** (`results/logs/p1b2b_forward_bench.json`, `bench_forward.py`): the network
+- **GPU forward only** (`part2/video_depth/results/logs/p1b2b_forward_bench.json`, `bench_forward.py`): the network
   on a preprocessed tensor already on the GPU. A VDA window is 32 input frames but only 22 of them are
   new (10 are reference frames from the previous window), so FP16 costs 7.5 ms per input frame or
   10.9 ms per new frame. The 4 windows take about 0.96 s of the 5.83 s end-to-end time.

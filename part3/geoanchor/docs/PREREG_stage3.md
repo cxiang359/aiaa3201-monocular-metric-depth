@@ -1,6 +1,6 @@
 # GeoAnchor-U 阶段 3 预设（统一方案的完整评测）
 
-写定于 2026-12-10 10:37（提交时间），在任何 stage-3 test 指标算出之前。依据：`STAGE3_PLAN.md`，规则指纹 `results/figures/part3/geoanchor/unified/u3_prerun_sha.txt`（10:33）；dev 结果 `u3_dev.log`。本文冻结之后，方法、数据、指标、判定一律不改；如果非改不可，另起一节写明原因和时间，并报告改前、改后两套结果。
+写定于 2026-12-10 10:37（提交时间），在任何 stage-3 test 指标算出之前。依据：`STAGE3_PLAN.md`，规则指纹 `part3/geoanchor/results/unified/u3_prerun_sha.txt`（10:33）；dev 结果 `u3_dev.log`。本文冻结之后，方法、数据、指标、判定一律不改；如果非改不可，另起一节写明原因和时间，并报告改前、改后两套结果。
 
 **执行记录（如实）**：为了赶截止时间，ARKit s3 的 DP2 推理和几何缓存（`pre_s3.sh`）从 10:35 起和本文起草同时运行。这一步只生成缓存，没有计算任何指标。InFlux-Real val 和 InFlux++ Synth 也在同时下载，同样没有在上面运行任何方法。
 

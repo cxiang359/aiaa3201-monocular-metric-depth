@@ -424,7 +424,7 @@ f = exp(x) if adopt else f0          # 不采纳时返回 f0 本身，不经过�
 - 每次训练 / 评测一个 `run_id`，目录下保存：配置快照、git commit（工作区不干净时拒绝跑测试集）、特征库 schema 版本、`calib.json`、日志、指标 JSON；
 - 随机种子：数据构造、平面 RANSAC、训练各一个，写进配置；
 - 测试集评测之前，预设（阈值、判定规则、要报的组）写进 `part3/structfocal-plan.md` 新的一节并提交，之后才运行；
-- 结果表和精选图放 `results/figures/part3/geoanchor/`，大文件留在服务器。
+- 结果表和精选图放 `part3/geoanchor/results/`，大文件留在服务器。
 
 ---
 

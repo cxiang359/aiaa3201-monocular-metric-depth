@@ -35,12 +35,11 @@ scale jumps when applied frame by frame to video) are reported in Sec. 5.8 and 6
 | [`part1/classical_stereo/`](part1/classical_stereo) | StereoSGBM disparity → metric depth on Middlebury; failure cases | C. Xiang |
 | [`part1/mono_baseline/`](part1/mono_baseline) | frame extraction and frame-wise Depth Anything V2-Small | J. Zhao |
 | [`part2/metric_depth/`](part2/metric_depth) | UniDepthV2-S on NYU (course protocol), GPU resolution study | C. Xiang |
-| [`part2/video_depth/`](part2/video_depth) | Video Depth Anything-Small, side-by-side video, flicker and drift measurements | J. Zhao |
+| [`part2/video_depth/`](part2/video_depth) | Video Depth Anything-Small, side-by-side video, flicker and drift measurements (results of Parts 1B/2B in `results/`) | J. Zhao |
 | [`part3/coscale/`](part3/coscale) | **CoScale** (main method): code, frozen configuration, tests, all result tables | C. Xiang (method), cleaned for release |
 | [`part3/metric_scale_calibration/`](part3/metric_scale_calibration), [`part3/round2_calibration_refinement/`](part3/round2_calibration_refinement) | global-factor and scale + shift calibration of UniDepthV2-S | C. Xiang |
 | [`part3/geoanchor/`](part3/geoanchor) | focal-only correction of Depth Pro 2 (Sec. 5.6) and the scale diagnosis of Sec. 3.4 | J. Zhao |
 | `report/audit/` | audit of the Part 1A/2A results | C. Xiang |
-| `results/` | result tables and logs of Parts 1B/2B and GeoAnchor | J. Zhao |
 
 The method names used in code and tables follow the report (`dp2_hplus`, `coscale_s`, `coscale`, ...);
 [`part3/coscale/README.md`](part3/coscale/README.md#method-names) maps them to the experiment
@@ -51,7 +50,9 @@ video depth, multi-clip study, planning notes) stays on branches `part1b-2b` and
 
 ## Getting started
 
-Datasets, weights and upstream checkouts are not stored in git. Each part pins its own environment.
+Datasets, weights and upstream checkouts are not stored in git. Each part pins its own environment
+and keeps its result tables next to its code; large intermediate outputs (frames, depth arrays,
+videos) go to the ignored top-level `results/` folder.
 
 ```bash
 git clone https://github.com/cxiang359/aiaa3201-monocular-metric-depth.git

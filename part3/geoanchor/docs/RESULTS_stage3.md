@@ -1,7 +1,7 @@
 # GeoAnchor-U 阶段 3 结果（完整 test 评测，2026-12-10）
 
 冻结方法（PREREG_stage3.md）：规则 `ft2`、帧规则 `ratio`、最宽帧锚点，即 `U_ft2_ratio`（Z 档）/ `U_ft2`（V 档）。
-每个判定只跑一次；所有基线和消融都在原始日志里。数据：`results/figures/part3/geoanchor/unified/`
+每个判定只跑一次；所有基线和消融都在原始日志里。数据：`part3/geoanchor/results/unified/`
 （`final3_test.json`、`v_s3.json`、`z_s3.json`、`z_influxval.json`、`z_influxsynth.json`、`s3_*_test.log`）。
 
 ## 1. 判定汇总

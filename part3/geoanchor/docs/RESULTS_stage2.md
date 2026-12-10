@@ -1,6 +1,6 @@
 # GeoAnchor 阶段 2（Mode Z）结果
 
-运行：2026-12-09，cv-a6000。预设：`PREREG_stage2.md`（commit 55d7e17，修订 eff24fe，均在任何 Mode Z 结果之前）。规划：`MODE_Z_TRAINING_PLAN.md`。结果文件：`results/figures/part3/geoanchor/mode_z/`（`final_test.json` 含逐组全部指标和 bootstrap 区间）。
+运行：2026-12-09，cv-a6000。预设：`PREREG_stage2.md`（commit 55d7e17，修订 eff24fe，均在任何 Mode Z 结果之前）。规划：`MODE_Z_TRAINING_PLAN.md`。结果文件：`part3/geoanchor/results/mode_z/`（`final_test.json` 含逐组全部指标和 bootstrap 区间）。
 
 ## 一句话结论
 

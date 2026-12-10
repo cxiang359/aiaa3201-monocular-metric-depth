@@ -1,6 +1,6 @@
 """D6: put DA V2-S and VDA-S latency on the same footing.
 
-The end-to-end numbers in results/logs/*_timing*.json are measured differently:
+The end-to-end numbers in part2/video_depth/results/logs/*_timing*.json are measured differently:
   * DA V2-S: per frame, infer_image (CPU resize/normalize + GPU forward + resize back), FP32
   * VDA-S:   whole clip through infer_video_depth (windows of 32, stitching), divided by #frames, FP16
 This script times only the network forward on GPU tensors that are already preprocessed,
@@ -41,7 +41,7 @@ def main():
     p.add_argument("--vda_ckpt", default="data/weights/video_depth_anything_vits.pth")
     p.add_argument("--input_size", type=int, default=518)
     p.add_argument("--reps", type=int, default=20)
-    p.add_argument("--out", default="results/logs/p1b2b_forward_bench.json")
+    p.add_argument("--out", default="part2/video_depth/results/logs/p1b2b_forward_bench.json")
     args = p.parse_args()
 
     frames = np.load(args.frames)["frames"]

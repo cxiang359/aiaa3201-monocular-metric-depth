@@ -9,10 +9,10 @@ reuse the unchanged method's normalization (--norm_from).
 
 Outputs:
   results/videos/<name>.mp4             RGB | DA V2-S | VDA-S
-  results/figures/<name>/frames.png     selected frames (+ zoomed crop if --crop is given)
-  results/figures/<name>/xt_slice.png   one image row stacked over time (flicker shows as horizontal bands)
-  results/figures/<name>/pixel_curves.png  displayed value of a few pixels over time
-  results/figures/<name>/temporal_change.png + metrics.json  optional rough indicator
+  part2/video_depth/results/<name>/frames.png     selected frames (+ zoomed crop if --crop is given)
+  part2/video_depth/results/<name>/xt_slice.png   one image row stacked over time (flicker shows as horizontal bands)
+  part2/video_depth/results/<name>/pixel_curves.png  displayed value of a few pixels over time
+  part2/video_depth/results/<name>/temporal_change.png + metrics.json  optional rough indicator
 
 Example (from the repo root):
     python part2/video_depth/compare_visualize.py --frames_idx 10 31 32 70 --row 240
@@ -93,7 +93,7 @@ def main():
     vis01 = {k: normalize(d, *norm[k]) for k, d in methods.items()}
     color = {k: colorize(v, args.cmap) for k, v in vis01.items()}
 
-    fig_dir = os.path.join("results/figures", args.name)
+    fig_dir = os.path.join("part2/video_depth/results", args.name)
     os.makedirs(fig_dir, exist_ok=True)
     os.makedirs("results/videos", exist_ok=True)
     with open(os.path.join(fig_dir, "norm_params.json"), "w") as f:

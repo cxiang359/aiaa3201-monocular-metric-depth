@@ -69,5 +69,5 @@ bash part3/geoanchor/scripts/pipeline_z.sh            # Mode Z: inference -> fea
 python part3/geoanchor/run_eval_u.py --help           # GeoAnchor-U evaluation from cached predictions
 ```
 
-Result tables: `results/figures/part3/geoanchor/` (stage 1–2), `results/figures/part3/geoanchor/unified/`
-(stage 3: `final3_test.json`, `*_test.log`), and `results/figures/part3/{focal_gap,feasibility}/` for Sec. 3.4.
+Result tables: `part3/geoanchor/results/` (stage 1–2), `part3/geoanchor/results/unified/`
+(stage 3: `final3_test.json`, `*_test.log`), and `part3/geoanchor/results/diagnosis/` for Sec. 3.4.
