@@ -1,6 +1,6 @@
 """SR-RAW official *train* split as a Mode Z blind test (PREREG_stage2.md section 7). Runs on a machine that can
 reach Google Drive (the server cannot): reads only the JPG members of zoom-train.zip over HTTP range requests,
-applies E4's preprocessing exactly (structfocal/e4_srraw_pack.py: EXIF transpose, long side 1920 LANCZOS, PNG,
+applies E4's preprocessing exactly (structfocal/e4_srraw_pack.py in tag archive/GeoAnchor: EXIF transpose, long side 1920 LANCZOS, PNG,
 GT focal = f35 x diagonal / 43.27; images without FocalLengthIn35mmFilm skipped) and writes a Mode Z manifest whose
 paths point at the server copy.
 

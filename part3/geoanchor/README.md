@@ -45,7 +45,7 @@ Stage reports are in Chinese; the tables and verdicts are summarised above and i
 | `tests/` | `test_core.py`, `test_mode_z.py`, `test_unified.py` (CPU), `check_geo_regression.py` (needs caches) |
 | `configs/` | stage-1 configs and ablations |
 | `docs/` | design plans, pre-registrations and stage results (Chinese); `README_zh.md` is the original server README |
-| `research/` | frozen precursor scripts, imported but not modified; usage lines inside them refer to the original layout `part3/<name>/` |
+| `research/` | frozen precursor scripts that GeoAnchor imports or that produce numbers in the report; usage lines inside them refer to the original layout `part3/<name>/`. One-off diagnostics are in tag `archive/GeoAnchor` |
 
 `research/` holds the work that GeoAnchor builds on:
 
@@ -53,8 +53,8 @@ Stage reports are in Chinese; the tables and verdicts are summarised above and i
 | --- | --- | --- |
 | `research/feasibility/nyu_scale_decomposition.py` | per-image scale error vs. AbsRel of UniDepthV2-S on NYU | Sec. 3.4 (correlation 0.845) |
 | `research/focal_gap/` | Depth Pro 2 with predicted vs. true focal length on Bonn; video focal consensus | Sec. 3.4 (AbsRel 0.298 → 0.102) |
-| `research/structfocal/` | StructFocal (E0–E7): structural focal votes, one-sided gate (R0), ZoomAnchor (E6), SR-RAW (E4), FocalUnshrink (E5), NYU check (E7) | baselines R0 and E6 inside GeoAnchor |
-| `research/geoanchor_checks/` | risk checks 1–7 before GeoAnchor (focal response, registration, votes, vanishing points) | design of GeoAnchor |
+| `research/structfocal/` | StructFocal: structural focal votes (`structfocal.py`, `e0_*`, `e1_*`), ZoomAnchor (`e6_zoomanchor.py`), NYU single-image check (`e7_nyu.py`) | imported by GeoAnchor (baselines R0 and E6) |
+| `research/geoanchor_checks/` | vanishing-point focal votes (`check4_vanishing.py`) and the pre-registration of the risk checks | imported by GeoAnchor (`geo/vanishing.py`) |
 
 ## Running
 

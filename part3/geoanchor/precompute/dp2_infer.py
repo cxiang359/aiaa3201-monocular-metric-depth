@@ -1,4 +1,5 @@
-"""Frozen Depth Pro 2 pass for GeoAnchor (server, GPU). Extends structfocal/e0_dp2_infer.py --video.
+"""Frozen Depth Pro 2 pass for GeoAnchor (server, GPU). Extends structfocal/e0_dp2_infer.py --video
+(archived in tag archive/GeoAnchor).
 
 Per clip of a manifest (train manifest or the e0_pack dev / test manifests):
   inv      video-mode inverse depth, strided to ~target_w wide (identical to e0_dp2_infer --video);
