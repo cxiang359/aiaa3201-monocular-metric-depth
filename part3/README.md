@@ -41,7 +41,7 @@ flowchart LR
 
 The NYU table uses the course’s RGB-only protocol. KITTI, ETH3D and DIODE use their frozen local protocols. Sintel's full result includes development scenes and is sensitive to distance bounds and scene mix. The independent Sintel split and DIODE show that lower mean relative error can come with a lower δ₁. Results compare against the same-run H+ baseline. Published leaderboard numbers use separate protocols.
 
-On NYU, E5 alone reduces AbsRel by 11.86%. On KITTI it is within about 0.03% relative AbsRel of E12d, and on ETH3D it improves AbsRel and δ₁ further at slightly higher RMSE. Three model forward passes are the cost of the full RGB-only pipeline. See the [Round 4 results](results/ROUND4.md), [Round 5 results](results/ROUND5.md), and [per-model GPU timing](external/results/model_runtime.csv).
+On NYU, E5 alone reduces AbsRel by 11.86%. On KITTI it is within about 0.03% relative AbsRel of E12d, and on ETH3D it improves AbsRel and δ₁ further at slightly higher RMSE. Three model forward passes are the cost of the full RGB-only pipeline. See the [Round 4 results](results/ROUND4.md) and [Round 5 results](results/ROUND5.md). Per-model latency and peak GPU memory are documented for [NYU](results/round4/nyu/efficiency/RESULTS.md) and [the external datasets](external/results/model_runtime.csv).
 
 ## Visual examples and application
 
