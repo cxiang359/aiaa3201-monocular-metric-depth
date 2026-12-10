@@ -1,0 +1,76 @@
+{
+  "A1-hp15": {
+    "grid": [
+      1,
+      1
+    ],
+    "lam_s": 0.0,
+    "lam_t": 1.0,
+    "solve_s": 16.79062056541443,
+    "fit_shift": false,
+    "hp_window": 15,
+    "scale_field_range": [
+      0.9340519309043884,
+      1.0308341979980469
+    ],
+    "per_frame_mean_scale_pct": 0.9936101734638214,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 9.123876407813803e-09,
+    "same_frame_edge_f1_mean": 0.9999999999995,
+    "flow_s": 1.4589672088623047,
+    "pairs_s": 2.5771007537841797,
+    "n_pairs_px": 576000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --hp_window 15 --raw_out results/raw/clips/davis_car-roundabout --out results/figures/part3/multiclip/davis_car-roundabout --suffix=-hp15"
+  },
+  "A2-hp15": {
+    "grid": [
+      6,
+      10
+    ],
+    "lam_s": 1.0,
+    "lam_t": 1.0,
+    "solve_s": 6.539510250091553,
+    "fit_shift": false,
+    "hp_window": 15,
+    "scale_field_range": [
+      0.9177598357200623,
+      1.109761357307434
+    ],
+    "per_frame_mean_scale_pct": 1.189890317618847,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 0.002356435181611206,
+    "same_frame_edge_f1_mean": 0.9999426190510459,
+    "flow_s": 1.4589672088623047,
+    "pairs_s": 2.5771007537841797,
+    "n_pairs_px": 576000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --hp_window 15 --raw_out results/raw/clips/davis_car-roundabout --out results/figures/part3/multiclip/davis_car-roundabout --suffix=-hp15"
+  },
+  "A3-hp15": {
+    "base": "A2",
+    "w_max": 0.5,
+    "fuse_s": 3.466074228286743,
+    "mean_weight_fwd": 0.36465116771491796,
+    "mean_weight_bwd": 0.36532736750873357,
+    "structure_err_mean": 0.002621461277394194,
+    "same_frame_edge_f1_mean": 0.9893756045687845,
+    "flow_s": 1.4589672088623047,
+    "pairs_s": 2.5771007537841797,
+    "n_pairs_px": 576000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --hp_window 15 --raw_out results/raw/clips/davis_car-roundabout --out results/figures/part3/multiclip/davis_car-roundabout --suffix=-hp15"
+  }
+}

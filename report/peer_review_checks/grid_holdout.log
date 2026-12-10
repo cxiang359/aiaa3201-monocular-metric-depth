@@ -1,0 +1,42 @@
+DA V2-S (frame-wise) 1 1 30.6s {'structure_err_mean': 1.665368231951247e-08, 'same_frame_edge_f1_mean': 0.984644548563987}
+DA V2-S (frame-wise) 2 4 11.1s {'structure_err_mean': 0.0054257229765469804, 'same_frame_edge_f1_mean': 0.9978995475194687}
+DA V2-S (frame-wise) 3 5 15.8s {'structure_err_mean': 0.007859781077374119, 'same_frame_edge_f1_mean': 0.9970606560684894}
+DA V2-S (frame-wise) 6 10 9.1s {'structure_err_mean': 0.015791822905377926, 'same_frame_edge_f1_mean': 0.9933948715779428}
+DA V2-S (frame-wise) 12 20 10.9s {'structure_err_mean': 0.024011066798607504, 'same_frame_edge_f1_mean': 0.9948859990746208}
+DA V2-S (frame-wise) 24 40 16.8s {'structure_err_mean': 0.033885993170164545, 'same_frame_edge_f1_mean': 0.9929975674017165}
+VDA-S (video) 1 1 26.3s {'structure_err_mean': 1.6740777757549438e-08, 'same_frame_edge_f1_mean': 0.9937511395765481}
+VDA-S (video) 2 4 16.2s {'structure_err_mean': 0.004287586762334118, 'same_frame_edge_f1_mean': 0.9953623547293574}
+VDA-S (video) 3 5 10.7s {'structure_err_mean': 0.006948687605243106, 'same_frame_edge_f1_mean': 0.9949323877101232}
+VDA-S (video) 6 10 8.8s {'structure_err_mean': 0.017132849857489574, 'same_frame_edge_f1_mean': 0.9906871423843658}
+VDA-S (video) 12 20 11.1s {'structure_err_mean': 0.02768665060897035, 'same_frame_edge_f1_mean': 0.9774499605794661}
+VDA-S (video) 24 40 9.6s {'structure_err_mean': 0.03701945493422903, 'same_frame_edge_f1_mean': 0.9831453097728253}
+eval farneback 1
+eval farneback 5
+eval farneback 10
+eval farneback 20
+eval raft 1
+eval raft 5
+eval raft 10
+eval raft 20
+eval dis 1
+eval dis 5
+eval dis 10
+eval dis 20
+
+## DA V2-S (frame-wise): error removed vs input (%)
+grid | farn k1 trai | farn k1 held | farn k5 trai | farn k5 held | farn k10 trai | farn k10 held | farn k20 trai | farn k20 held | raft k1 trai | raft k1 held | raft k5 trai | raft k5 held | raft k10 trai | raft k10 held | raft k20 trai | raft k20 held | dis k1 trai | dis k1 held | dis k5 trai | dis k5 held | dis k10 trai | dis k10 held | dis k20 trai | dis k20 held
+1x1 |   8.7 |   8.9 |  12.0 |  12.1 |  12.8 |  12.7 |   9.8 |   9.8 |   8.4 |   8.6 |  11.9 |  12.0 |  12.3 |  12.2 |   8.7 |   8.6 |   8.7 |   8.9 |  12.0 |  12.2 |  12.6 |  12.4 |  10.1 |  10.1
+2x4 |  17.3 |  17.5 |  18.8 |  18.8 |  17.0 |  16.8 |   9.8 |   9.7 |  17.0 |  17.2 |  18.6 |  18.7 |  16.1 |  16.0 |   8.1 |   8.0 |  17.2 |  17.4 |  18.6 |  18.8 |  16.5 |  16.4 |  10.7 |  10.8
+3x5 |  21.4 |  21.6 |  22.2 |  22.3 |  20.0 |  19.8 |  11.3 |  11.2 |  21.0 |  21.3 |  22.1 |  22.2 |  19.1 |  19.0 |   9.6 |   9.5 |  21.3 |  21.5 |  22.0 |  22.1 |  19.4 |  19.3 |  12.3 |  12.4
+6x10 |  32.9 |  32.9 |  33.8 |  33.8 |  29.2 |  29.1 |  15.9 |  15.8 |  32.5 |  32.6 |  33.7 |  33.7 |  28.7 |  28.7 |  15.3 |  15.1 |  32.6 |  32.7 |  33.0 |  33.1 |  27.9 |  27.9 |  16.5 |  16.4
+12x20 |  48.1 |  47.8 |  48.5 |  48.2 |  43.3 |  43.0 |  32.0 |  32.0 |  47.7 |  47.5 |  48.4 |  48.1 |  43.0 |  42.8 |  32.2 |  32.1 |  47.5 |  47.2 |  46.8 |  46.6 |  40.9 |  40.7 |  30.7 |  30.6
+24x40 |  63.3 |  61.9 |  62.9 |  61.5 |  56.9 |  56.1 |  46.2 |  46.0 |  62.4 |  61.1 |  61.8 |  60.6 |  55.7 |  55.1 |  45.2 |  44.9 |  62.1 |  60.9 |  60.0 |  58.9 |  53.4 |  52.6 |  43.1 |  42.9
+
+## VDA-S (video): error removed vs input (%)
+grid | farn k1 trai | farn k1 held | farn k5 trai | farn k5 held | farn k10 trai | farn k10 held | farn k20 trai | farn k20 held | raft k1 trai | raft k1 held | raft k5 trai | raft k5 held | raft k10 trai | raft k10 held | raft k20 trai | raft k20 held | dis k1 trai | dis k1 held | dis k5 trai | dis k5 held | dis k10 trai | dis k10 held | dis k20 trai | dis k20 held
+1x1 |   3.5 |   3.5 |  10.5 |  10.4 |  13.3 |  13.4 |  11.4 |  11.3 |   3.6 |   3.6 |  10.5 |  10.4 |  13.2 |  13.2 |  12.3 |  12.3 |   3.4 |   3.4 |  10.2 |  10.1 |  13.0 |  13.0 |  12.0 |  12.0
+2x4 |   6.4 |   6.3 |  15.7 |  15.7 |  18.4 |  18.4 |  15.2 |  15.2 |   6.4 |   6.3 |  15.4 |  15.4 |  17.7 |  17.7 |  15.7 |  15.7 |   6.3 |   6.2 |  15.3 |  15.2 |  17.8 |  17.8 |  15.8 |  15.8
+3x5 |   8.1 |   8.0 |  18.7 |  18.6 |  21.1 |  21.1 |  17.1 |  17.1 |   8.1 |   8.1 |  18.3 |  18.3 |  20.3 |  20.3 |  17.5 |  17.6 |   8.0 |   8.0 |  18.1 |  18.0 |  20.3 |  20.2 |  17.7 |  17.7
+6x10 |  14.8 |  14.5 |  29.1 |  28.9 |  31.0 |  30.9 |  25.5 |  25.4 |  14.8 |  14.6 |  29.2 |  29.0 |  31.1 |  31.0 |  27.0 |  27.0 |  14.4 |  14.2 |  27.8 |  27.7 |  29.3 |  29.2 |  25.5 |  25.5
+12x20 |  26.9 |  25.9 |  40.9 |  40.4 |  39.9 |  39.6 |  28.9 |  28.8 |  26.8 |  26.0 |  41.3 |  40.7 |  40.6 |  40.4 |  30.8 |  30.8 |  25.9 |  25.1 |  38.4 |  38.0 |  37.0 |  36.7 |  27.8 |  27.8
+24x40 |  43.1 |  40.2 |  57.2 |  55.6 |  56.7 |  56.0 |  49.8 |  49.5 |  41.8 |  39.4 |  56.2 |  54.7 |  56.0 |  55.5 |  50.4 |  50.2 |  41.0 |  38.6 |  53.3 |  52.0 |  52.7 |  52.0 |  47.0 |  46.7

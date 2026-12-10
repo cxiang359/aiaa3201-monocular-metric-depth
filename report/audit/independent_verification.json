@@ -1,0 +1,9 @@
+{
+  "status": "pass",
+  "stereo_scene_variant_records": 90,
+  "phenomenon_labeled_images": 1449,
+  "complete_confidence_outputs_checked": 15,
+  "confidence_decile_rows": 150,
+  "roi_partition_consistent": true,
+  "scope": "Local supplementary files only; HPC raw depth arrays are not included in downloaded small-results package."
+}

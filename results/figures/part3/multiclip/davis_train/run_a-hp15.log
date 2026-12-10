@@ -1,0 +1,76 @@
+{
+  "A1-hp15": {
+    "grid": [
+      1,
+      1
+    ],
+    "lam_s": 0.0,
+    "lam_t": 1.0,
+    "solve_s": 16.315118551254272,
+    "fit_shift": false,
+    "hp_window": 15,
+    "scale_field_range": [
+      0.9601104855537415,
+      1.0437648296356201
+    ],
+    "per_frame_mean_scale_pct": 1.1975150555372238,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 1.0880534842392309e-08,
+    "same_frame_edge_f1_mean": 0.9999999999994997,
+    "flow_s": 1.2454800605773926,
+    "pairs_s": 2.234849214553833,
+    "n_pairs_px": 616000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --hp_window 15 --raw_out results/raw/clips/davis_train --out results/figures/part3/multiclip/davis_train --suffix=-hp15"
+  },
+  "A2-hp15": {
+    "grid": [
+      6,
+      10
+    ],
+    "lam_s": 1.0,
+    "lam_t": 1.0,
+    "solve_s": 5.894021034240723,
+    "fit_shift": false,
+    "hp_window": 15,
+    "scale_field_range": [
+      0.9245672225952148,
+      1.0756473541259766
+    ],
+    "per_frame_mean_scale_pct": 1.3094350695610046,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 0.0033910098158189557,
+    "same_frame_edge_f1_mean": 0.9999161559029588,
+    "flow_s": 1.2454800605773926,
+    "pairs_s": 2.234849214553833,
+    "n_pairs_px": 616000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --hp_window 15 --raw_out results/raw/clips/davis_train --out results/figures/part3/multiclip/davis_train --suffix=-hp15"
+  },
+  "A3-hp15": {
+    "base": "A2",
+    "w_max": 0.5,
+    "fuse_s": 2.0991554260253906,
+    "mean_weight_fwd": 0.4080641914772082,
+    "mean_weight_bwd": 0.40681895651394806,
+    "structure_err_mean": 0.003810532924359336,
+    "same_frame_edge_f1_mean": 0.98688676191918,
+    "flow_s": 1.2454800605773926,
+    "pairs_s": 2.234849214553833,
+    "n_pairs_px": 616000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --hp_window 15 --raw_out results/raw/clips/davis_train --out results/figures/part3/multiclip/davis_train --suffix=-hp15"
+  }
+}

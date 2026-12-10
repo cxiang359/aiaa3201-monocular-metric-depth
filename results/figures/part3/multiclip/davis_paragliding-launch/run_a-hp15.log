@@ -1,0 +1,76 @@
+{
+  "A1-hp15": {
+    "grid": [
+      1,
+      1
+    ],
+    "lam_s": 0.0,
+    "lam_t": 1.0,
+    "solve_s": 16.572156190872192,
+    "fit_shift": false,
+    "hp_window": 15,
+    "scale_field_range": [
+      0.9371886253356934,
+      1.1102385520935059
+    ],
+    "per_frame_mean_scale_pct": 2.4852216243743896,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 8.453480035814133e-09,
+    "same_frame_edge_f1_mean": 0.9999999999994997,
+    "flow_s": 0.9970901012420654,
+    "pairs_s": 2.6885650157928467,
+    "n_pairs_px": 616000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --hp_window 15 --raw_out results/raw/clips/davis_paragliding-launch --out results/figures/part3/multiclip/davis_paragliding-launch --suffix=-hp15"
+  },
+  "A2-hp15": {
+    "grid": [
+      6,
+      10
+    ],
+    "lam_s": 1.0,
+    "lam_t": 1.0,
+    "solve_s": 6.146658182144165,
+    "fit_shift": false,
+    "hp_window": 15,
+    "scale_field_range": [
+      0.8712040185928345,
+      1.1828646659851074
+    ],
+    "per_frame_mean_scale_pct": 1.579345017671585,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 0.004747954056309446,
+    "same_frame_edge_f1_mean": 0.9999312682208583,
+    "flow_s": 0.9970901012420654,
+    "pairs_s": 2.6885650157928467,
+    "n_pairs_px": 616000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --hp_window 15 --raw_out results/raw/clips/davis_paragliding-launch --out results/figures/part3/multiclip/davis_paragliding-launch --suffix=-hp15"
+  },
+  "A3-hp15": {
+    "base": "A2",
+    "w_max": 0.5,
+    "fuse_s": 2.4873249530792236,
+    "mean_weight_fwd": 0.4017471606972851,
+    "mean_weight_bwd": 0.4013927439345589,
+    "structure_err_mean": 0.00500532911329348,
+    "same_frame_edge_f1_mean": 0.9942805991546713,
+    "flow_s": 0.9970901012420654,
+    "pairs_s": 2.6885650157928467,
+    "n_pairs_px": 616000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --hp_window 15 --raw_out results/raw/clips/davis_paragliding-launch --out results/figures/part3/multiclip/davis_paragliding-launch --suffix=-hp15"
+  }
+}

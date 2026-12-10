@@ -1,0 +1,3 @@
+inherit: ../v2.yaml
+loss:
+  f_type: smooth_l1

@@ -1,0 +1,6 @@
+-r requirements.txt
+opencv-python-headless==4.11.0.86
+safetensors>=0.4,<1
+trimesh>=4,<5
+# Apple package adds its upstream inference dependencies.
+depth_pro_2 @ git+https://github.com/apple-aiml-research/ml-depth-pro-2.git@919ff37a3489b3597d4aa2e8fa6e7e95913e0c5a

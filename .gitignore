@@ -23,7 +23,6 @@ Thumbs.db
 # Generated large outputs
 /results/raw/
 /results/videos/
-/results/logs/
 wandb/
 runs/
 *.mp4
@@ -35,3 +34,11 @@ runs/
 *.tar
 *.tar.gz
 *.7z
+
+# Upstream checkouts, model staging and scratch outputs
+/external/
+work/
+part3/coscale/work/
+
+# Keep the small archived result bundle of CoScale
+!part3/coscale/results/archive/*.tar.gz

@@ -1,0 +1,76 @@
+{
+  "A1-r1": {
+    "grid": [
+      1,
+      1
+    ],
+    "lam_s": 0.0,
+    "lam_t": 1.0,
+    "solve_s": 20.926995277404785,
+    "fit_shift": true,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.42112988233566284,
+      1.442380428314209
+    ],
+    "per_frame_mean_scale_pct": 25.673401355743408,
+    "beta_mean_abs": 0.04443478584289551,
+    "structure_err_mean": 9.559053863281708e-09,
+    "same_frame_edge_f1_mean": 0.9116827239440753,
+    "flow_s": 37.23105001449585,
+    "pairs_s": 4.255659341812134,
+    "n_pairs_px": 856000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out results/raw/clips/bonn_crowd2 --out results/figures/part3/multiclip/bonn_crowd2 --suffix=-r1"
+  },
+  "A2-r1": {
+    "grid": [
+      6,
+      10
+    ],
+    "lam_s": 1.0,
+    "lam_t": 1.0,
+    "solve_s": 10.025559902191162,
+    "fit_shift": true,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.3865918219089508,
+      1.4782752990722656
+    ],
+    "per_frame_mean_scale_pct": 20.270079374313354,
+    "beta_mean_abs": 0.0386619009077549,
+    "structure_err_mean": 0.014592662382753877,
+    "same_frame_edge_f1_mean": 0.9299590104512058,
+    "flow_s": 37.23105001449585,
+    "pairs_s": 4.255659341812134,
+    "n_pairs_px": 856000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out results/raw/clips/bonn_crowd2 --out results/figures/part3/multiclip/bonn_crowd2 --suffix=-r1"
+  },
+  "A3-r1": {
+    "base": "A2",
+    "w_max": 0.5,
+    "fuse_s": 5.951256036758423,
+    "mean_weight_fwd": 0.3332009441945531,
+    "mean_weight_bwd": 0.3327998508690694,
+    "structure_err_mean": 0.014854689606240635,
+    "same_frame_edge_f1_mean": 0.9194717086543248,
+    "flow_s": 37.23105001449585,
+    "pairs_s": 4.255659341812134,
+    "n_pairs_px": 856000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out results/raw/clips/bonn_crowd2 --out results/figures/part3/multiclip/bonn_crowd2 --suffix=-r1"
+  }
+}

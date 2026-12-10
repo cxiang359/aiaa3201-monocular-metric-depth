@@ -1,0 +1,76 @@
+{
+  "A1-so": {
+    "grid": [
+      1,
+      1
+    ],
+    "lam_s": 0.0,
+    "lam_t": 1.0,
+    "solve_s": 14.94454288482666,
+    "fit_shift": false,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.8536639213562012,
+      1.1230413913726807
+    ],
+    "per_frame_mean_scale_pct": 6.018105894327164,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 1.0062757968632884e-08,
+    "same_frame_edge_f1_mean": 0.9999999999995001,
+    "flow_s": 0.8470180034637451,
+    "pairs_s": 2.09226655960083,
+    "n_pairs_px": 376000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --raw_out results/raw/clips/davis_kite-surf --out results/figures/part3/multiclip/davis_kite-surf --suffix=-so"
+  },
+  "A2-so": {
+    "grid": [
+      6,
+      10
+    ],
+    "lam_s": 1.0,
+    "lam_t": 1.0,
+    "solve_s": 6.939345836639404,
+    "fit_shift": false,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.804074227809906,
+      1.219024419784546
+    ],
+    "per_frame_mean_scale_pct": 6.239709258079529,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 0.006335529044235982,
+    "same_frame_edge_f1_mean": 0.9998215308327104,
+    "flow_s": 0.8470180034637451,
+    "pairs_s": 2.09226655960083,
+    "n_pairs_px": 376000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --raw_out results/raw/clips/davis_kite-surf --out results/figures/part3/multiclip/davis_kite-surf --suffix=-so"
+  },
+  "A3-so": {
+    "base": "A2",
+    "w_max": 0.5,
+    "fuse_s": 1.4682786464691162,
+    "mean_weight_fwd": 0.31333836304898166,
+    "mean_weight_bwd": 0.31302537084842214,
+    "structure_err_mean": 0.006406968346559246,
+    "same_frame_edge_f1_mean": 0.9866330048333184,
+    "flow_s": 0.8470180034637451,
+    "pairs_s": 2.09226655960083,
+    "n_pairs_px": 376000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --raw_out results/raw/clips/davis_kite-surf --out results/figures/part3/multiclip/davis_kite-surf --suffix=-so"
+  }
+}

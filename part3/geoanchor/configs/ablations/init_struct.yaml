@@ -1,0 +1,3 @@
+inherit: ../geo_only.yaml
+model:
+  init: struct

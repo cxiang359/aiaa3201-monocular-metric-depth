@@ -1,0 +1,160 @@
+{
+ "rule": "max",
+ "frame_rule": null,
+ "v": {
+  "struct": {
+   "unit_ok": {
+    "arkit 1.0x": true,
+    "bonn 1.0x": true,
+    "tum 1.0x": true
+   },
+   "pooled": {
+    "abs_rel": 0.15266495698084465,
+    "delta1": 0.7670722220101418,
+    "rmse": 0.28002881769617916
+   },
+   "ok": true
+  },
+  "ft2": {
+   "unit_ok": {
+    "arkit 1.0x": true,
+    "bonn 1.0x": true,
+    "tum 1.0x": true
+   },
+   "pooled": {
+    "abs_rel": 0.1476840654256024,
+    "delta1": 0.8041751724966164,
+    "rmse": 0.28190490898459347
+   },
+   "ok": true
+  },
+  "struct_first": {
+   "unit_ok": {
+    "arkit 1.0x": true,
+    "bonn 1.0x": true,
+    "tum 1.0x": true
+   },
+   "pooled": {
+    "abs_rel": 0.15607002161091788,
+    "delta1": 0.7642425499120792,
+    "rmse": 0.2923313354275807
+   },
+   "ok": true
+  },
+  "min": {
+   "unit_ok": {
+    "arkit 1.0x": true,
+    "bonn 1.0x": true,
+    "tum 1.0x": true
+   },
+   "pooled": {
+    "abs_rel": 0.15750073677282322,
+    "delta1": 0.7580312395010135,
+    "rmse": 0.2968398071518793
+   },
+   "ok": true
+  },
+  "max": {
+   "unit_ok": {
+    "arkit 1.0x": true,
+    "bonn 1.0x": true,
+    "tum 1.0x": true
+   },
+   "pooled": {
+    "abs_rel": 0.14625335026369707,
+    "delta1": 0.810386482907682,
+    "rmse": 0.27739643726029484
+   },
+   "ok": true
+  }
+ },
+ "z": {
+  "all": {
+   "constraints": {
+    "srraw_short": false,
+    "srraw_mid": false,
+    "pzd": true
+   },
+   "ok": false,
+   "objective": 0.556380595184817,
+   "pz": {
+    "PZ-A arkit": [
+     0.1309178366437765,
+     0.29450835018111904
+    ],
+    "PZ-B bonn": [
+     0.1311126419789065,
+     0.1928640493929606
+    ],
+    "PZ-D arkit": [
+     0.08973863333779135,
+     0.32000937618219005
+    ]
+   },
+   "srraw": {
+    "short": 5.01472685099628,
+    "mid": 7.381487905716246,
+    "long": 4.032802904445826,
+    "pooled": 5.044797378891825
+   }
+  },
+  "zoom": {
+   "constraints": {
+    "srraw_short": false,
+    "srraw_mid": false,
+    "pzd": true
+   },
+   "ok": false,
+   "objective": 0.5650418724678128,
+   "pz": {
+    "PZ-A arkit": [
+     0.13486902733007838,
+     0.29450835018111904
+    ],
+    "PZ-B bonn": [
+     0.13353648126772324,
+     0.1928640493929606
+    ],
+    "PZ-D arkit": [
+     0.09521979480450384,
+     0.32000937618219005
+    ]
+   },
+   "srraw": {
+    "short": 5.01472685099628,
+    "mid": 7.381487905716246,
+    "long": 4.032802904445826,
+    "pooled": 5.044797378891825
+   }
+  },
+  "ratio": {
+   "constraints": {
+    "srraw_short": false,
+    "srraw_mid": true,
+    "pzd": true
+   },
+   "ok": false,
+   "objective": 0.5604440269908405,
+   "pz": {
+    "PZ-A arkit": [
+     0.1521349083924773,
+     0.29450835018111904
+    ],
+    "PZ-B bonn": [
+     0.13832392564075718,
+     0.1928640493929606
+    ],
+    "PZ-D arkit": [
+     0.09274367081330356,
+     0.32000937618219005
+    ]
+   },
+   "srraw": {
+    "short": 2.914369793880504,
+    "mid": 6.568752143602195,
+    "long": 4.1653523886186905,
+    "pooled": 4.144328278334621
+   }
+  }
+ }
+}

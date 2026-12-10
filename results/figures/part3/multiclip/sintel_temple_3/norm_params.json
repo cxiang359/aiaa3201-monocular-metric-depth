@@ -1,0 +1,15 @@
+{
+  "DA V2-S (frame-wise)": [
+    0.0,
+    5.606682844161986
+  ],
+  "VDA-S (video)": [
+    0.0,
+    13.125124969482421
+  ],
+  "_percentiles": [
+    2.0,
+    98.0
+  ],
+  "_note": "clip-level, per method"
+}

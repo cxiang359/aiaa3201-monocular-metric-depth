@@ -1,0 +1,44 @@
+[
+ {
+  "video": "fountain_shot14",
+  "kind": "zoom",
+  "span": 2.1759243749067427,
+  "bytes": 87612731,
+  "n_frames": 165
+ },
+ {
+  "video": "statue_shot6",
+  "kind": "zoom",
+  "span": 2.9743851304354494,
+  "bytes": 119010385,
+  "n_frames": 116
+ },
+ {
+  "video": "path_shot10",
+  "kind": "zoom",
+  "span": 2.073621515095305,
+  "bytes": 125338336,
+  "n_frames": 220
+ },
+ {
+  "video": "lake_shot7",
+  "kind": "zoom",
+  "span": 6.3216181895201045,
+  "bytes": 138169345,
+  "n_frames": 158
+ },
+ {
+  "video": "statue_shot7",
+  "kind": "nozoom",
+  "span": 1.0,
+  "bytes": 34179002,
+  "n_frames": 54
+ },
+ {
+  "video": "palmer_2_shot7",
+  "kind": "nozoom",
+  "span": 1.0,
+  "bytes": 53055187,
+  "n_frames": 70
+ }
+]

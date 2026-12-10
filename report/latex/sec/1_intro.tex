@@ -1,0 +1,28 @@
+\section{Introduction}
+\label{sec:intro}
+
+Depth in meters is what robots, AR effects and distance measurement actually need.
+Relative-depth foundation models such as DPT~\cite{ranftl2021dpt}, Depth Anything~\cite{yang2024depthanything} and Depth Anything V2~\cite{yang2024depthanythingv2} recover the shape of a scene but leave its scale and shift unknown.
+Metric models such as UniDepth~\cite{piccinelli2024unidepth}, Depth Pro~\cite{bochkovskii2025depthpro}, UniDepthV2~\cite{piccinelli2025unidepthv2} and Depth Pro 2~\cite{hu2026depthpro2} output meters directly.
+Without ground-truth intrinsics, however, they have to infer the camera from the image, and their distances can be wrong by a factor that is nearly constant across the whole image.
+
+This project starts from the course baselines and follows that observation.
+Classical stereo on Middlebury~\cite{scharstein2014middlebury} converts disparity to meters through the calibrated focal length and baseline, so its scale is fixed by calibration.
+Frame-wise relative depth on the course video recovers convincing structure but flickers, and video modeling removes most of the flicker (\cref{sec:baselines}).
+For metric depth on NYU Depth V2~\cite{silberman2012nyu}, UniDepthV2-S already predicts reasonable structure, and one scale factor fitted on the 795 development images lowers its test AbsRel by 7\%.
+Per image, however, the best factor ranges from below 0.9 to above 1.1, so a single global factor cannot fix every image.
+
+The image formation of Depth Pro style models explains why.
+Metric depth is the network's canonical inverse depth converted with an estimated focal length, so the depth scales linearly with that focal length.
+A scale error therefore has two sources, a wrong focal length $f$ and a bias $k$ in the inverse depth itself.
+Different pretrained models make different scale mistakes on the same image, so their predicted focal lengths and depth maps can serve as evidence for each other.
+
+We turn this into \coscale, a single-image calibration of Depth Pro 2-H+ that needs no training.
+A second model supplies a focal-length ratio, a third supplies a robust depth ratio, and a gated, shrunk combination of the two rescales the main prediction.
+When the evidence is weak or contradictory, \coscale returns the original prediction.
+Our contributions are:
+\begin{itemize}
+  \item a diagnosis that runs from the course baselines to metric scale, with a focal-length and inverse-depth decomposition and oracle upper bounds (\cref{sec:baselines});
+  \item \coscale, a frozen, training-free calibration with explicit fallback, built from three public models (\cref{sec:method});
+  \item an evaluation frozen before testing on the full NYU test set and four further datasets, with paired ablations, categorized failure cases and an analysis of whether correcting the focal length alone is enough (\cref{sec:experiments}).
+\end{itemize}

@@ -1,0 +1,76 @@
+{
+  "A1-r1": {
+    "grid": [
+      1,
+      1
+    ],
+    "lam_s": 0.0,
+    "lam_t": 1.0,
+    "solve_s": 19.088407039642334,
+    "fit_shift": true,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.9265278577804565,
+      1.1311981678009033
+    ],
+    "per_frame_mean_scale_pct": 5.510718375444412,
+    "beta_mean_abs": 0.00778034795075655,
+    "structure_err_mean": 1.2843825147460075e-08,
+    "same_frame_edge_f1_mean": 0.9859944293031777,
+    "flow_s": 20.228278160095215,
+    "pairs_s": 2.896129608154297,
+    "n_pairs_px": 616000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out results/raw/clips/davis_train --out results/figures/part3/multiclip/davis_train --suffix=-r1"
+  },
+  "A2-r1": {
+    "grid": [
+      6,
+      10
+    ],
+    "lam_s": 1.0,
+    "lam_t": 1.0,
+    "solve_s": 8.092505931854248,
+    "fit_shift": true,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.8581658005714417,
+      1.277645230293274
+    ],
+    "per_frame_mean_scale_pct": 5.107336491346359,
+    "beta_mean_abs": 0.008189947344362736,
+    "structure_err_mean": 0.015868733681612145,
+    "same_frame_edge_f1_mean": 0.9812561855014277,
+    "flow_s": 20.228278160095215,
+    "pairs_s": 2.896129608154297,
+    "n_pairs_px": 616000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out results/raw/clips/davis_train --out results/figures/part3/multiclip/davis_train --suffix=-r1"
+  },
+  "A3-r1": {
+    "base": "A2",
+    "w_max": 0.5,
+    "fuse_s": 2.641136884689331,
+    "mean_weight_fwd": 0.4115707723400261,
+    "mean_weight_bwd": 0.41025427210180065,
+    "structure_err_mean": 0.016025950522721953,
+    "same_frame_edge_f1_mean": 0.9727771881441513,
+    "flow_s": 20.228278160095215,
+    "pairs_s": 2.896129608154297,
+    "n_pairs_px": 616000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out results/raw/clips/davis_train --out results/figures/part3/multiclip/davis_train --suffix=-r1"
+  }
+}

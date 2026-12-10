@@ -1,0 +1,6 @@
+[1, 5] slow +15% over 70 frames {'retained_share': 0.0007868259095583653, 'observed_total_change_pct': -0.08267174958656032, 'injected_total_change_pct': 14.999999999999991}
+[1, 5] fast +15% within frames 30-39 {'retained_share': 0.0024929894883733736, 'observed_total_change_pct': -0.1373035472928552, 'injected_total_change_pct': 14.999999999999991}
+[1, 5] fast +30% within frames 30-39 {'retained_share': 0.0026153893418049763, 'observed_total_change_pct': -0.1896661715744985, 'injected_total_change_pct': 30.000000000000004}
+[1] slow +15% over 70 frames {'retained_share': -0.04324733282734053, 'observed_total_change_pct': -0.42052329339795635, 'injected_total_change_pct': 14.999999999999991}
+[1] fast +15% within frames 30-39 {'retained_share': -0.02645300174335681, 'observed_total_change_pct': -0.2734965990554339, 'injected_total_change_pct': 14.999999999999991}
+[1] fast +30% within frames 30-39 {'retained_share': -0.025341524026925636, 'observed_total_change_pct': -0.9245812436832979, 'injected_total_change_pct': 30.000000000000004}

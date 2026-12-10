@@ -1,0 +1,10 @@
+{
+  "status": "pass",
+  "stereo_variants": 6,
+  "stereo_scenes": 15,
+  "baseline_disparity_and_valid_masks_exact_match": true,
+  "failure_labeled_images": 1449,
+  "reflection_image_id": 469,
+  "full_cpu_output_images": 15,
+  "script_sha256": "6d5238e38242e4867eb178baf7fab14ea6a5e180419ff1d5d6aa4ae888a8fbc6"
+}

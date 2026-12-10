@@ -1,0 +1,58 @@
+{
+  "fusion": {
+    "anchor": 0.35,
+    "conflict": 0.5,
+    "coverage": 0.25,
+    "depth_weight": 0.5,
+    "focal_weight": 0.5,
+    "grid_mad": 0.3,
+    "mad": 0.25,
+    "max_scale": 2.0,
+    "min_scale": 0.5
+  },
+  "models": {
+    "hplus": {
+      "config": {
+        "cuda": "13.0",
+        "focal_sha256": "8f567d1c97ff916137288668f6bd306ce2094da2e2b852b0e4539dbb139c8c86",
+        "hplus_config_sha256": "8714dd43218f8f850e19334ca80494bef619d2abecead783c854e045f27cc8b6",
+        "hplus_sha256": "cfc532336019abd2128b04be2c2967175522e46de69222ef72b87c6675ee3b17",
+        "implementation": "2f1fcf8bca9bfb34c8c17bf686e968a71c3bc6220ae733de7253c169c186ed70",
+        "model": "hplus",
+        "precision": "bf16",
+        "resolution_level": 9,
+        "revision": "depth_pro_2 0.1; H 68426c7; focal 622659d",
+        "torch": "2.9.1+cu130"
+      },
+      "config_sha256": "bc28139b308b99ae9a46942a5a4022f777ed9b8b5ab0d2d179a88e1f6cbca7b3"
+    },
+    "moge": {
+      "config": {
+        "cuda": "13.0",
+        "implementation": "2f1fcf8bca9bfb34c8c17bf686e968a71c3bc6220ae733de7253c169c186ed70",
+        "model": "moge",
+        "moge_weight_sha256": "3eefd4abb2102f38f12b2d1992e5ff15e4923e5431c67dd494afe157e0111cd5",
+        "precision": "fp16",
+        "resolution_level": 9,
+        "revision": "42acd8f46e974f5e0548ecd72315d1d7df2cb6f4",
+        "torch": "2.9.1+cu130"
+      },
+      "config_sha256": "55ab52509bec127698e9c2a20a159df1ae18eb508fd99f0211a170806645169c"
+    },
+    "student": {
+      "config": {
+        "cuda": "13.0",
+        "implementation": "2f1fcf8bca9bfb34c8c17bf686e968a71c3bc6220ae733de7253c169c186ed70",
+        "model": "moge",
+        "moge_weight_sha256": "f3b49bf78bc2699e79a7c8a53498d4520b30d2c1620c5c4f6f02cc7e94229d58",
+        "precision": "fp16",
+        "resolution_level": 9,
+        "revision": "MetricAnything Student PointMap 616a5e6762f5fc40d1a4ef990fee04c800532f59",
+        "torch": "2.9.1+cu130"
+      },
+      "config_sha256": "b79880e355820c1a9be9c3f5f53730868f2d3f89d2a4424ef3be90926bcda27c"
+    }
+  },
+  "protocol": "E12d-v1",
+  "task_commit": "7c18fd703a8e08788cbdcd5468042a3908b5bbb6"
+}

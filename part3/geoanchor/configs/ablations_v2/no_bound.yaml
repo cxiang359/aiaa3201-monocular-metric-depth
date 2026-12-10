@@ -1,0 +1,3 @@
+inherit: ../v2.yaml
+model:
+  bound: null

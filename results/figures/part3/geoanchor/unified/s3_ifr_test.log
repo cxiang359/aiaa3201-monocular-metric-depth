@@ -1,0 +1,28 @@
+=== frames 14:06:21
+statue_shot12: not downloaded - SKIP
+statue_shot2: not downloaded - SKIP
+street_shot10: not downloaded - SKIP
+suburbs_shot3: not downloaded - SKIP
+tower_shot1: not downloaded - SKIP
+tower_shot10: not downloaded - SKIP
+manifest: 58 sequences -> /data/disk1/scratch/jzhao469/geoanchor/manifests/z_influxval.json
+=== infer 14:19:39
+influx_shrub_shot9: T=12 1920x1235 f_video 3921 f_frame [3935, 3988, 3940, 3921, 3931, 3859, 3879, 3856, 3942, 3918, 3885, 3867] 1.08 s/frame
+ZINFER_DONE
+=== feat 14:33:22
+51/58 influx_palmer_2_shot9 ok edges 29/66
+ZGEO_DONE failures=0
+=== store 14:41:02
+influxval: 58 sequences packed, 0 missing
+=== eval 14:41:06
+  **{k: float(np.expm1(X[k][n, t] - d["gt"][n, t])) for k in methods}))
+zoom           n= 267 v=23 B0 35.0(-2.8)  B1 11.7(-5.9)  FT2 54.1(-54.1)  E6 9.5(-5.0)  TF 48.0(-48.0)  U_struct_all 9.5(-3.0)  U_struct_ratio 10.1(-2.3)  U_ft2_all 9.2(-3.0)  U_ft2_ratio 9.8(-2.6)  U_struct_first_all 9.5(-3.0)  U_struct_first_ratio 10.1(-2.3)  U_min_all 9.5(-3.0)  U_min_ratio 10.1(-2.3)  U_max_all 9.5(-3.0)  U_max_ratio 10.1(-2.3)  Uw_struct_all 9.5(-5.4)  Uw_struct_ratio 9.8(-2.8)  Uw_ft2_all 9.3(-5.6)  Uw_ft2_ratio 9.7(-2.9)  Uw_struct_first_all 9.5(-5.4)  Uw_struct_first_ratio 9.8(-2.8)  Uw_min_all 9.5(-5.4)  Uw_min_ratio 9.8(-2.8)  Uw_max_all 9.5(-5.4)  Uw_max_ratio 9.8(-2.8)
+nozoom         n= 316 v=28 B0 15.4(-0.8)  B1 15.7(-3.9)  FT2 62.6(-62.6)  E6 16.5(-1.6)  TF 61.5(-61.5)  U_struct_all 15.4(-1.6)  U_struct_ratio 15.5(+0.1)  U_ft2_all 15.4(-1.6)  U_ft2_ratio 15.5(+0.1)  U_struct_first_all 15.4(-1.6)  U_struct_first_ratio 15.5(+0.1)  U_min_all 15.4(-1.6)  U_min_ratio 15.5(+0.1)  U_max_all 15.4(-1.6)  U_max_ratio 15.5(+0.1)  Uw_struct_all 16.0(-0.7)  Uw_struct_ratio 15.7(+0.2)  Uw_ft2_all 16.0(-0.8)  Uw_ft2_ratio 15.4(-0.8)  Uw_struct_first_all 16.0(-0.7)  Uw_struct_first_ratio 15.7(+0.2)  Uw_min_all 16.0(-0.7)  Uw_min_ratio 15.7(+0.2)  Uw_max_all 16.0(-0.7)  Uw_max_ratio 15.7(+0.2)
+hfov>=40       n= 139 v=21 B0 17.4(+16.7)  B1 6.8(-0.1)  FT2 20.0(-20.0)  E6 7.0(+2.7)  TF 25.4(-25.4)  U_struct_all 7.3(+4.4)  U_struct_ratio 7.0(+2.4)  U_ft2_all 7.0(+4.1)  U_ft2_ratio 6.9(+2.3)  U_struct_first_all 7.3(+4.4)  U_struct_first_ratio 7.0(+2.4)  U_min_all 7.3(+4.4)  U_min_ratio 7.0(+2.4)  U_max_all 7.3(+4.4)  U_max_ratio 7.0(+2.4)  Uw_struct_all 6.9(+3.5)  Uw_struct_ratio 6.8(+2.1)  Uw_ft2_all 6.3(+2.9)  Uw_ft2_ratio 6.6(+2.1)  Uw_struct_first_all 6.9(+3.5)  Uw_struct_first_ratio 6.8(+2.1)  Uw_min_all 6.9(+3.5)  Uw_min_ratio 6.8(+2.1)  Uw_max_all 6.9(+3.5)  Uw_max_ratio 6.8(+2.1)
+hfov20-40      n= 210 v=36 B0 15.5(+2.8)  B1 11.7(+1.8)  FT2 51.4(-51.4)  E6 9.2(+2.1)  TF 50.8(-50.8)  U_struct_all 10.9(+2.2)  U_struct_ratio 10.7(+4.2)  U_ft2_all 10.1(+1.8)  U_ft2_ratio 10.4(+4.0)  U_struct_first_all 10.9(+2.2)  U_struct_first_ratio 10.7(+4.2)  U_min_all 10.9(+2.2)  U_min_ratio 10.7(+4.2)  U_max_all 10.9(+2.2)  U_max_ratio 10.7(+4.2)  Uw_struct_all 10.1(+1.6)  Uw_struct_ratio 11.3(+3.4)  Uw_ft2_all 9.9(+1.4)  Uw_ft2_ratio 10.7(+2.8)  Uw_struct_first_all 10.1(+1.6)  Uw_struct_first_ratio 11.3(+3.4)  Uw_min_all 10.1(+1.6)  Uw_min_ratio 11.3(+3.4)  Uw_max_all 10.1(+1.6)  Uw_max_ratio 11.3(+3.4)
+hfov<20        n= 234 v=33 B0 26.2(-24.6)  B1 24.5(-18.9)  FT2 77.7(-77.7)  E6 23.9(-19.8)  TF 77.6(-77.6)  U_struct_all 21.8(-17.3)  U_struct_ratio 23.2(-14.4)  U_ft2_all 21.8(-17.3)  U_ft2_ratio 23.2(-14.4)  U_struct_first_all 21.8(-17.3)  U_struct_first_ratio 23.2(-14.4)  U_min_all 21.8(-17.3)  U_min_ratio 23.2(-14.4)  U_max_all 21.8(-17.3)  U_max_ratio 23.2(-14.4)  Uw_struct_all 23.8(-21.3)  Uw_struct_ratio 23.4(-14.4)  Uw_ft2_all 23.8(-21.3)  Uw_ft2_ratio 23.4(-14.4)  Uw_struct_first_all 23.8(-21.3)  Uw_struct_first_ratio 23.4(-14.4)  Uw_min_all 23.8(-21.3)  Uw_min_ratio 23.4(-14.4)  Uw_max_all 23.8(-21.3)  Uw_max_ratio 23.4(-14.4)
+zoom hfov<20   n= 106 v=17 B0 44.2(-43.5)  B1 23.2(-18.0)  FT2 77.9(-77.9)  E6 22.1(-18.3)  TF 77.6(-77.6)  U_struct_all 22.2(-18.2)  U_struct_ratio 19.7(-13.5)  U_ft2_all 22.2(-18.2)  U_ft2_ratio 19.7(-13.5)  U_struct_first_all 22.2(-18.2)  U_struct_first_ratio 19.7(-13.5)  U_min_all 22.2(-18.2)  U_min_ratio 19.7(-13.5)  U_max_all 22.2(-18.2)  U_max_ratio 19.7(-13.5)  Uw_struct_all 22.2(-18.6)  Uw_struct_ratio 19.7(-12.5)  Uw_ft2_all 22.2(-18.6)  Uw_ft2_ratio 19.7(-12.5)  Uw_struct_first_all 22.2(-18.6)  Uw_struct_first_ratio 19.7(-12.5)  Uw_min_all 22.2(-18.6)  Uw_min_ratio 19.7(-12.5)  Uw_max_all 22.2(-18.6)  Uw_max_ratio 19.7(-12.5)
+zoom hfov>=40  n=  82 v=15 B0 61.4(+61.4)  B1 7.0(-0.4)  FT2 15.0(-15.0)  E6 7.0(+2.6)  TF 23.7(-23.7)  U_struct_all 7.2(+4.8)  U_struct_ratio 7.0(+2.2)  U_ft2_all 6.8(+4.4)  U_ft2_ratio 6.9(+1.9)  U_struct_first_all 7.2(+4.8)  U_struct_first_ratio 7.0(+2.2)  U_min_all 7.2(+4.8)  U_min_ratio 7.0(+2.2)  U_max_all 7.2(+4.8)  U_max_ratio 7.0(+2.2)  Uw_struct_all 6.9(+4.1)  Uw_struct_ratio 6.9(+1.9)  Uw_ft2_all 6.4(+3.7)  Uw_ft2_ratio 6.9(+1.9)  Uw_struct_first_all 6.9(+4.1)  Uw_struct_first_ratio 6.9(+1.9)  Uw_min_all 6.9(+4.1)  Uw_min_ratio 6.9(+1.9)  Uw_max_all 6.9(+4.1)  Uw_max_ratio 6.9(+1.9)
+all            n= 583 v=51 B0 20.5(-1.3)  B1 14.0(-5.4)  FT2 61.3(-61.3)  E6 11.5(-3.0)  TF 59.9(-59.9)  U_struct_all 11.7(-2.1)  U_struct_ratio 12.8(-1.2)  U_ft2_all 11.4(-2.1)  U_ft2_ratio 12.3(-1.2)  U_struct_first_all 11.7(-2.1)  U_struct_first_ratio 12.8(-1.2)  U_min_all 11.7(-2.1)  U_min_ratio 12.8(-1.2)  U_max_all 11.7(-2.1)  U_max_ratio 12.8(-1.2)  Uw_struct_all 11.7(-2.8)  Uw_struct_ratio 12.8(-1.6)  Uw_ft2_all 11.4(-3.8)  Uw_ft2_ratio 11.7(-2.1)  Uw_struct_first_all 11.7(-2.8)  Uw_struct_first_ratio 12.8(-1.6)  Uw_min_all 11.7(-2.8)  Uw_min_ratio 12.8(-1.6)  Uw_max_all 11.7(-2.8)  Uw_max_ratio 12.8(-1.6)
+IFR_TEST_DONE
+S3_PARTIAL_DONE

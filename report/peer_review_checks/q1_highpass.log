@@ -1,0 +1,10 @@
+A2 (current) | slow +15% over 70 frames | retained 0.001
+A2 (current) | fast +15% within frames 30-39 | retained 0.003
+hp W=9 | slow +15% over 70 frames | retained 0.995
+hp W=9 | fast +15% within frames 30-39 | retained 0.979
+hp W=15 | slow +15% over 70 frames | retained 0.987
+hp W=15 | fast +15% within frames 30-39 | retained 0.948
+hp W=15, no shift | slow +15% over 70 frames | retained 0.992
+hp W=15, no shift | fast +15% within frames 30-39 | retained 0.962
+no shift | slow +15% over 70 frames | retained 0.387
+no shift | fast +15% within frames 30-39 | retained 0.41

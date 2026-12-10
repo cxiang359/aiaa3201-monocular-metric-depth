@@ -1,0 +1,76 @@
+{
+  "A1-so": {
+    "grid": [
+      1,
+      1
+    ],
+    "lam_s": 0.0,
+    "lam_t": 1.0,
+    "solve_s": 15.195176362991333,
+    "fit_shift": false,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.9065775275230408,
+      1.1035271883010864
+    ],
+    "per_frame_mean_scale_pct": 5.092105269432068,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 8.816070953848294e-09,
+    "same_frame_edge_f1_mean": 0.9999999999995001,
+    "flow_s": 0.7460136413574219,
+    "pairs_s": 1.8727779388427734,
+    "n_pairs_px": 376000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --raw_out results/raw/clips/sintel_shaman_3 --out results/figures/part3/multiclip/sintel_shaman_3 --suffix=-so"
+  },
+  "A2-so": {
+    "grid": [
+      6,
+      10
+    ],
+    "lam_s": 1.0,
+    "lam_t": 1.0,
+    "solve_s": 5.214594602584839,
+    "fit_shift": false,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.7585419416427612,
+      1.293134331703186
+    ],
+    "per_frame_mean_scale_pct": 4.422368109226227,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 0.011872758341471848,
+    "same_frame_edge_f1_mean": 0.9998034307994059,
+    "flow_s": 0.7460136413574219,
+    "pairs_s": 1.8727779388427734,
+    "n_pairs_px": 376000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --raw_out results/raw/clips/sintel_shaman_3 --out results/figures/part3/multiclip/sintel_shaman_3 --suffix=-so"
+  },
+  "A3-so": {
+    "base": "A2",
+    "w_max": 0.5,
+    "fuse_s": 1.1103229522705078,
+    "mean_weight_fwd": 0.4102698625350485,
+    "mean_weight_bwd": 0.4064358016666101,
+    "structure_err_mean": 0.012801357844426407,
+    "same_frame_edge_f1_mean": 0.9836747032766294,
+    "flow_s": 0.7460136413574219,
+    "pairs_s": 1.8727779388427734,
+    "n_pairs_px": 376000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --raw_out results/raw/clips/sintel_shaman_3 --out results/figures/part3/multiclip/sintel_shaman_3 --suffix=-so"
+  }
+}

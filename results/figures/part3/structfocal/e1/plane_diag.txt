@@ -1,0 +1,189 @@
+balloon2 t=  0 planes 01 frac 0.23/0.09 alpha 61/26 angle@GT 81.7  f=664
+balloon2 t=  0 planes 02 frac 0.23/0.07 alpha 61/37 angle@GT 76.6  f=852
+balloon2 t=  0 planes 13 frac 0.09/0.06 alpha 26/59 angle@GT 80.4  f=676
+balloon2 t=  0 planes 14 frac 0.09/0.05 alpha 26/55 angle@GT 77.4  f=716
+balloon2 t=  0 planes 23 frac 0.07/0.06 alpha 37/59 angle@GT 76.7  f=810
+balloon2 t=  0 planes 24 frac 0.07/0.05 alpha 37/55 angle@GT 74.6  f=841
+balloon2 t= 10 planes 01 frac 0.11/0.11 alpha 64/17 angle@GT 72.2  f=1047
+balloon2 t= 10 planes 03 frac 0.11/0.07 alpha 64/69 angle@GT 88.7  f=587
+balloon2 t= 10 planes 04 frac 0.11/0.07 alpha 64/24 angle@GT 81.1  f=692
+balloon2 t= 10 planes 12 frac 0.11/0.10 alpha 17/65 angle@GT 72.1  f=1113
+balloon2 t= 10 planes 13 frac 0.11/0.07 alpha 17/69 angle@GT 83.7  f=659
+balloon2 t= 10 planes 23 frac 0.10/0.07 alpha 65/69 angle@GT 87.7  f=482
+balloon2 t= 10 planes 24 frac 0.10/0.07 alpha 65/24 angle@GT 80.9  f=705
+balloon2 t= 10 planes 34 frac 0.07/0.07 alpha 69/24 angle@GT 84.4  f=648
+balloon2 t= 20 planes 01 frac 0.15/0.12 alpha 20/64 angle@GT 73.5  f=965
+balloon2 t= 20 planes 12 frac 0.12/0.11 alpha 64/20 angle@GT 79.4  f=726
+balloon2 t= 20 planes 13 frac 0.12/0.05 alpha 64/18 angle@GT 71.8  f=1073
+balloon2 t= 20 planes 14 frac 0.12/0.06 alpha 64/24 angle@GT 78.5  f=761
+balloon2 t= 30 planes 01 frac 0.18/0.14 alpha 18/67 angle@GT 81.9  f=686
+balloon2 t= 30 planes 04 frac 0.18/0.05 alpha 18/65 angle@GT 81.6  f=680
+balloon2 t= 30 planes 12 frac 0.14/0.11 alpha 67/18 angle@GT 81.1  f=708
+balloon2 t= 30 planes 13 frac 0.14/0.06 alpha 67/26 angle@GT 86.4  f=598
+balloon2 t= 30 planes 24 frac 0.11/0.05 alpha 18/65 angle@GT 80.9  f=695
+balloon2 t= 30 planes 34 frac 0.06/0.05 alpha 26/65 angle@GT 81.4  f=696
+balloon2 t= 40 planes 01 frac 0.21/0.19 alpha 64/21 angle@GT 82.8  f=653
+balloon2 t= 40 planes 02 frac 0.21/0.10 alpha 64/20 angle@GT 82.3  f=663
+balloon2 t= 40 planes 03 frac 0.21/0.07 alpha 64/35 angle@GT 82.5  f=683
+balloon2 t= 40 planes 04 frac 0.21/0.06 alpha 64/22 angle@GT 86.4  f=592
+balloon2 t= 50 planes 01 frac 0.25/0.16 alpha 62/25 angle@GT 84.8  f=612
+balloon2 t= 50 planes 02 frac 0.25/0.09 alpha 62/24 angle@GT 84.0  f=624
+balloon2 t= 50 planes 03 frac 0.25/0.05 alpha 62/15 angle@GT 76.2  f=785
+balloon2 t= 50 planes 14 frac 0.16/0.06 alpha 25/54 angle@GT 77.6  f=704
+balloon2 t= 50 planes 24 frac 0.09/0.06 alpha 24/54 angle@GT 76.8  f=718
+balloon2 t= 50 planes 34 frac 0.05/0.06 alpha 15/54 angle@GT 69.0  f=904
+balloon2 t= 60 planes 01 frac 0.31/0.11 alpha 59/29 angle@GT 87.0  f=577
+balloon2 t= 60 planes 02 frac 0.31/0.07 alpha 59/29 angle@GT 88.0  f=566
+balloon2 t= 60 planes 03 frac 0.31/0.06 alpha 59/48 angle@GT 84.1  f=476
+balloon2 t= 60 planes 14 frac 0.11/0.05 alpha 29/59 angle@GT 87.2  f=575
+balloon2 t= 60 planes 24 frac 0.07/0.05 alpha 29/59 angle@GT 88.0  f=565
+balloon2 t= 60 planes 34 frac 0.06/0.05 alpha 48/59 angle@GT 84.9  f=484
+balloon2 t= 70 planes 02 frac 0.36/0.08 alpha 56/34 angle@GT 90.0  f=543
+balloon2 t= 70 planes 03 frac 0.36/0.06 alpha 56/49 angle@GT 89.8  f=546
+balloon2 t= 70 planes 12 frac 0.10/0.08 alpha 52/34 angle@GT 85.5  f=590
+balloon2 t= 70 planes 13 frac 0.10/0.06 alpha 52/49 angle@GT 86.6  f=588
+balloon2 t= 70 planes 24 frac 0.08/0.05 alpha 34/55 angle@GT 88.6  f=557
+balloon2 t= 70 planes 34 frac 0.06/0.05 alpha 49/55 angle@GT 86.6  f=592
+balloon2 t= 80 planes 03 frac 0.43/0.05 alpha 53/62 angle@GT 88.4  f=572
+balloon2 t= 80 planes 04 frac 0.43/0.06 alpha 53/37 angle@GT 89.3  f=550
+balloon2 t= 80 planes 13 frac 0.09/0.05 alpha 50/62 angle@GT 86.5  f=608
+balloon2 t= 80 planes 14 frac 0.09/0.06 alpha 50/37 angle@GT 86.6  f=577
+balloon2 t= 80 planes 23 frac 0.08/0.05 alpha 52/62 angle@GT 85.9  f=625
+balloon2 t= 80 planes 24 frac 0.08/0.06 alpha 52/37 angle@GT 87.9  f=564
+balloon2 t= 90 planes 01 frac 0.29/0.10 alpha 58/29 angle@GT 86.0  f=588
+balloon2 t= 90 planes 02 frac 0.29/0.09 alpha 58/58 angle@GT 86.8  f=496
+balloon2 t= 90 planes 04 frac 0.29/0.05 alpha 58/24 angle@GT 81.2  f=654
+balloon2 t= 90 planes 13 frac 0.10/0.08 alpha 29/53 angle@GT 81.7  f=637
+balloon2 t= 90 planes 23 frac 0.09/0.08 alpha 58/53 angle@GT 89.0  f=529
+balloon2 t= 90 planes 34 frac 0.08/0.05 alpha 53/24 angle@GT 76.8  f=710
+balloon2 t=100 planes 01 frac 0.22/0.15 alpha 59/26 angle@GT 85.2  f=600
+balloon2 t=100 planes 02 frac 0.22/0.09 alpha 59/44 angle@GT 88.4  f=564
+balloon2 t=100 planes 03 frac 0.22/0.07 alpha 59/20 angle@GT 77.6  f=729
+balloon2 t=100 planes 14 frac 0.15/0.07 alpha 26/63 angle@GT 88.7  f=558
+balloon2 t=100 planes 24 frac 0.09/0.07 alpha 44/63 angle@GT 89.3  f=554
+balloon2 t=100 planes 34 frac 0.07/0.07 alpha 20/63 angle@GT 81.5  f=669
+balloon2 angle median 83.8  f median 643
+crowd2 t=  0 planes 01 frac 0.13/0.13 alpha 71/26 angle@GT 80.9  f=809
+crowd2 t=  0 planes 02 frac 0.13/0.10 alpha 71/17 angle@GT 81.3  f=763
+crowd2 t=  0 planes 03 frac 0.13/0.07 alpha 71/69 angle@GT 84.4  f=1377
+crowd2 t=  0 planes 04 frac 0.13/0.09 alpha 71/66 angle@GT 86.9  f=456
+crowd2 t=  0 planes 13 frac 0.13/0.07 alpha 26/69 angle@GT 86.3  f=495
+crowd2 t=  0 planes 14 frac 0.13/0.09 alpha 26/66 angle@GT 89.0  f=557
+crowd2 t=  0 planes 23 frac 0.10/0.07 alpha 17/69 angle@GT 82.9  f=678
+crowd2 t=  0 planes 24 frac 0.10/0.09 alpha 17/66 angle@GT 78.0  f=793
+crowd2 t= 10 planes 01 frac 0.11/0.11 alpha 24/50 angle@GT 72.8  f=769
+crowd2 t= 10 planes 02 frac 0.11/0.09 alpha 24/52 angle@GT 75.5  f=730
+crowd2 t= 10 planes 04 frac 0.11/0.06 alpha 24/53 angle@GT 76.0  f=724
+crowd2 t= 20 planes 02 frac 0.14/0.07 alpha 27/64 angle@GT 89.1  f=532
+crowd2 t= 20 planes 12 frac 0.08/0.07 alpha 32/64 angle@GT 85.6  f=495
+crowd2 t= 20 planes 23 frac 0.07/0.06 alpha 64/14 angle@GT 73.3  f=950
+crowd2 t= 20 planes 24 frac 0.07/0.07 alpha 64/24 angle@GT 81.9  f=673
+crowd2 t= 30 planes 01 frac 0.20/0.08 alpha 27/73 angle@GT 82.0  f=441
+crowd2 t= 30 planes 03 frac 0.20/0.07 alpha 27/75 angle@GT 81.1  f=922
+crowd2 t= 30 planes 12 frac 0.08/0.07 alpha 73/22 angle@GT 75.1  f=1906
+crowd2 t= 30 planes 13 frac 0.08/0.07 alpha 73/75 angle@GT 87.5  f=437
+crowd2 t= 30 planes 14 frac 0.08/0.06 alpha 73/38 angle@GT 73.3  f=364
+crowd2 t= 30 planes 23 frac 0.07/0.07 alpha 22/75 angle@GT 84.2  f=457
+crowd2 t= 30 planes 34 frac 0.07/0.06 alpha 75/38 angle@GT 89.7  f=549
+crowd2 t= 40 planes 03 frac 0.13/0.06 alpha 17/77 angle@GT 73.1  f=nan
+crowd2 t= 40 planes 13 frac 0.13/0.06 alpha 24/77 angle@GT 83.2  f=825
+crowd2 t= 40 planes 23 frac 0.11/0.06 alpha 12/77 angle@GT 88.9  f=567
+crowd2 t= 40 planes 34 frac 0.06/0.05 alpha 77/19 angle@GT 87.6  f=603
+crowd2 t= 50 planes 04 frac 0.15/0.06 alpha 19/54 angle@GT 70.1  f=867
+crowd2 t= 50 planes 14 frac 0.09/0.06 alpha 18/54 angle@GT 70.0  f=865
+crowd2 t= 50 planes 24 frac 0.07/0.06 alpha 23/54 angle@GT 74.9  f=750
+crowd2 t= 50 planes 34 frac 0.05/0.06 alpha 14/54 angle@GT 67.2  f=948
+crowd2 t= 60 planes 01 frac 0.14/0.09 alpha 15/75 angle@GT 83.3  f=738
+crowd2 t= 60 planes 12 frac 0.09/0.08 alpha 75/43 angle@GT 84.5  f=772
+crowd2 t= 60 planes 13 frac 0.09/0.10 alpha 75/13 angle@GT 86.5  f=622
+crowd2 t= 60 planes 14 frac 0.09/0.05 alpha 75/27 angle@GT 82.6  f=436
+crowd2 t= 70 planes 03 frac 0.19/0.11 alpha 12/75 angle@GT 84.2  f=694
+crowd2 t= 70 planes 13 frac 0.11/0.11 alpha 13/75 angle@GT 86.2  f=628
+crowd2 t= 70 planes 23 frac 0.10/0.11 alpha 5/75 angle@GT 79.3  f=990
+crowd2 t= 70 planes 34 frac 0.11/0.08 alpha 75/22 angle@GT 84.4  f=699
+crowd2 t= 80 planes 02 frac 0.24/0.11 alpha 12/75 angle@GT 85.4  f=661
+crowd2 t= 80 planes 12 frac 0.10/0.11 alpha 9/75 angle@GT 83.7  f=727
+crowd2 t= 80 planes 23 frac 0.11/0.08 alpha 75/8 angle@GT 81.4  f=854
+crowd2 t= 80 planes 24 frac 0.11/0.06 alpha 75/12 angle@GT 85.4  f=660
+crowd2 t= 90 planes 02 frac 0.20/0.10 alpha 12/75 angle@GT 85.9  f=635
+crowd2 t= 90 planes 12 frac 0.12/0.10 alpha 13/75 angle@GT 79.4  f=1001
+crowd2 t= 90 planes 23 frac 0.10/0.08 alpha 75/11 angle@GT 68.1  f=nan
+crowd2 t= 90 planes 24 frac 0.10/0.06 alpha 75/11 angle@GT 83.5  f=722
+crowd2 t=100 planes 02 frac 0.25/0.08 alpha 10/64 angle@GT 65.7  f=2482
+crowd2 t=100 planes 03 frac 0.25/0.10 alpha 10/76 angle@GT 85.9  f=650
+crowd2 t=100 planes 13 frac 0.13/0.10 alpha 9/76 angle@GT 81.6  f=873
+crowd2 t=100 planes 23 frac 0.08/0.10 alpha 64/76 angle@GT 72.3  f=nan
+crowd2 t=100 planes 34 frac 0.10/0.06 alpha 76/13 angle@GT 83.4  f=757
+crowd2 angle median 82.9  f median 723
+person_tracking2 t=  0 planes 01 frac 0.18/0.15 alpha 63/20 angle@GT 82.2  f=659
+person_tracking2 t=  0 planes 02 frac 0.18/0.08 alpha 63/3 angle@GT 66.5  f=1670
+person_tracking2 t=  0 planes 13 frac 0.15/0.06 alpha 20/64 angle@GT 83.1  f=646
+person_tracking2 t=  0 planes 14 frac 0.15/0.06 alpha 20/67 angle@GT 86.2  f=599
+person_tracking2 t=  0 planes 23 frac 0.08/0.06 alpha 3/64 angle@GT 67.2  f=1638
+person_tracking2 t=  0 planes 24 frac 0.08/0.06 alpha 3/67 angle@GT 70.0  f=1519
+person_tracking2 t= 10 planes 01 frac 0.18/0.16 alpha 62/18 angle@GT 79.9  f=698
+person_tracking2 t= 10 planes 02 frac 0.18/0.09 alpha 62/9 angle@GT 71.6  f=976
+person_tracking2 t= 10 planes 03 frac 0.18/0.07 alpha 62/17 angle@GT 79.3  f=713
+person_tracking2 t= 10 planes 14 frac 0.16/0.08 alpha 18/68 angle@GT 85.9  f=609
+person_tracking2 t= 10 planes 24 frac 0.09/0.08 alpha 9/68 angle@GT 77.2  f=863
+person_tracking2 t= 10 planes 34 frac 0.07/0.08 alpha 17/68 angle@GT 84.7  f=632
+person_tracking2 t= 20 planes 01 frac 0.18/0.18 alpha 64/20 angle@GT 83.6  f=635
+person_tracking2 t= 20 planes 02 frac 0.18/0.10 alpha 64/26 angle@GT 86.3  f=594
+person_tracking2 t= 20 planes 03 frac 0.18/0.08 alpha 64/60 angle@GT 86.7  f=633
+person_tracking2 t= 20 planes 04 frac 0.18/0.07 alpha 64/20 angle@GT 83.6  f=637
+person_tracking2 t= 30 planes 01 frac 0.26/0.16 alpha 62/24 angle@GT 84.2  f=622
+person_tracking2 t= 30 planes 02 frac 0.26/0.08 alpha 62/25 angle@GT 85.2  f=607
+person_tracking2 t= 30 planes 03 frac 0.26/0.07 alpha 62/27 angle@GT 86.2  f=592
+person_tracking2 t= 30 planes 04 frac 0.26/0.05 alpha 62/50 angle@GT 88.1  f=576
+person_tracking2 t= 40 planes 01 frac 0.21/0.17 alpha 64/30 angle@GT 87.6  f=576
+person_tracking2 t= 40 planes 02 frac 0.21/0.09 alpha 64/29 angle@GT 88.2  f=567
+person_tracking2 t= 40 planes 04 frac 0.21/0.07 alpha 64/50 angle@GT 84.7  f=665
+person_tracking2 t= 40 planes 13 frac 0.17/0.08 alpha 30/64 angle@GT 87.6  f=575
+person_tracking2 t= 40 planes 23 frac 0.09/0.08 alpha 29/64 angle@GT 88.2  f=567
+person_tracking2 t= 40 planes 34 frac 0.08/0.07 alpha 64/50 angle@GT 84.6  f=666
+person_tracking2 t= 50 planes 01 frac 0.24/0.13 alpha 62/33 angle@GT 84.1  f=632
+person_tracking2 t= 50 planes 02 frac 0.24/0.07 alpha 62/69 angle@GT 76.5  f=nan
+person_tracking2 t= 50 planes 04 frac 0.24/0.07 alpha 62/40 angle@GT 88.9  f=529
+person_tracking2 t= 50 planes 12 frac 0.13/0.07 alpha 33/69 angle@GT 82.7  f=454
+person_tracking2 t= 50 planes 13 frac 0.13/0.08 alpha 33/62 angle@GT 81.5  f=683
+person_tracking2 t= 50 planes 23 frac 0.07/0.08 alpha 69/62 angle@GT 80.2  f=nan
+person_tracking2 t= 50 planes 24 frac 0.07/0.07 alpha 69/40 angle@GT 78.1  f=410
+person_tracking2 t= 50 planes 34 frac 0.08/0.07 alpha 62/40 angle@GT 88.3  f=567
+person_tracking2 t= 60 planes 01 frac 0.25/0.14 alpha 62/64 angle@GT 81.3  f=1049
+person_tracking2 t= 60 planes 03 frac 0.25/0.09 alpha 62/40 angle@GT 84.1  f=640
+person_tracking2 t= 60 planes 12 frac 0.14/0.09 alpha 64/61 angle@GT 84.4  f=741
+person_tracking2 t= 60 planes 13 frac 0.14/0.09 alpha 64/40 angle@GT 80.8  f=446
+person_tracking2 t= 60 planes 23 frac 0.09/0.09 alpha 61/40 angle@GT 81.3  f=702
+person_tracking2 t= 70 planes 01 frac 0.23/0.21 alpha 64/56 angle@GT 80.8  f=915
+person_tracking2 t= 70 planes 02 frac 0.23/0.09 alpha 64/44 angle@GT 87.1  f=592
+person_tracking2 t= 70 planes 04 frac 0.23/0.06 alpha 64/49 angle@GT 88.1  f=514
+person_tracking2 t= 70 planes 12 frac 0.21/0.09 alpha 56/44 angle@GT 85.8  f=500
+person_tracking2 t= 70 planes 13 frac 0.21/0.05 alpha 56/62 angle@GT 79.2  f=1013
+person_tracking2 t= 70 planes 14 frac 0.21/0.06 alpha 56/49 angle@GT 82.1  f=464
+person_tracking2 t= 70 planes 23 frac 0.09/0.05 alpha 44/62 angle@GT 86.0  f=609
+person_tracking2 t= 70 planes 34 frac 0.05/0.06 alpha 62/49 angle@GT 89.1  f=529
+person_tracking2 t= 80 planes 01 frac 0.24/0.23 alpha 51/62 angle@GT 81.8  f=759
+person_tracking2 t= 80 planes 02 frac 0.24/0.09 alpha 51/48 angle@GT 85.5  f=498
+person_tracking2 t= 80 planes 03 frac 0.24/0.09 alpha 51/63 angle@GT 79.0  f=957
+person_tracking2 t= 80 planes 12 frac 0.23/0.09 alpha 62/48 angle@GT 83.7  f=676
+person_tracking2 t= 80 planes 14 frac 0.23/0.05 alpha 62/57 angle@GT 85.2  f=665
+person_tracking2 t= 80 planes 23 frac 0.09/0.09 alpha 48/63 angle@GT 87.6  f=586
+person_tracking2 t= 80 planes 24 frac 0.09/0.05 alpha 48/57 angle@GT 80.1  f=447
+person_tracking2 t= 80 planes 34 frac 0.09/0.05 alpha 63/57 angle@GT 82.0  f=828
+person_tracking2 t= 90 planes 01 frac 0.26/0.21 alpha 45/63 angle@GT 82.6  f=701
+person_tracking2 t= 90 planes 02 frac 0.26/0.07 alpha 45/33 angle@GT 69.3  f=853
+person_tracking2 t= 90 planes 03 frac 0.26/0.08 alpha 45/53 angle@GT 87.3  f=515
+person_tracking2 t= 90 planes 04 frac 0.26/0.08 alpha 45/60 angle@GT 79.6  f=778
+person_tracking2 t= 90 planes 12 frac 0.21/0.07 alpha 63/33 angle@GT 83.6  f=645
+person_tracking2 t= 90 planes 13 frac 0.21/0.08 alpha 63/53 angle@GT 85.4  f=646
+person_tracking2 t= 90 planes 24 frac 0.07/0.08 alpha 33/60 angle@GT 82.0  f=666
+person_tracking2 t= 90 planes 34 frac 0.08/0.08 alpha 53/60 angle@GT 85.0  f=647
+person_tracking2 t=100 planes 01 frac 0.22/0.17 alpha 39/65 angle@GT 83.7  f=665
+person_tracking2 t=100 planes 03 frac 0.22/0.07 alpha 39/65 angle@GT 83.1  f=680
+person_tracking2 t=100 planes 04 frac 0.22/0.07 alpha 39/62 angle@GT 86.1  f=499
+person_tracking2 t=100 planes 12 frac 0.17/0.09 alpha 65/23 angle@GT 75.3  f=915
+person_tracking2 t=100 planes 14 frac 0.17/0.07 alpha 65/62 angle@GT 89.8  f=547
+person_tracking2 t=100 planes 23 frac 0.09/0.07 alpha 23/65 angle@GT 74.8  f=936
+person_tracking2 t=100 planes 24 frac 0.09/0.07 alpha 23/62 angle@GT 80.3  f=693
+person_tracking2 t=100 planes 34 frac 0.07/0.07 alpha 65/62 angle@GT 89.6  f=533
+person_tracking2 angle median 83.7  f median 640

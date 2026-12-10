@@ -1,0 +1,65 @@
+fatal: not a git repository (or any of the parent directories): .git
+{
+  "run_id": "mc_sintel_market_2_da2",
+  "part": "1b",
+  "method": "Depth Anything V2-vits (frame-wise)",
+  "output": "relative depth (affine-invariant inverse depth, larger = nearer)",
+  "repo_commit": "unknown",
+  "upstream_commit": "a561b84",
+  "checkpoint": "data/weights/depth_anything_v2_vits.pth",
+  "frames": "results/raw/clips/sintel_market_2/frames.npz",
+  "num_frames": 50,
+  "frame_hw": [
+    272,
+    640
+  ],
+  "input_size": 518,
+  "precision": "fp32",
+  "latency_ms_mean": 69.97747375629842,
+  "latency_ms_std": 0.7380153268811543,
+  "latency_note": "per frame, model forward incl. resize, after warm-up, cuda-synchronized",
+  "peak_gpu_mem_mb": 421.08935546875,
+  "gpu": "NVIDIA RTX A6000",
+  "torch": "2.1.1+cu121",
+  "cuda": "12.1",
+  "python": "3.10.22",
+  "command": "part1/mono_baseline/run_da2_framewise.py --frames results/raw/clips/sintel_market_2/frames.npz --out_dir results/raw/clips/sintel_market_2/da2 --run_id mc_sintel_market_2_da2",
+  "depth_range": [
+    0.0,
+    8.62043571472168
+  ]
+}
+  0%|          | 0/2 [00:00<?, ?it/s] 50%|█████     | 1/2 [00:01<00:01,  1.68s/it]100%|██████████| 2/2 [00:02<00:00,  1.24s/it]100%|██████████| 2/2 [00:02<00:00,  1.31s/it]
+  0%|          | 0/3 [00:00<?, ?it/s] 33%|███▎      | 1/3 [00:00<00:01,  1.14it/s] 67%|██████▋   | 2/3 [00:01<00:00,  1.15it/s]100%|██████████| 3/3 [00:02<00:00,  1.15it/s]100%|██████████| 3/3 [00:02<00:00,  1.15it/s]
+fatal: not a git repository (or any of the parent directories): .git
+{
+  "run_id": "mc_sintel_market_2_vda",
+  "part": "2b",
+  "method": "Video Depth Anything-vits (offline, relative)",
+  "output": "relative depth, one scale/shift for the whole clip",
+  "repo_commit": "unknown",
+  "upstream_commit": "4f5ae23",
+  "checkpoint": "data/weights/video_depth_anything_vits.pth",
+  "frames": "results/raw/clips/sintel_market_2/frames.npz",
+  "num_frames": 50,
+  "frame_hw": [
+    272,
+    640
+  ],
+  "input_size": 518,
+  "precision": "fp16 (autocast)",
+  "latency_ms_per_frame": 56.24936116859317,
+  "latency_note": "whole clip through infer_video_depth (windows, stitching, resize back) / num_frames, after warm-up",
+  "total_seconds": 2.8124680584296584,
+  "peak_gpu_mem_mb": 2078.080078125,
+  "gpu": "NVIDIA RTX A6000",
+  "torch": "2.1.1+cu121",
+  "cuda": "12.1",
+  "python": "3.10.22",
+  "command": "part2/video_depth/run_vda.py --frames results/raw/clips/sintel_market_2/frames.npz --meta results/raw/clips/sintel_market_2/meta.json --out_dir results/raw/clips/sintel_market_2/vda --run_id mc_sintel_market_2_vda",
+  "depth_range": [
+    0.0,
+    12.245301246643066
+  ]
+}
+CLIP_DONE sintel_market_2

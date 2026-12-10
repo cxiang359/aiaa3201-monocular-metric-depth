@@ -1,0 +1,33 @@
+arkit {'clips': 17, 'k1_accept_rate': 0.014388489208633094, 'k1_abs_logs_median': 0.18540685386403916, 'k1_abs_logs_p95': 0.350371276314606, 'span_median': 0.0, 'span_max': 0.3352861140674416, 'clips_span_ge_log115': 1}
+tum {'clips': 3, 'k1_accept_rate': 0.22988505747126436, 'k1_abs_logs_median': 0.017660028589222016, 'k1_abs_logs_p95': 0.07309527851926309, 'span_median': 0.18870198820499187, 'span_max': 0.49366300951501096, 'clips_span_ge_log115': 2}
+bonn {'clips': 3, 'k1_accept_rate': 0.9770114942528736, 'k1_abs_logs_median': 0.005121505790943353, 'k1_abs_logs_p95': 0.015036898955089542, 'span_median': 0.11505406351929794, 'span_max': 0.21970716290699657, 'clips_span_ge_log115': 1}
+kitti {'clips': 2, 'k1_accept_rate': 0.8448275862068966, 'k1_abs_logs_median': 0.005784315986435615, 'k1_abs_logs_p95': 0.10747007694035227, 'span_median': 0.4889045672648672, 'span_max': 0.8341721109138072, 'clips_span_ge_log115': 2}
+control arkit {'clips': 17, 'span_median': 0.0, 'within_0_10_of_log2': 0}
+control tum {'clips': 3, 'span_median': 0.06262876425063361, 'within_0_10_of_log2': 0}
+control bonn {'clips': 3, 'span_median': 0.6846498975243035, 'within_0_10_of_log2': 2}
+arkit_41069021                     T=20 comp= 1 k1 acc 0/19  span 0.000 (1.000x)
+arkit_41069042                     T=24 comp= 1 k1 acc 0/23  span 0.000 (1.000x)
+arkit_41069048                     T=11 comp= 1 k1 acc 0/10  span 0.000 (1.000x)
+arkit_41142278                     T=24 comp= 1 k1 acc 0/23  span 0.000 (1.000x)
+arkit_42444949                     T=30 comp= 2 k1 acc 2/29  span 0.335 (1.398x)
+arkit_42445021                     T=14 comp= 1 k1 acc 0/13  span 0.000 (1.000x)
+arkit_42446533                     T= 6 comp= 1 k1 acc 0/5  span 0.000 (1.000x)
+arkit_42897501                     T=24 comp= 1 k1 acc 0/23  span 0.000 (1.000x)
+arkit_42899611                     T=14 comp= 1 k1 acc 0/13  span 0.000 (1.000x)
+arkit_45261143                     T=14 comp= 1 k1 acc 0/13  span 0.000 (1.000x)
+arkit_45663149                     T=13 comp= 1 k1 acc 0/12  span 0.000 (1.000x)
+arkit_47115463                     T=13 comp= 1 k1 acc 0/12  span 0.000 (1.000x)
+arkit_47331262                     T=18 comp= 1 k1 acc 0/17  span 0.000 (1.000x)
+arkit_47332005                     T=30 comp= 2 k1 acc 1/29  span 0.036 (1.036x)
+arkit_47333934                     T=21 comp= 2 k1 acc 1/20  span 0.031 (1.031x)
+arkit_47334256                     T= 7 comp= 1 k1 acc 0/6  span 0.000 (1.000x)
+arkit_47429998                     T=12 comp= 1 k1 acc 0/11  span 0.000 (1.000x)
+tum_freiburg3_long_office_household T=30 comp= 3 k1 acc 2/29  span 0.494 (1.638x)
+tum_freiburg3_structure_notexture_far T=30 comp= 2 k1 acc 2/29  span 0.082 (1.085x)
+tum_freiburg3_structure_texture_far T=30 comp=17 k1 acc 16/29  span 0.189 (1.208x)
+bonn_balloon2                      T=30 comp=30 k1 acc 29/29  span 0.115 (1.122x)
+bonn_crowd2                        T=30 comp=29 k1 acc 27/29  span 0.100 (1.105x)
+bonn_person_tracking2              T=30 comp=30 k1 acc 29/29  span 0.220 (1.246x)
+kitti_0005_consecutive30           T=30 comp=30 k1 acc 29/29  span 0.144 (1.154x)
+kitti_0005_every5                  T=30 comp=18 k1 acc 20/29  span 0.834 (2.303x)
+verdict: {'k1_p95': 0.08263057018892771, 'crit_a': False, 'crit_b': False, 'control_fraction_ok': 0.08695652173913043, 'valid': False, 'passed': False}

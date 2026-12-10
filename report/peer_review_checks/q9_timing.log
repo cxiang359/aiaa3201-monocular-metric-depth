@@ -1,0 +1,73 @@
+{
+  "A1": {
+    "grid": [
+      1,
+      1
+    ],
+    "lam_s": 0.0,
+    "lam_t": 1.0,
+    "solve_s": 48.626314640045166,
+    "scale_field_range": [
+      0.9393724203109741,
+      1.0671851634979248
+    ],
+    "per_frame_mean_scale_pct": 2.0624419674277306,
+    "beta_mean_abs": 0.01939581148326397,
+    "structure_err_mean": 1.6547076550853428e-08,
+    "same_frame_edge_f1_mean": 0.9875057363643069,
+    "flow_s": 16.629227876663208,
+    "pairs_s": 2.469947576522827,
+    "n_pairs_px": 536000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out q5/rerun_raw --out q5/rerun_fig"
+  },
+  "A2": {
+    "grid": [
+      6,
+      10
+    ],
+    "lam_s": 1.0,
+    "lam_t": 1.0,
+    "solve_s": 15.729948043823242,
+    "scale_field_range": [
+      0.7937175631523132,
+      1.4581046104431152
+    ],
+    "per_frame_mean_scale_pct": 10.24460569024086,
+    "beta_mean_abs": 0.06303176283836365,
+    "structure_err_mean": 0.015869038057969177,
+    "same_frame_edge_f1_mean": 0.993895315631349,
+    "flow_s": 16.629227876663208,
+    "pairs_s": 2.469947576522827,
+    "n_pairs_px": 536000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out q5/rerun_raw --out q5/rerun_fig"
+  },
+  "A3": {
+    "base": "A2",
+    "w_max": 0.5,
+    "fuse_s": 2.3402199745178223,
+    "mean_weight_fwd": 0.3502796246953633,
+    "mean_weight_bwd": 0.34932174242061115,
+    "structure_err_mean": 0.016620302501853552,
+    "same_frame_edge_f1_mean": 0.9922701290856679,
+    "flow_s": 16.629227876663208,
+    "pairs_s": 2.469947576522827,
+    "n_pairs_px": 536000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out q5/rerun_raw --out q5/rerun_fig"
+  }
+}
+TOTAL_WALL_S 105.52536630630493 PEAK_GPU_MB 186.0166015625

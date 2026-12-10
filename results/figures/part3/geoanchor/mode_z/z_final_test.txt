@@ -1,0 +1,197 @@
+== PZ-A arkit (n=240)
+  B0         focal_abs_mean 0.3109  jf 0.1083  abs_rel 0.3137  delta1 0.3983  rmse 0.4271  t1_jump 0.0986  J1 0.0982
+  B1         focal_abs_mean 0.2949  jf 0.1622  abs_rel 0.3099  delta1 0.4173  rmse 0.4202  t1_jump 0.1566  J1 0.1561
+  B2         focal_abs_mean 0.2949  jf 0.1622  abs_rel 0.3145  delta1 0.4485  rmse 0.4302  t1_jump 0.1623  J1 0.1629
+  B3         focal_abs_mean 0.3154  jf 0.1083  abs_rel 0.3630  delta1 0.4169  rmse 0.4353  t1_jump 0.0986  J1 0.0982
+  FT2        focal_abs_mean 0.0738  jf 0.0562  abs_rel 0.1959  delta1 0.6873  rmse 0.2277  t1_jump 0.0592  J1 0.0597
+  E6         focal_abs_mean 0.1102  jf 0.0869  abs_rel 0.2134  delta1 0.6641  rmse 0.2688  t1_jump 0.0917  J1 0.0916
+  TF         focal_abs_mean 0.0587  jf 0.0094  abs_rel 0.1893  delta1 0.6908  rmse 0.2201  t1_jump 0.0217  J1 0.0231
+  z_l1_s0    focal_abs_mean 0.0587  jf 0.0093  abs_rel 0.1893  delta1 0.6908  rmse 0.2201  t1_jump 0.0217  J1 0.0231
+  z_l2_s0    focal_abs_mean 0.0575  jf 0.0093  abs_rel 0.1884  delta1 0.6929  rmse 0.2192  t1_jump 0.0217  J1 0.0231
+  z_l3_s0    focal_abs_mean 0.0575  jf 0.0093  abs_rel 0.1884  delta1 0.6929  rmse 0.2192  t1_jump 0.0217  J1 0.0231
+  O0         focal_abs_mean 0.2590  jf 0.1083  abs_rel 0.3633  delta1 0.4824  rmse 0.4366  t1_jump 0.0986  J1 0.0982
+  O1         focal_abs_mean 0.0000  jf 0.0000  abs_rel 0.1827  delta1 0.6877  rmse 0.2120  t1_jump 0.0164  J1 0.0177
+  O2         focal_abs_mean 0.0000  jf 0.0000  abs_rel 0.2454  delta1 0.6144  rmse 0.2695  t1_jump 0.0473  J1 0.0492
+== PZ-B bonn (n=40)
+  B0         focal_abs_mean 0.2218  jf 0.1040  abs_rel 0.2167  delta1 0.5066  rmse 0.5118  t1_jump 0.0978
+  B1         focal_abs_mean 0.1871  jf 0.1391  abs_rel 0.1936  delta1 0.6361  rmse 0.4765  t1_jump 0.1336
+  B2         focal_abs_mean 0.1871  jf 0.1391  abs_rel 0.2118  delta1 0.5963  rmse 0.5113  t1_jump 0.1388
+  B3         focal_abs_mean 0.2482  jf 0.1040  abs_rel 0.2562  delta1 0.4816  rmse 0.5871  t1_jump 0.0978
+  FT2        focal_abs_mean 0.0996  jf 0.0734  abs_rel 0.1157  delta1 0.9214  rmse 0.3132  t1_jump 0.0697
+  E6         focal_abs_mean 0.1498  jf 0.0563  abs_rel 0.2410  delta1 0.5432  rmse 0.6327  t1_jump 0.0603
+  TF         focal_abs_mean 0.0565  jf 0.0107  abs_rel 0.0792  delta1 0.9578  rmse 0.2493  t1_jump 0.0164
+  z_l1_s0    focal_abs_mean 0.0565  jf 0.0106  abs_rel 0.0793  delta1 0.9576  rmse 0.2497  t1_jump 0.0165
+  z_l2_s0    focal_abs_mean 0.0541  jf 0.0107  abs_rel 0.0805  delta1 0.9571  rmse 0.2530  t1_jump 0.0165
+  z_l3_s0    focal_abs_mean 0.0541  jf 0.0107  abs_rel 0.0805  delta1 0.9571  rmse 0.2530  t1_jump 0.0165
+  O0         focal_abs_mean 0.2460  jf 0.1040  abs_rel 0.2944  delta1 0.5658  rmse 0.7125  t1_jump 0.0978
+  O1         focal_abs_mean 0.0000  jf 0.0000  abs_rel 0.0972  delta1 0.9587  rmse 0.3047  t1_jump 0.0113
+  O2         focal_abs_mean 0.0000  jf 0.0000  abs_rel 0.1128  delta1 0.9380  rmse 0.3197  t1_jump 0.0233
+== PZ-D arkit (n=20)
+  B0         focal_abs_mean 0.3009  jf 0.0000  abs_rel 0.3843  delta1 0.1515  rmse 0.5977  t1_jump 0.0012  J1 0.0015
+  B1         focal_abs_mean 0.3014  jf 0.0484  abs_rel 0.3812  delta1 0.1766  rmse 0.5836  t1_jump 0.0486  J1 0.0486
+  B2         focal_abs_mean 0.3014  jf 0.0484  abs_rel 0.3666  delta1 0.1747  rmse 0.5529  t1_jump 0.0487  J1 0.0488
+  B3         focal_abs_mean 0.1224  jf 0.0000  abs_rel 0.2482  delta1 0.6145  rmse 0.3206  t1_jump 0.0012  J1 0.0015
+  FT2        focal_abs_mean 0.0763  jf 0.0203  abs_rel 0.2044  delta1 0.6737  rmse 0.2652  t1_jump 0.0203  J1 0.0204
+  E6         focal_abs_mean 0.3014  jf 0.0484  abs_rel 0.3812  delta1 0.1766  rmse 0.5836  t1_jump 0.0486  J1 0.0486
+  TF         focal_abs_mean 0.0748  jf 0.0008  abs_rel 0.2040  delta1 0.6726  rmse 0.2644  t1_jump 0.0018  J1 0.0021
+  z_l1_s0    focal_abs_mean 0.0748  jf 0.0007  abs_rel 0.2040  delta1 0.6726  rmse 0.2644  t1_jump 0.0018  J1 0.0021
+  z_l2_s0    focal_abs_mean 0.0747  jf 0.0007  abs_rel 0.2040  delta1 0.6730  rmse 0.2643  t1_jump 0.0018  J1 0.0021
+  z_l3_s0    focal_abs_mean 0.0747  jf 0.0007  abs_rel 0.2040  delta1 0.6730  rmse 0.2643  t1_jump 0.0018  J1 0.0021
+  O0         focal_abs_mean 0.0000  jf 0.0000  abs_rel 0.2201  delta1 0.7602  rmse 0.2479  t1_jump 0.0012  J1 0.0015
+  O1         focal_abs_mean 0.0000  jf 0.0000  abs_rel 0.2201  delta1 0.7602  rmse 0.2479  t1_jump 0.0012  J1 0.0015
+  O2         focal_abs_mean 0.0000  jf 0.0000  abs_rel 0.2206  delta1 0.7608  rmse 0.2642  t1_jump 0.0140  J1 0.0149
+== all all (n=300)
+  B0         focal_abs_mean 0.2984  jf 0.1005  abs_rel 0.3055  delta1 0.3963  rmse 0.4498  t1_jump 0.0920  J1 0.0908
+  B1         focal_abs_mean 0.2810  jf 0.1515  abs_rel 0.2992  delta1 0.4304  rmse 0.4386  t1_jump 0.1463  J1 0.1478
+  B2         focal_abs_mean 0.2810  jf 0.1515  abs_rel 0.3042  delta1 0.4499  rmse 0.4492  t1_jump 0.1516  J1 0.1541
+  B3         focal_abs_mean 0.2936  jf 0.1005  abs_rel 0.3411  delta1 0.4387  rmse 0.4479  t1_jump 0.0920  J1 0.0908
+  FT2        focal_abs_mean 0.0774  jf 0.0561  abs_rel 0.1858  delta1 0.7176  rmse 0.2416  t1_jump 0.0580  J1 0.0566
+  E6         focal_abs_mean 0.1282  jf 0.0803  abs_rel 0.2282  delta1 0.6155  rmse 0.3383  t1_jump 0.0846  J1 0.0883
+  TF         focal_abs_mean 0.0594  jf 0.0090  abs_rel 0.1756  delta1 0.7252  rmse 0.2269  t1_jump 0.0196  J1 0.0215
+  z_l1_s0    focal_abs_mean 0.0594  jf 0.0089  abs_rel 0.1756  delta1 0.7252  rmse 0.2270  t1_jump 0.0197  J1 0.0215
+  z_l2_s0    focal_abs_mean 0.0582  jf 0.0089  abs_rel 0.1751  delta1 0.7268  rmse 0.2267  t1_jump 0.0197  J1 0.0215
+  z_l3_s0    focal_abs_mean 0.0582  jf 0.0089  abs_rel 0.1751  delta1 0.7268  rmse 0.2267  t1_jump 0.0197  J1 0.0215
+  O0         focal_abs_mean 0.2400  jf 0.1005  abs_rel 0.3445  delta1 0.5120  rmse 0.4608  t1_jump 0.0920  J1 0.0908
+  O1         focal_abs_mean 0.0000  jf 0.0000  abs_rel 0.1738  delta1 0.7287  rmse 0.2267  t1_jump 0.0147  J1 0.0164
+  O2         focal_abs_mean 0.0000  jf 0.0000  abs_rel 0.2260  delta1 0.6673  rmse 0.2759  t1_jump 0.0419  J1 0.0466
+{
+ "final_method": "z_l2_s0",
+ "ZV4_abs_rel_vs_B0_pct": -39.92503261021398,
+ "ZV4_pass": true,
+ "ZV5_pass": true,
+ "ZV6_pass": true,
+ "ZV7_focal_vs_TF_pct": -1.96463636712767,
+ "ZV7_pass": false,
+ "PZ-D_not_worse_than_B1": true,
+ "ZV9_PZ-B": {
+  "z_l2_s0": {
+   "focal_abs_mean": 0.05414332840690633,
+   "focal_abs_median_frame": 0.04474714156198076,
+   "focal_signed_mean": -0.042472752102156994,
+   "jf": 0.010701502026386358,
+   "d10": 0.875,
+   "d25": 0.9861111111111112,
+   "abs_rel": 0.08051502823509815,
+   "n_abs_rel": 40,
+   "delta1": 0.9570765732758304,
+   "n_delta1": 40,
+   "rmse": 0.25297687742417185,
+   "n_rmse": 40,
+   "scale_bias": 0.05257020329293133,
+   "n_scale_bias": 40,
+   "t1_jump": 0.016548329180984332,
+   "n_t1_jump": 40,
+   "t1_max": 0.05307477018619193,
+   "n_t1_max": 40,
+   "t1_std": 0.029857623978100246,
+   "n_t1_std": 40,
+   "n_depth": 40
+  },
+  "B0": {
+   "focal_abs_mean": 0.22183592740199326,
+   "focal_abs_median_frame": 0.21686570506042468,
+   "focal_signed_mean": -0.11227834364385496,
+   "jf": 0.10397207708399177,
+   "d10": 0.20555555555555555,
+   "d25": 0.5833333333333334,
+   "abs_rel": 0.21667509980067426,
+   "n_abs_rel": 40,
+   "delta1": 0.5065647061986086,
+   "n_delta1": 40,
+   "rmse": 0.5118427700164215,
+   "n_rmse": 40,
+   "scale_bias": 0.14646128736790445,
+   "n_scale_bias": 40,
+   "t1_jump": 0.09776357999030413,
+   "n_t1_jump": 40,
+   "t1_max": 0.21839971290531618,
+   "n_t1_max": 40,
+   "t1_std": 0.23226173172436088,
+   "n_t1_std": 40,
+   "n_depth": 40
+  },
+  "B1": {
+   "focal_abs_mean": 0.1871421767821327,
+   "focal_abs_median_frame": 0.1798733220968185,
+   "focal_signed_mean": -0.08083705938460031,
+   "jf": 0.13910821837405254,
+   "d10": 0.26944444444444443,
+   "d25": 0.7194444444444444,
+   "abs_rel": 0.193648823628803,
+   "n_abs_rel": 40,
+   "delta1": 0.6360976668191003,
+   "n_delta1": 40,
+   "rmse": 0.4765409299732474,
+   "n_rmse": 40,
+   "scale_bias": 0.11094236545646027,
+   "n_scale_bias": 40,
+   "t1_jump": 0.1336429566678063,
+   "n_t1_jump": 40,
+   "t1_max": 0.3409344791553612,
+   "n_t1_max": 40,
+   "t1_std": 0.20225131926623016,
+   "n_t1_std": 40,
+   "n_depth": 40
+  }
+ }
+}
+  PZ-A B0 vs B0 abs_rel: +0.0% [+0.0, +0.0]
+  PZ-A B0 vs B1 abs_rel: +1.2% [-4.5, +6.7]
+  PZ-A B0 vs B1 focal: +5.4% [+0.8, +10.3]
+  PZ-A B1 vs B0 abs_rel: -1.2% [-6.2, +4.7]
+  PZ-A B1 vs B1 abs_rel: +0.0% [+0.0, +0.0]
+  PZ-A B1 vs B1 focal: +0.0% [+0.0, +0.0]
+  PZ-A B2 vs B0 abs_rel: +0.2% [-6.3, +8.0]
+  PZ-A B2 vs B1 abs_rel: +1.5% [-2.0, +5.1]
+  PZ-A B2 vs B1 focal: +0.0% [+0.0, +0.0]
+  PZ-A B3 vs B0 abs_rel: +15.7% [+4.5, +29.2]
+  PZ-A B3 vs B1 abs_rel: +17.1% [+4.5, +31.2]
+  PZ-A B3 vs B1 focal: +7.0% [-1.1, +16.5]
+  PZ-A FT2 vs B0 abs_rel: -37.5% [-45.7, -28.2]
+  PZ-A FT2 vs B1 abs_rel: -36.8% [-43.9, -28.6]
+  PZ-A FT2 vs B1 focal: -75.0% [-77.3, -72.4]
+  PZ-A E6 vs B0 abs_rel: -32.0% [-39.0, -24.2]
+  PZ-A E6 vs B1 abs_rel: -31.2% [-36.9, -25.0]
+  PZ-A E6 vs B1 focal: -62.6% [-67.1, -58.1]
+  PZ-A TF vs B0 abs_rel: -39.6% [-47.5, -30.5]
+  PZ-A TF vs B1 abs_rel: -38.9% [-45.9, -30.9]
+  PZ-A TF vs B1 focal: -80.1% [-82.3, -77.7]
+  PZ-A z_l1_s0 vs B0 abs_rel: -39.6% [-47.5, -30.5]
+  PZ-A z_l1_s0 vs B1 abs_rel: -38.9% [-45.9, -30.9]
+  PZ-A z_l1_s0 vs B1 focal: -80.1% [-82.3, -77.7]
+  PZ-A z_l2_s0 vs B0 abs_rel: -39.9% [-47.8, -30.8]
+  PZ-A z_l2_s0 vs B1 abs_rel: -39.2% [-46.2, -31.2]
+  PZ-A z_l2_s0 vs B1 focal: -80.5% [-82.6, -78.1]
+  PZ-A z_l3_s0 vs B0 abs_rel: -39.9% [-47.8, -30.8]
+  PZ-A z_l3_s0 vs B1 abs_rel: -39.2% [-46.2, -31.2]
+  PZ-A z_l3_s0 vs B1 focal: -80.5% [-82.6, -78.1]
+  PZ-B B0 vs B0 abs_rel: +0.0% [+0.0, +0.0]
+  PZ-B B0 vs B1 abs_rel: +11.9% [+9.7, +15.5]
+  PZ-B B0 vs B1 focal: +18.5% [+14.7, +22.6]
+  PZ-B B1 vs B0 abs_rel: -10.6% [-13.4, -8.8]
+  PZ-B B1 vs B1 abs_rel: +0.0% [+0.0, +0.0]
+  PZ-B B1 vs B1 focal: +0.0% [+0.0, +0.0]
+  PZ-B B2 vs B0 abs_rel: -2.2% [-10.2, +8.7]
+  PZ-B B2 vs B1 abs_rel: +9.4% [+2.8, +19.7]
+  PZ-B B2 vs B1 focal: +0.0% [+0.0, +0.0]
+  PZ-B B3 vs B0 abs_rel: +18.2% [+0.1, +35.4]
+  PZ-B B3 vs B1 abs_rel: +32.3% [+14.4, +48.6]
+  PZ-B B3 vs B1 focal: +32.6% [+20.2, +44.4]
+  PZ-B FT2 vs B0 abs_rel: -46.6% [-54.0, -39.7]
+  PZ-B FT2 vs B1 abs_rel: -40.3% [-47.4, -33.8]
+  PZ-B FT2 vs B1 focal: -46.8% [-53.0, -40.9]
+  PZ-B E6 vs B0 abs_rel: +11.2% [-2.6, +26.4]
+  PZ-B E6 vs B1 abs_rel: +24.4% [+7.1, +41.1]
+  PZ-B E6 vs B1 focal: -20.0% [-26.8, -12.4]
+  PZ-B TF vs B0 abs_rel: -63.5% [-67.9, -58.5]
+  PZ-B TF vs B1 abs_rel: -59.1% [-63.9, -53.7]
+  PZ-B TF vs B1 focal: -69.8% [-77.7, -62.3]
+  PZ-B z_l1_s0 vs B0 abs_rel: -63.4% [-67.8, -58.3]
+  PZ-B z_l1_s0 vs B1 abs_rel: -59.1% [-63.9, -53.6]
+  PZ-B z_l1_s0 vs B1 focal: -69.8% [-77.7, -62.3]
+  PZ-B z_l2_s0 vs B0 abs_rel: -62.8% [-66.7, -58.2]
+  PZ-B z_l2_s0 vs B1 abs_rel: -58.4% [-63.0, -53.5]
+  PZ-B z_l2_s0 vs B1 focal: -71.1% [-78.7, -63.8]
+  PZ-B z_l3_s0 vs B0 abs_rel: -62.8% [-66.7, -58.2]
+  PZ-B z_l3_s0 vs B1 abs_rel: -58.4% [-63.0, -53.5]
+  PZ-B z_l3_s0 vs B1 focal: -71.1% [-78.7, -63.8]

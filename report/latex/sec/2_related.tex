@@ -1,0 +1,29 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Stereo geometry.}
+Semi-Global Matching~\cite{hirschmuller2008sgm} aggregates matching costs along several 1-D paths and remains a strong classical baseline; OpenCV~\cite{bradski2000opencv} provides the StereoSGBM variant we use.
+Benchmarks such as KITTI~\cite{geiger2012kitti} and Middlebury~\cite{scharstein2014middlebury} measure disparity error against calibrated ground truth, and RGB-D benchmarks such as TUM RGB-D~\cite{sturm2012tum} and NYU Depth V2~\cite{silberman2012nyu} provide sensor depth for indoor scenes.
+In stereo, metric scale comes from the focal length and baseline, which motivates our focus on the camera in monocular depth.
+
+\paragraph{Relative monocular depth.}
+MiDaS~\cite{ranftl2022midas} trains on mixed datasets with a scale- and shift-invariant loss, and DPT~\cite{ranftl2021dpt} introduces a vision-transformer backbone for dense prediction.
+Depth Anything~\cite{yang2024depthanything} scales training with pseudo-labeled images, and Depth Anything V2~\cite{yang2024depthanythingv2} replaces real labels with synthetic ones for sharper output.
+These models predict affine-invariant depth, so meters and frame-to-frame scale are left undetermined.
+
+\paragraph{Metric monocular depth.}
+UniDepth~\cite{piccinelli2024unidepth} and UniDepthV2~\cite{piccinelli2025unidepthv2} predict a camera representation together with depth, Depth Pro~\cite{bochkovskii2025depthpro} adds a dedicated focal-length head, and UniK3D~\cite{piccinelli2025unik3d} generalizes to arbitrary camera models.
+Depth Pro 2~\cite{hu2026depthpro2} processes images and videos with one network, reports strong single-image and video metric accuracy, and shows a clear drop when ground-truth intrinsics are withheld.
+MoGe-2~\cite{wang2025moge2} and MetricAnything~\cite{metricanything2026} predict metric point maps.
+We do not modify any of these networks; we use three of them as frozen sources of evidence about scale.
+
+\paragraph{Cameras and scale.}
+Single-image calibration methods such as GeoCalib~\cite{veicht2024geocalib} estimate intrinsics from geometric cues.
+MegaSaM~\cite{li2025megasam} initializes video focal length with the median of per-frame estimates before bundle adjustment.
+Recent work reports that metric models confuse digital zoom with moving closer~\cite{zoominscaleout2026}, and InFlux~\cite{influx2025} benchmarks videos whose intrinsics change.
+Our analysis in \cref{sec:focal_only} relates to this line of work: correcting the focal length alone does not always correct metric depth.
+
+\paragraph{Video depth and motion.}
+RAFT~\cite{teed2020raft} estimates dense optical flow, which we use to measure flicker.
+Video Depth Anything~\cite{chen2025vda} adds temporal attention to Depth Anything V2 and stitches 32-frame windows into long, consistent videos.
+\coscale is a single-image method; we discuss its behavior on video as a limitation.

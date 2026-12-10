@@ -1,0 +1,73 @@
+{
+  "status": "complete",
+  "selected_name": "affine__guided_r4",
+  "parameters": {
+    "a": 0.9833654577912417,
+    "b": -0.07058764748075409
+  },
+  "filter": {
+    "name": "guided_r4",
+    "radius": 4,
+    "epsilon": 0.001,
+    "blend": 0.5
+  },
+  "test_images": 654,
+  "fitting_images": 654,
+  "validation_images": 141,
+  "methods": {
+    "raw": {
+      "absrel": 0.1109227069129996,
+      "rmse_m": 0.39310300469882536,
+      "delta1": 0.8944884969859935,
+      "edge_precision": 0.7662571167805392,
+      "edge_recall": 0.39603654533949073,
+      "edge_f1": 0.5002343504749186,
+      "postprocess_ms": 1.264904434113608
+    },
+    "round1": {
+      "absrel": 0.1032038822197598,
+      "rmse_m": 0.3888341134061365,
+      "delta1": 0.8977986740524696,
+      "edge_precision": 0.7640332266328285,
+      "edge_recall": 0.3882902491274883,
+      "edge_f1": 0.49330611653717715,
+      "postprocess_ms": 1.1465854742587402
+    },
+    "round2_calibration_only": {
+      "absrel": 0.10119564573192047,
+      "rmse_m": 0.3900299150418277,
+      "delta1": 0.8987151374095748,
+      "edge_precision": 0.7641661956406521,
+      "edge_recall": 0.3918746731012707,
+      "edge_f1": 0.4964715959821998,
+      "postprocess_ms": 1.1136539753062569
+    },
+    "round2_filter_only": {
+      "absrel": 0.11086780549831292,
+      "rmse_m": 0.391212379371092,
+      "delta1": 0.8945880943151261,
+      "edge_precision": 0.7595121193538784,
+      "edge_recall": 0.3417940991044003,
+      "edge_f1": 0.4490816699413479,
+      "postprocess_ms": 9.74825183454305
+    },
+    "round2_combined": {
+      "absrel": 0.10107112517693305,
+      "rmse_m": 0.3881718485043344,
+      "delta1": 0.8989590127410744,
+      "edge_precision": 0.757147645569009,
+      "edge_recall": 0.33721199959193426,
+      "edge_f1": 0.4444517075711111,
+      "postprocess_ms": 9.735635320947218
+    }
+  },
+  "relative_absrel_reduction_vs_raw_percent": 8.881483341182323,
+  "relative_absrel_reduction_vs_round1_percent": 2.0665473012781774,
+  "improved_vs_raw": 392,
+  "worsened_vs_raw": 262,
+  "improved_vs_round1": 368,
+  "worsened_vs_round1": 286,
+  "frozen_method_sha256": "f16d0933bf4066b437da993d648c85b742e8bd1743e15cedb6159bd7a7622b70",
+  "source_sha256": "ea4280acc1b6c8348027712fb908766b0618ed5c5ce2c7b00e886afc27a7494d",
+  "timing_note": "Single CPU transform call per image; includes copies/calibration/refinement, excludes model, I/O and metrics; descriptive, not used for candidate selection."
+}

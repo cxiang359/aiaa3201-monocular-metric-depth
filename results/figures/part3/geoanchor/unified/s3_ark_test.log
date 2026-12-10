@@ -1,0 +1,93 @@
+=== V s3 11:13:42
+V s3: 54 clips with GT (0 skipped without GT)
+group            n                    dp2                   r0                  ft2                   gt             U_struct                U_ft2       U_struct_first                U_min                U_max
+arkit 1.0x       18    0.126 0.861 0.175  0.145 0.818 0.188  0.132 0.847 0.178  0.130 0.844 0.173  0.145 0.818 0.188  0.127 0.861 0.177  0.146 0.818 0.190  0.146 0.818 0.190  0.146 0.818 0.190
+arkit 1.5x       18    0.337 0.182 0.475  0.201 0.689 0.257  0.162 0.762 0.223  0.177 0.749 0.222  0.201 0.689 0.257  0.195 0.702 0.253  0.201 0.689 0.257  0.198 0.685 0.261  0.198 0.706 0.250
+arkit 2.0x       18    0.476 0.059 0.659  0.236 0.521 0.339  0.227 0.667 0.287  0.225 0.670 0.280  0.236 0.521 0.339  0.248 0.627 0.304  0.236 0.521 0.339  0.236 0.521 0.339  0.248 0.627 0.304
+pooled           54    0.313 0.367 0.436  0.194 0.676 0.261  0.174 0.759 0.229  0.177 0.754 0.225  0.194 0.676 0.261  0.190 0.730 0.245  0.195 0.676 0.262  0.194 0.675 0.263  0.197 0.717 0.248
+=== Z s3 11:15:39
+== PZ-A arkit (n=36)
+  B0                     focal_abs_mean 0.3313  jf 0.1083  abs_rel 0.3086  delta1 0.4241  rmse 0.2800  t1_jump 0.0979  J1 0.0977
+  B1                     focal_abs_mean 0.3020  jf 0.1636  abs_rel 0.3060  delta1 0.4379  rmse 0.2721  t1_jump 0.1600  J1 0.1601
+  B2                     focal_abs_mean 0.3020  jf 0.1636  abs_rel 0.3546  delta1 0.4416  rmse 0.3270  t1_jump 0.1757  J1 0.1767
+  FT2                    focal_abs_mean 0.0820  jf 0.0608  abs_rel 0.3294  delta1 0.4378  rmse 0.2490  t1_jump 0.0662  J1 0.0667
+  E6                     focal_abs_mean 0.1288  jf 0.0981  abs_rel 0.2866  delta1 0.5443  rmse 0.2271  t1_jump 0.1007  J1 0.1013
+  TF                     focal_abs_mean 0.0667  jf 0.0169  abs_rel 0.3242  delta1 0.4329  rmse 0.2442  t1_jump 0.0314  J1 0.0324
+  U_struct_all           focal_abs_mean 0.1359  jf 0.0557  abs_rel 0.3524  delta1 0.4430  rmse 0.2740  t1_jump 0.0643  J1 0.0656
+  U_struct_ratio         focal_abs_mean 0.1626  jf 0.0931  abs_rel 0.3740  delta1 0.4428  rmse 0.3055  t1_jump 0.0986  J1 0.0996
+  U_ft2_all              focal_abs_mean 0.1098  jf 0.0540  abs_rel 0.2971  delta1 0.4835  rmse 0.2295  t1_jump 0.0626  J1 0.0638
+  U_ft2_ratio            focal_abs_mean 0.1374  jf 0.0932  abs_rel 0.3189  delta1 0.4825  rmse 0.2614  t1_jump 0.0984  J1 0.0995
+  U_struct_first_all     focal_abs_mean 0.1367  jf 0.0557  abs_rel 0.3603  delta1 0.4173  rmse 0.2807  t1_jump 0.0643  J1 0.0656
+  U_struct_first_ratio   focal_abs_mean 0.1631  jf 0.0924  abs_rel 0.3820  delta1 0.4171  rmse 0.3123  t1_jump 0.0979  J1 0.0991
+  U_min_all              focal_abs_mean 0.1234  jf 0.0557  abs_rel 0.3466  delta1 0.4450  rmse 0.2709  t1_jump 0.0643  J1 0.0656
+  U_min_ratio            focal_abs_mean 0.1503  jf 0.0928  abs_rel 0.3684  delta1 0.4448  rmse 0.3025  t1_jump 0.0984  J1 0.0995
+  U_max_all              focal_abs_mean 0.1387  jf 0.0553  abs_rel 0.3620  delta1 0.4153  rmse 0.2820  t1_jump 0.0639  J1 0.0651
+  U_max_ratio            focal_abs_mean 0.1651  jf 0.0919  abs_rel 0.3838  delta1 0.4151  rmse 0.3137  t1_jump 0.0974  J1 0.0987
+  Uw_struct_all          focal_abs_mean 0.1637  jf 0.0551  abs_rel 0.3361  delta1 0.5009  rmse 0.2882  t1_jump 0.0637  J1 0.0650
+  Uw_struct_ratio        focal_abs_mean 0.1816  jf 0.0976  abs_rel 0.3559  delta1 0.4861  rmse 0.3118  t1_jump 0.1023  J1 0.1032
+  Uw_ft2_all             focal_abs_mean 0.1381  jf 0.0550  abs_rel 0.2781  delta1 0.5529  rmse 0.2261  t1_jump 0.0636  J1 0.0649
+  Uw_ft2_ratio           focal_abs_mean 0.1574  jf 0.0999  abs_rel 0.3001  delta1 0.5376  rmse 0.2528  t1_jump 0.1044  J1 0.1058
+  Uw_struct_first_all    focal_abs_mean 0.1607  jf 0.0558  abs_rel 0.3482  delta1 0.4557  rmse 0.2972  t1_jump 0.0644  J1 0.0656
+  Uw_struct_first_ratio  focal_abs_mean 0.1788  jf 0.0960  abs_rel 0.3677  delta1 0.4453  rmse 0.3207  t1_jump 0.1017  J1 0.1030
+  Uw_min_all             focal_abs_mean 0.1589  jf 0.0552  abs_rel 0.3444  delta1 0.4584  rmse 0.2920  t1_jump 0.0638  J1 0.0651
+  Uw_min_ratio           focal_abs_mean 0.1776  jf 0.0945  abs_rel 0.3647  delta1 0.4477  rmse 0.3164  t1_jump 0.1002  J1 0.1015
+  Uw_max_all             focal_abs_mean 0.1616  jf 0.0556  abs_rel 0.3489  delta1 0.4556  rmse 0.2976  t1_jump 0.0642  J1 0.0654
+  Uw_max_ratio           focal_abs_mean 0.1797  jf 0.0958  abs_rel 0.3683  delta1 0.4453  rmse 0.3211  t1_jump 0.1015  J1 0.1028
+  O1                     focal_abs_mean 0.0000  jf 0.0000  abs_rel 0.2954  delta1 0.5115  rmse 0.2244  t1_jump 0.0207  J1 0.0219
+== PZ-D arkit (n=18)
+  B0                     focal_abs_mean 0.3528  jf 0.0000  abs_rel 0.2280  delta1 0.4866  rmse 0.2566  t1_jump 0.0016  J1 0.0020
+  B1                     focal_abs_mean 0.3526  jf 0.0565  abs_rel 0.2278  delta1 0.5094  rmse 0.2529  t1_jump 0.0565  J1 0.0566
+  B2                     focal_abs_mean 0.3526  jf 0.0565  abs_rel 0.2331  delta1 0.5415  rmse 0.2564  t1_jump 0.0653  J1 0.0651
+  FT2                    focal_abs_mean 0.0901  jf 0.0375  abs_rel 0.3332  delta1 0.4808  rmse 0.2607  t1_jump 0.0376  J1 0.0375
+  E6                     focal_abs_mean 0.3526  jf 0.0565  abs_rel 0.2278  delta1 0.5094  rmse 0.2529  t1_jump 0.0565  J1 0.0566
+  TF                     focal_abs_mean 0.0874  jf 0.0106  abs_rel 0.3317  delta1 0.4811  rmse 0.2590  t1_jump 0.0118  J1 0.0120
+  U_struct_all           focal_abs_mean 0.2695  jf 0.0326  abs_rel 0.2220  delta1 0.5757  rmse 0.2518  t1_jump 0.0336  J1 0.0339
+  U_struct_ratio         focal_abs_mean 0.2667  jf 0.0465  abs_rel 0.2195  delta1 0.5787  rmse 0.2479  t1_jump 0.0468  J1 0.0469
+  U_ft2_all              focal_abs_mean 0.1306  jf 0.0326  abs_rel 0.3307  delta1 0.3999  rmse 0.2578  t1_jump 0.0336  J1 0.0339
+  U_ft2_ratio            focal_abs_mean 0.1306  jf 0.0326  abs_rel 0.3307  delta1 0.3999  rmse 0.2578  t1_jump 0.0336  J1 0.0339
+  U_struct_first_all     focal_abs_mean 0.1310  jf 0.0326  abs_rel 0.3394  delta1 0.3990  rmse 0.2675  t1_jump 0.0336  J1 0.0339
+  U_struct_first_ratio   focal_abs_mean 0.1310  jf 0.0326  abs_rel 0.3394  delta1 0.3990  rmse 0.2675  t1_jump 0.0336  J1 0.0339
+  U_min_all              focal_abs_mean 0.1368  jf 0.0326  abs_rel 0.3336  delta1 0.3999  rmse 0.2600  t1_jump 0.0336  J1 0.0339
+  U_min_ratio            focal_abs_mean 0.1368  jf 0.0326  abs_rel 0.3336  delta1 0.3999  rmse 0.2600  t1_jump 0.0336  J1 0.0339
+  U_max_all              focal_abs_mean 0.1248  jf 0.0326  abs_rel 0.3365  delta1 0.3990  rmse 0.2653  t1_jump 0.0336  J1 0.0339
+  U_max_ratio            focal_abs_mean 0.1248  jf 0.0326  abs_rel 0.3365  delta1 0.3990  rmse 0.2653  t1_jump 0.0336  J1 0.0339
+  Uw_struct_all          focal_abs_mean 0.2906  jf 0.0326  abs_rel 0.2400  delta1 0.5225  rmse 0.2713  t1_jump 0.0336  J1 0.0339
+  Uw_struct_ratio        focal_abs_mean 0.2888  jf 0.0494  abs_rel 0.2392  delta1 0.5284  rmse 0.2696  t1_jump 0.0497  J1 0.0498
+  Uw_ft2_all             focal_abs_mean 0.1203  jf 0.0326  abs_rel 0.3315  delta1 0.3864  rmse 0.2603  t1_jump 0.0336  J1 0.0339
+  Uw_ft2_ratio           focal_abs_mean 0.1203  jf 0.0326  abs_rel 0.3315  delta1 0.3864  rmse 0.2603  t1_jump 0.0336  J1 0.0339
+  Uw_struct_first_all    focal_abs_mean 0.1276  jf 0.0326  abs_rel 0.3426  delta1 0.3885  rmse 0.2750  t1_jump 0.0336  J1 0.0339
+  Uw_struct_first_ratio  focal_abs_mean 0.1276  jf 0.0326  abs_rel 0.3426  delta1 0.3885  rmse 0.2750  t1_jump 0.0336  J1 0.0339
+  Uw_min_all             focal_abs_mean 0.1284  jf 0.0326  abs_rel 0.3303  delta1 0.3885  rmse 0.2563  t1_jump 0.0336  J1 0.0339
+  Uw_min_ratio           focal_abs_mean 0.1284  jf 0.0326  abs_rel 0.3303  delta1 0.3885  rmse 0.2563  t1_jump 0.0336  J1 0.0339
+  Uw_max_all             focal_abs_mean 0.1195  jf 0.0326  abs_rel 0.3438  delta1 0.3863  rmse 0.2790  t1_jump 0.0336  J1 0.0339
+  Uw_max_ratio           focal_abs_mean 0.1195  jf 0.0326  abs_rel 0.3438  delta1 0.3863  rmse 0.2790  t1_jump 0.0336  J1 0.0339
+  O1                     focal_abs_mean 0.0000  jf 0.0000  abs_rel 0.3496  delta1 0.4416  rmse 0.2818  t1_jump 0.0016  J1 0.0020
+== all all (n=54)
+  B0                     focal_abs_mean 0.3385  jf 0.0722  abs_rel 0.2818  delta1 0.4449  rmse 0.2722  t1_jump 0.0658  J1 0.0658
+  B1                     focal_abs_mean 0.3189  jf 0.1279  abs_rel 0.2799  delta1 0.4618  rmse 0.2657  t1_jump 0.1255  J1 0.1256
+  B2                     focal_abs_mean 0.3189  jf 0.1279  abs_rel 0.3141  delta1 0.4749  rmse 0.3035  t1_jump 0.1389  J1 0.1395
+  FT2                    focal_abs_mean 0.0847  jf 0.0531  abs_rel 0.3307  delta1 0.4521  rmse 0.2529  t1_jump 0.0567  J1 0.0570
+  E6                     focal_abs_mean 0.2034  jf 0.0843  abs_rel 0.2670  delta1 0.5327  rmse 0.2357  t1_jump 0.0860  J1 0.0864
+  TF                     focal_abs_mean 0.0736  jf 0.0148  abs_rel 0.3267  delta1 0.4489  rmse 0.2491  t1_jump 0.0249  J1 0.0256
+  U_struct_all           focal_abs_mean 0.1805  jf 0.0480  abs_rel 0.3090  delta1 0.4872  rmse 0.2666  t1_jump 0.0541  J1 0.0550
+  U_struct_ratio         focal_abs_mean 0.1973  jf 0.0776  abs_rel 0.3225  delta1 0.4881  rmse 0.2863  t1_jump 0.0813  J1 0.0821
+  U_ft2_all              focal_abs_mean 0.1167  jf 0.0469  abs_rel 0.3083  delta1 0.4556  rmse 0.2389  t1_jump 0.0529  J1 0.0538
+  U_ft2_ratio            focal_abs_mean 0.1352  jf 0.0730  abs_rel 0.3228  delta1 0.4550  rmse 0.2602  t1_jump 0.0768  J1 0.0776
+  U_struct_first_all     focal_abs_mean 0.1348  jf 0.0480  abs_rel 0.3533  delta1 0.4112  rmse 0.2763  t1_jump 0.0541  J1 0.0550
+  U_struct_first_ratio   focal_abs_mean 0.1524  jf 0.0724  abs_rel 0.3678  delta1 0.4111  rmse 0.2974  t1_jump 0.0765  J1 0.0774
+  U_min_all              focal_abs_mean 0.1278  jf 0.0480  abs_rel 0.3422  delta1 0.4300  rmse 0.2673  t1_jump 0.0541  J1 0.0550
+  U_min_ratio            focal_abs_mean 0.1458  jf 0.0728  abs_rel 0.3568  delta1 0.4299  rmse 0.2883  t1_jump 0.0768  J1 0.0776
+  U_max_all              focal_abs_mean 0.1341  jf 0.0477  abs_rel 0.3535  delta1 0.4099  rmse 0.2764  t1_jump 0.0538  J1 0.0547
+  U_max_ratio            focal_abs_mean 0.1517  jf 0.0721  abs_rel 0.3680  delta1 0.4097  rmse 0.2975  t1_jump 0.0762  J1 0.0771
+  Uw_struct_all          focal_abs_mean 0.2060  jf 0.0476  abs_rel 0.3040  delta1 0.5081  rmse 0.2826  t1_jump 0.0537  J1 0.0546
+  Uw_struct_ratio        focal_abs_mean 0.2173  jf 0.0815  abs_rel 0.3170  delta1 0.5002  rmse 0.2977  t1_jump 0.0848  J1 0.0854
+  Uw_ft2_all             focal_abs_mean 0.1321  jf 0.0476  abs_rel 0.2959  delta1 0.4974  rmse 0.2375  t1_jump 0.0536  J1 0.0545
+  Uw_ft2_ratio           focal_abs_mean 0.1450  jf 0.0775  abs_rel 0.3105  delta1 0.4872  rmse 0.2553  t1_jump 0.0808  J1 0.0818
+  Uw_struct_first_all    focal_abs_mean 0.1497  jf 0.0481  abs_rel 0.3464  delta1 0.4333  rmse 0.2898  t1_jump 0.0541  J1 0.0551
+  Uw_struct_first_ratio  focal_abs_mean 0.1618  jf 0.0749  abs_rel 0.3593  delta1 0.4264  rmse 0.3055  t1_jump 0.0790  J1 0.0800
+  Uw_min_all             focal_abs_mean 0.1487  jf 0.0477  abs_rel 0.3397  delta1 0.4351  rmse 0.2801  t1_jump 0.0538  J1 0.0547
+  Uw_min_ratio           focal_abs_mean 0.1612  jf 0.0739  abs_rel 0.3532  delta1 0.4280  rmse 0.2964  t1_jump 0.0780  J1 0.0789
+  Uw_max_all             focal_abs_mean 0.1476  jf 0.0479  abs_rel 0.3472  delta1 0.4325  rmse 0.2914  t1_jump 0.0540  J1 0.0549
+  Uw_max_ratio           focal_abs_mean 0.1596  jf 0.0747  abs_rel 0.3601  delta1 0.4256  rmse 0.3071  t1_jump 0.0789  J1 0.0798
+  O1                     focal_abs_mean 0.0000  jf 0.0000  abs_rel 0.3135  delta1 0.4882  rmse 0.2435  t1_jump 0.0143  J1 0.0152
+ARK_TEST_DONE

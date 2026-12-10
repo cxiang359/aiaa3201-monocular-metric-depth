@@ -1,0 +1,8 @@
+{
+  "created_utc": "2026-11-14T06:42:00.341233+00:00",
+  "config_sha256": "7d28b57c2294185e3fa33191c614130f7d7338d8bd7c37b7aa9d50fe8d304154",
+  "source_sha256": "ea4280acc1b6c8348027712fb908766b0618ed5c5ce2c7b00e886afc27a7494d",
+  "plan_sha256": "e28d53bf5c7539008efe26bc09af95d3f1baffc7654dc60f6a5e3434cc71bb13",
+  "candidate_count": 12,
+  "test_used_for_selection": false
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "matlab_id": 1,
+    "raw": 0.09360025961375022,
+    "round1": 0.06130409385194275,
+    "round2_calibration_only": 0.0523884186061144,
+    "round2_filter_only": 0.09353885263008284,
+    "round2_combined": 0.05232545991466621
+  },
+  {
+    "matlab_id": 1102,
+    "raw": 0.09588777203482352,
+    "round1": 0.08262022021387169,
+    "round2_calibration_only": 0.0784038619110747,
+    "round2_filter_only": 0.095821430271126,
+    "round2_combined": 0.07845472059014953
+  },
+  {
+    "matlab_id": 88,
+    "raw": 0.6198235494304797,
+    "round1": 0.585417687589036,
+    "round2_calibration_only": 0.5685636758971299,
+    "round2_filter_only": 0.6250958597639736,
+    "round2_combined": 0.5736481062887913
+  },
+  {
+    "matlab_id": 469,
+    "raw": 0.4446621830858603,
+    "round1": 0.4055795203285223,
+    "round2_calibration_only": 0.3958528175988582,
+    "round2_filter_only": 0.4448004391868099,
+    "round2_combined": 0.3959845783063822
+  },
+  {
+    "matlab_id": 517,
+    "raw": 0.39941221367986995,
+    "round1": 0.369004756462735,
+    "round2_calibration_only": 0.35717653698189283,
+    "round2_filter_only": 0.3996215979360717,
+    "round2_combined": 0.3574277053237428
+  },
+  {
+    "matlab_id": 777,
+    "raw": 0.033331939740032894,
+    "round1": 0.06182464369812038,
+    "round2_calibration_only": 0.07735226352558411,
+    "round2_filter_only": 0.03335622025340313,
+    "round2_combined": 0.07733795822528575
+  }
+]

@@ -1,75 +1,116 @@
-# Monocular Metric Depth Estimation & Video Consistency
-AIAA 3201 · Project 3
+# CoScale: Monocular Metric Depth Estimation and Video Consistency
 
-从双目几何和逐帧单目基线出发，复现单图度量深度与视频深度模型，探索轻量改进，并完成深度应用 Demo。
+AIAA 3201 Introduction to Computer Vision, Project 3 · HKUST(GZ)
+Jinghan Zhao · Chenrui Xiang
 
-## 成员与分工
+This repository contains the code, evaluation protocols and result tables of our final report
+([`report/latex`](report/latex), CVPR format). We build the course baselines (stereo, frame-wise
+and video relative depth, single-image metric depth), trace most of the metric error of
+monocular depth models to one image-wide scale, and propose **CoScale**, a training-free,
+single-image calibration of Depth Pro 2-H+ that reads a focal-length cue and a depth cue from two
+other frozen models and falls back to the original prediction when the cues disagree.
 
-| 成员 | Part 1 | Part 2 |
+## Results at a glance
+
+| Part | Setting | Result |
 | --- | --- | --- |
-| cxiang359@connect.hkuct-gz.edu.cn | Classical Stereo | Single-Image Metric Depth |
-| zhaojinghan06@gmail.com | Monocular Frame Baseline | Video Depth |
+| 1 · Stereo | StereoSGBM, Middlebury v3 trainingQ (15 pairs) | MAE 1.974 px on 75.98% valid pixels |
+| 1 · Frame-wise depth | Depth Anything V2-Small, course clip (70 frames) | global scale flickers by 1.80% per frame |
+| 2 · Video depth | Video Depth Anything-Small, offline | 0.48% per frame; drifts 5.4–5.7% at window seams |
+| 2 · Metric depth | UniDepthV2-S, NYU test (654), course protocol | AbsRel 0.1109, δ₁ 89.45%, RMSE 0.393 m |
+| 3 · Global factor | one factor fitted on the 795 NYU development images | AbsRel 0.1109 → 0.1032 (−6.96%) |
+| **3 · CoScale** | **vs. Depth Pro 2-H+, NYU test (654), course protocol** | **AbsRel 0.1152 → 0.1012 (−12.14%), δ₁ +3.25 pp, RMSE −6.99%** |
+| 3 · CoScale | KITTI / ETH3D / DIODE / held-out Sintel | AbsRel −25.3% / −21.0% / −7.3% / −2.3% |
+| 3 · Analysis | focal-only correction of Depth Pro 2 (GeoAnchor) | fixes digital zoom (−42% / −48%); a better focal alone can hurt depth |
 
-Part 3、评价协议、报告和最终 Demo 共同完成；通过分支与 Pull Request 交叉审核。
+NYU course protocol: official `testNdxs`, filled depth, predictions resized to 480×640, crop
+`[45:471, 41:601]`, ground truth and predictions in [0.001, 10] m, per-image metrics averaged over
+654 images, no scale alignment. Limitations (lower δ₁ on DIODE indoor and unseen Sintel scenes,
+scale jumps when applied frame by frame to video) are reported in Sec. 5.8 and 6 of the report.
 
-## 项目任务
+## Repository map
 
-- **Part 1 — Baseline**：使用 StereoBM/SGBM 计算视差、转换度量深度并分析左右一致性；使用 MiDaS/DPT 或 Depth Anything V2-Small 建立逐帧单目基线，分析闪烁和尺度漂移。
-- **Part 2 — Reproduction**：选择 UniDepthV2 或 Depth Pro 复现单图度量深度；使用 Video Depth Anything Small/Base，与逐帧 Depth Anything V2 比较时序稳定性。优先使用 Small 和 FP16。
-- **Part 3 — Exploration**：选择尺度校准、时序融合、边界细化等一个可测量方向，实现轻量改进、受控消融和失败案例分析，并完成点云、测距或深度感知应用。
+| Path | Content | Author |
+| --- | --- | --- |
+| [`part1/classical_stereo/`](part1/classical_stereo) | StereoSGBM disparity → metric depth on Middlebury; failure cases | C. Xiang |
+| [`part1/mono_baseline/`](part1/mono_baseline) | frame extraction and frame-wise Depth Anything V2-Small | J. Zhao |
+| [`part2/metric_depth/`](part2/metric_depth) | UniDepthV2-S on NYU (course protocol), GPU resolution study | C. Xiang |
+| [`part2/video_depth/`](part2/video_depth) | Video Depth Anything-Small, side-by-side video, flicker and drift measurements | J. Zhao |
+| [`part3/coscale/`](part3/coscale) | **CoScale** (main method): code, frozen configuration, tests, all result tables | C. Xiang (method), cleaned for release |
+| [`part3/metric_scale_calibration/`](part3/metric_scale_calibration), [`part3/round2_calibration_refinement/`](part3/round2_calibration_refinement) | global-factor and scale + shift calibration of UniDepthV2-S | C. Xiang |
+| [`part3/geoanchor/`](part3/geoanchor) | focal-only correction of Depth Pro 2 (analysis in Sec. 5.6) | J. Zhao |
+| `part3/structfocal/`, `geoanchor_checks/`, `focal_gap/`, `improve_a/`, `improve_b/`, `multiclip/` | earlier exploration (see [`part3/README.md`](part3/README.md)) | J. Zhao |
+| [`report/latex/`](report/latex) | report source; figures are drawn by `report/latex/figsrc/*.py` | both |
+| `report/audit/`, `report/peer_review_checks/` | audit and peer-review checks of Parts 1–2 | both |
+| `results/` | small result tables and logs of Parts 1B/2B and the focal exploration | J. Zhao |
 
-## 目录规划
+The method names used in code and tables follow the report (`dp2_hplus`, `coscale_s`, `coscale`, ...);
+[`part3/coscale/README.md`](part3/coscale/README.md#method-names) maps them to the experiment
+numbers of the development logs.
 
-| 目录 | 用途 |
-| --- | --- |
-| `part1/` | 双目与逐帧单目基线代码 |
-| `part2/` | 单图度量深度与视频深度复现代码 |
-| `part3/` | 改进方法、消融与应用 Demo |
-| `configs/` | 运行参数、路径模板及方法配置 |
-| `data/` | 本机数据集与模型权重，不上传 GitHub |
-| `results/` | 小型指标表、精选图片与实验记录 |
-| `report/` | 报告源码、参考文献和展示材料 |
+## Getting started
 
-空目录使用 `.gitkeep` 保留；加入实际文件后可移除占位文件。
+Datasets, weights and upstream checkouts are not stored in git. Each part pins its own environment.
 
-## Timeline
+```bash
+git clone https://github.com/cxiang359/aiaa3201-monocular-metric-depth.git
+cd aiaa3201-monocular-metric-depth
+cp configs/paths.example.yaml configs/paths.local.yaml   # local data paths
+```
 
-| 日期 | 计划 |
-| --- | --- |
-| 11/3 19:00 | Literature Share |
-| 11/8 | 尽量完成 Part 1 |
-| 11/10 19:00 | 开会同步 Part 1 情况 |
-| 11/13 20:00 | 开会讨论 presentation video |
-| 11/15 | 完成 Part 2 |
-| 11/17 | 提交 presentation video |
-| 11/18、11/25 | 课堂进度展示，具体日期以课程排期为准 |
-| 12/11 23:59 | 最终 Canvas 提交，截止时间以课程通知为准 |
+**Part 1A, stereo** (Middlebury `MiddEval3-data-Q.zip` and `MiddEval3-GT0-Q.zip` in the folder):
 
-## 数据与评价
+```bash
+cd part1/classical_stereo
+python -m pip install -r requirements.txt
+python stereo.py prepare && python stereo.py run --lr-check
+python verify_results.py --output results/<run>
+```
 
-- **Middlebury Stereo v3**：quarter-resolution 数据及左视图真值，使用 15 对训练图和标定文件进行双目实验。
-- **NYU Depth V2**：使用 2.77 GB labeled MATLAB 数据、标准评估划分和 Depth Anything V2 metric-depth 评价协议。
-- **自录视频**：覆盖静态与移动相机场景；保存浮点深度，采用固定可视化范围。
-- **指标**：AbsRel、SqRel、RMSE、RMSE-log、δ1/δ2/δ3；边界精度；光流对齐后的非遮挡区域时序误差与逐帧尺度漂移；FPS、延迟、峰值显存、模型大小与输入分辨率。
+**Parts 1B/2B, frame-wise and video depth** (from the repository root; upstream code in `external/`, weights in `data/weights/`):
 
-比较方法时统一数据划分、预处理、输入分辨率、评价代码及视频帧。相对深度仅在基准评价中按协议对齐；单图 metric 模型不做测试集尺度对齐。展示镜面、玻璃、天空、运动模糊及细物体等失败案例。
+```bash
+python part1/mono_baseline/extract_frames.py --num_frames 100 --max_res 640
+python part1/mono_baseline/run_da2_framewise.py --run_id p1b_da2s_v1
+python part2/video_depth/run_vda.py --run_id p2b_vdas_v1
+python part2/video_depth/compare_visualize.py --frames_idx 10 31 32 54 66
+python part2/video_depth/temporal_eval.py
+```
 
-## 环境与实验管理
+**Part 2A, metric depth** (UniDepth pinned at `8d8cfe4`):
 
-当前处于开发准备阶段，安装、推理与评价命令将在模块实现后补充。
+```bash
+cd part2/metric_depth
+git clone https://github.com/lpiccinelli-eth/UniDepth.git vendor/UniDepth && git -C vendor/UniDepth checkout 8d8cfe4c7ee15297099983607febf0d4f32eb3d6
+python -m pip install -r requirements-inference.txt
+python prepare_assets.py --workers 8
+python -u run_part2.py --device cuda --output results/nyu_cuda_new && python verify_part2.py --output results/nyu_cuda_new
+```
 
-1. 克隆仓库：`git clone https://github.com/cxiang359/aiaa3201-monocular-metric-depth.git`。
-2. 按所选模型官方实现准备环境，记录 Python、依赖版本、GPU/CUDA、上游 commit 和 checkpoint。
-3. 复制 `configs/paths.example.yaml` 为 `configs/paths.local.yaml`，设置本机路径；数据放 `data/raw/`，权重放 `data/weights/`。
-4. 每次实验用唯一 run_id 关联代码版本、配置、数据划分、权重来源、完整命令、评价协议、指标与耗时/显存，记录在 `results/<run_id>.md`。
-5. 原始深度、视频与日志分别放 `results/raw/`、`results/videos/`、`results/logs/`，仅留本机；小型指标与精选图片可提交。
+**Part 3, CoScale** (CPU checks first, then the GPU pipeline):
 
-不上传大型数据集、模型权重、凭据或结果压缩包。
+```bash
+cd part3/coscale
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python scripts/setup_models.py --base work/models --apple work/apple
+python scripts/infer.py image.png --base work/models --apple work/apple --out work/one --cache-root work/cache
+```
 
-## 提交物
+The full NYU, Sintel and external-dataset commands are in [`part3/coscale/README.md`](part3/coscale/README.md).
+Detailed run notes of Parts 1A/2A and of the global-factor baseline are in the READMEs of those folders (Chinese).
 
-- **报告**：CVPR LaTeX 格式，6–8 页（不含参考文献），camera-ready；包含引言、相关工作、方法、定量/定性实验、消融、失败案例与结论。摘要末尾注明公开 GitHub 链接，引用课程推荐论文、数据集、模型及外部代码。
-- **arXiv**：按项目技术说明上传最终报告，在 Canvas 提交首页注明 arXiv ID；发布要求以课程最终通知为准。
-- **代码**：公开 GitHub 仓库，README 提供依赖、数据准备、权重来源、运行与评价命令及代表性结果。
-- **Depth Demo & Video**：提交必需片段的处理后视频及可运行或录制的应用 Demo，展示 RGB、预测深度和应用输出，打包为 `depth results.zip`。
-- **进度展示**：4 分钟录像，介绍方法、实验与下一步计划；至少完成 Part 1，争取完成 Part 2。
+## Deliverables
+
+* Report: `report/latex/main.tex` (CVPR camera-ready template, 8 pages + references and supplement).
+* `depth_results.zip` (course clip side-by-side RGB / DA V2-S / VDA-S video and the background-blur
+  application) is submitted on Canvas; a copy is in branch `part3-research-log` (`part3/demo/`).
+* Efficiency of every model (time, peak GPU memory, hardware, precision, input size) is listed in the
+  report (Tables 1 and 4) and in `part3/coscale/results/runtime/`.
+
+## Acknowledgements
+
+We use the public code and weights of Depth Anything V2, Video Depth Anything, UniDepthV2,
+Depth Pro 2, MoGe-2 and MetricAnything, the OpenCV StereoSGBM implementation, and the
+Middlebury, NYU Depth V2, KITTI, ETH3D, DIODE, MPI Sintel, ARKitScenes, Bonn RGB-D, SR-RAW and
+InFlux datasets. See the report's references for citations; licenses follow the upstream releases.

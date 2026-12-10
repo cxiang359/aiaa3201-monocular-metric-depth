@@ -1,0 +1,13 @@
+test_application_occurs_before_metric_clipping (test_calibration.CalibrationTests.test_application_occurs_before_metric_clipping) ... ok
+test_crop_and_gt_mask_exclude_invalid_values (test_calibration.CalibrationTests.test_crop_and_gt_mask_exclude_invalid_values) ... ok
+test_fit_uses_raw_depth_above_evaluation_cap (test_calibration.CalibrationTests.test_fit_uses_raw_depth_above_evaluation_cap) ... ok
+test_fixed_metric_demo_changes_with_scale_not_normalization (test_calibration.CalibrationTests.test_fixed_metric_demo_changes_with_scale_not_normalization) ... ok
+test_identity_preserves_depth_and_does_not_modify_source (test_calibration.CalibrationTests.test_identity_preserves_depth_and_does_not_modify_source) ... ok
+test_invalid_scales_and_raw_predictions_fail (test_calibration.CalibrationTests.test_invalid_scales_and_raw_predictions_fail) ... ok
+test_known_uniform_scale_is_recovered (test_calibration.CalibrationTests.test_known_uniform_scale_is_recovered) ... ok
+test_median_is_robust_and_images_equal_weighted (test_calibration.CalibrationTests.test_median_is_robust_and_images_equal_weighted) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.323s
+
+OK

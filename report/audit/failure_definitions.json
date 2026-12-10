@@ -1,0 +1,9 @@
+{
+  "purpose": "Post-hoc descriptive, nonexclusive phenomenon labels; never used to choose model/calibration. Thresholds fixed before this supplementary count; not pre-registered before original experiment. No automatic mirror/material labels.",
+  "definitions": {
+    "scale_over_10pct": "median(raw_pred/GT)>1.1",
+    "scale_under_10pct": "median(raw_pred/GT)<0.9",
+    "boundary_concentration": "boundary AbsRel > 1.5 * nonboundary AbsRel",
+    "raw_over_10m_1pct": "raw>10m in more than 1% of valid GT pixels"
+  }
+}

@@ -1,0 +1,4 @@
+inherit: ../v2.yaml
+data:
+  manifests: [train]
+  store_suffix: _a

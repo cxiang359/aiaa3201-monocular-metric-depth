@@ -1,0 +1,76 @@
+{
+  "A1-hp15": {
+    "grid": [
+      1,
+      1
+    ],
+    "lam_s": 0.0,
+    "lam_t": 1.0,
+    "solve_s": 18.449666261672974,
+    "fit_shift": false,
+    "hp_window": 15,
+    "scale_field_range": [
+      0.9582138061523438,
+      1.03420090675354
+    ],
+    "per_frame_mean_scale_pct": 1.3772916048765182,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 8.662903150389967e-09,
+    "same_frame_edge_f1_mean": 0.9999999999994997,
+    "flow_s": 1.5307648181915283,
+    "pairs_s": 3.7620558738708496,
+    "n_pairs_px": 856000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --hp_window 15 --raw_out results/raw/clips/bonn_person_tracking2 --out results/figures/part3/multiclip/bonn_person_tracking2 --suffix=-hp15"
+  },
+  "A2-hp15": {
+    "grid": [
+      6,
+      10
+    ],
+    "lam_s": 1.0,
+    "lam_t": 1.0,
+    "solve_s": 7.330569267272949,
+    "fit_shift": false,
+    "hp_window": 15,
+    "scale_field_range": [
+      0.8835680484771729,
+      1.1636079549789429
+    ],
+    "per_frame_mean_scale_pct": 1.4202316291630268,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 0.005501112052670096,
+    "same_frame_edge_f1_mean": 0.9999545324667216,
+    "flow_s": 1.5307648181915283,
+    "pairs_s": 3.7620558738708496,
+    "n_pairs_px": 856000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --hp_window 15 --raw_out results/raw/clips/bonn_person_tracking2 --out results/figures/part3/multiclip/bonn_person_tracking2 --suffix=-hp15"
+  },
+  "A3-hp15": {
+    "base": "A2",
+    "w_max": 0.5,
+    "fuse_s": 7.121827840805054,
+    "mean_weight_fwd": 0.35301092800197253,
+    "mean_weight_bwd": 0.3532391900042875,
+    "structure_err_mean": 0.006036356586335721,
+    "same_frame_edge_f1_mean": 0.9718543048141023,
+    "flow_s": 1.5307648181915283,
+    "pairs_s": 3.7620558738708496,
+    "n_pairs_px": 856000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --hp_window 15 --raw_out results/raw/clips/bonn_person_tracking2 --out results/figures/part3/multiclip/bonn_person_tracking2 --suffix=-hp15"
+  }
+}

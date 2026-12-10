@@ -1,0 +1,76 @@
+{
+  "A1-r2": {
+    "grid": [
+      1,
+      1
+    ],
+    "lam_s": 0.0,
+    "lam_t": 1.0,
+    "solve_s": 18.10112237930298,
+    "fit_shift": false,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.9428552985191345,
+      1.0550835132598877
+    ],
+    "per_frame_mean_scale_pct": 1.982443407177925,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 1.3699762790370621e-08,
+    "same_frame_edge_f1_mean": 0.9999999999995002,
+    "flow_s": 5.747483253479004,
+    "pairs_s": 2.692157745361328,
+    "n_pairs_px": 536000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --suffix=-r2"
+  },
+  "A2-r2": {
+    "grid": [
+      6,
+      10
+    ],
+    "lam_s": 1.0,
+    "lam_t": 1.0,
+    "solve_s": 5.330772161483765,
+    "fit_shift": false,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.8727121949195862,
+      1.3045343160629272
+    ],
+    "per_frame_mean_scale_pct": 2.633797563612461,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 0.015611793592078071,
+    "same_frame_edge_f1_mean": 0.9998663067780074,
+    "flow_s": 5.747483253479004,
+    "pairs_s": 2.692157745361328,
+    "n_pairs_px": 536000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --suffix=-r2"
+  },
+  "A3-r2": {
+    "base": "A2",
+    "w_max": 0.5,
+    "fuse_s": 2.8826332092285156,
+    "mean_weight_fwd": 0.37326348087062006,
+    "mean_weight_bwd": 0.3726662414661352,
+    "structure_err_mean": 0.016372175043152342,
+    "same_frame_edge_f1_mean": 0.9937734604989156,
+    "flow_s": 5.747483253479004,
+    "pairs_s": 2.692157745361328,
+    "n_pairs_px": 536000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --suffix=-r2"
+  }
+}

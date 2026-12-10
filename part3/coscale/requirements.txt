@@ -1,0 +1,6 @@
+# CPU scoring, data staging and demo rendering
+numpy>=1.26,<2.3
+Pillow>=11.3,<13
+h5py>=3.11,<4
+scipy>=1.15,<2
+matplotlib>=3.10,<4

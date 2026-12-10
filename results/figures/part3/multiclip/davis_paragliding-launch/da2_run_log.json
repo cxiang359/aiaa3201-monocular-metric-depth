@@ -1,0 +1,30 @@
+{
+  "run_id": "mc_davis_paragliding-launch_da2",
+  "part": "1b",
+  "method": "Depth Anything V2-vits (frame-wise)",
+  "output": "relative depth (affine-invariant inverse depth, larger = nearer)",
+  "repo_commit": "unknown",
+  "upstream_commit": "a561b84",
+  "checkpoint": "data/weights/depth_anything_v2_vits.pth",
+  "frames": "results/raw/clips/davis_paragliding-launch/frames.npz",
+  "num_frames": 80,
+  "frame_hw": [
+    360,
+    640
+  ],
+  "input_size": 518,
+  "precision": "fp32",
+  "latency_ms_mean": 59.62634739698842,
+  "latency_ms_std": 0.5492568081753736,
+  "latency_note": "per frame, model forward incl. resize, after warm-up, cuda-synchronized",
+  "peak_gpu_mem_mb": 375.36474609375,
+  "gpu": "NVIDIA RTX A6000",
+  "torch": "2.1.1+cu121",
+  "cuda": "12.1",
+  "python": "3.10.22",
+  "command": "part1/mono_baseline/run_da2_framewise.py --frames results/raw/clips/davis_paragliding-launch/frames.npz --out_dir results/raw/clips/davis_paragliding-launch/da2 --run_id mc_davis_paragliding-launch_da2",
+  "depth_range": [
+    0.0,
+    6.83898401260376
+  ]
+}

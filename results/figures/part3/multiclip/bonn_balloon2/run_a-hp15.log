@@ -1,0 +1,76 @@
+{
+  "A1-hp15": {
+    "grid": [
+      1,
+      1
+    ],
+    "lam_s": 0.0,
+    "lam_t": 1.0,
+    "solve_s": 17.85213541984558,
+    "fit_shift": false,
+    "hp_window": 15,
+    "scale_field_range": [
+      0.9570210576057434,
+      1.1588335037231445
+    ],
+    "per_frame_mean_scale_pct": 2.160732075572014,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 8.179873275515254e-09,
+    "same_frame_edge_f1_mean": 0.9999999999994997,
+    "flow_s": 2.146357297897339,
+    "pairs_s": 4.669991493225098,
+    "n_pairs_px": 856000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --hp_window 15 --raw_out results/raw/clips/bonn_balloon2 --out results/figures/part3/multiclip/bonn_balloon2 --suffix=-hp15"
+  },
+  "A2-hp15": {
+    "grid": [
+      6,
+      10
+    ],
+    "lam_s": 1.0,
+    "lam_t": 1.0,
+    "solve_s": 7.1967926025390625,
+    "fit_shift": false,
+    "hp_window": 15,
+    "scale_field_range": [
+      0.8777364492416382,
+      1.2334738969802856
+    ],
+    "per_frame_mean_scale_pct": 2.1161524578928947,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 0.00558908380076874,
+    "same_frame_edge_f1_mean": 0.9999256971922138,
+    "flow_s": 2.146357297897339,
+    "pairs_s": 4.669991493225098,
+    "n_pairs_px": 856000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --hp_window 15 --raw_out results/raw/clips/bonn_balloon2 --out results/figures/part3/multiclip/bonn_balloon2 --suffix=-hp15"
+  },
+  "A3-hp15": {
+    "base": "A2",
+    "w_max": 0.5,
+    "fuse_s": 5.838350772857666,
+    "mean_weight_fwd": 0.334996503427488,
+    "mean_weight_bwd": 0.33465774070232285,
+    "structure_err_mean": 0.006269756804429918,
+    "same_frame_edge_f1_mean": 0.9678660009765033,
+    "flow_s": 2.146357297897339,
+    "pairs_s": 4.669991493225098,
+    "n_pairs_px": 856000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --hp_window 15 --raw_out results/raw/clips/bonn_balloon2 --out results/figures/part3/multiclip/bonn_balloon2 --suffix=-hp15"
+  }
+}

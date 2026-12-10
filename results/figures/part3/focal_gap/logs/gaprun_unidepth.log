@@ -1,0 +1,15 @@
+/data/disk1/home/jzhao469/p3_gap/env/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/data/disk2/home/jzhao469/p3_gap/external/UniDepth/unidepth/utils/chamfer_distance.py:9: UserWarning: !! To run evaluation you need KNN. Please compile KNN: `cd unidepth/ops/knn with && bash compile.sh`.
+  warnings.warn(
+/data/disk2/home/jzhao469/p3_gap/external/UniDepth/unidepth/layers/nystrom_attention.py:9: FutureWarning: xformers.components is deprecated and is not maintained anymore. It might be removed in a future version of xFormers 
+  from xformers.components.attention import NystromAttention
+/data/disk2/home/jzhao469/p3_gap/external/UniDepth/unidepth/models/unidepthv2/unidepthv2.py:262: UserWarning: !! self.resolution_level not set, using default bounds !!
+  warnings.warn("!! self.resolution_level not set, using default bounds !!")
+Cannot import NystromAttention, you can not run original UniDepth. UniDepthV2 is available.
+Not loading pretrained weights for backbone
+EdgeGuidedLocalSSI reverts to a non cuda-optimized operation, you will experince large slowdown, please install it:  `cd ./unidepth/ops/extract_patches && bash compile.sh`
+unidepthv2-l bonn_balloon2 fx_gt=542.8 | pred: AbsRel 0.0668 d1 0.975 fx 511 | median: AbsRel 0.0621 d1 0.975 fx 511 | gt: AbsRel 0.0646 d1 0.974 fx 543 | median_rescale_only: AbsRel 0.0622 d1 0.975 fx 511
+unidepthv2-l bonn_crowd2 fx_gt=542.8 | pred: AbsRel 0.0688 d1 0.978 fx 561 | median: AbsRel 0.0638 d1 0.978 fx 561 | gt: AbsRel 0.0608 d1 0.978 fx 543 | median_rescale_only: AbsRel 0.0648 d1 0.978 fx 561
+unidepthv2-l bonn_person_tracking2 fx_gt=542.8 | pred: AbsRel 0.0368 d1 0.994 fx 525 | median: AbsRel 0.0310 d1 0.994 fx 525 | gt: AbsRel 0.0325 d1 0.994 fx 543 | median_rescale_only: AbsRel 0.0334 d1 0.994 fx 525
+RUN_DONE

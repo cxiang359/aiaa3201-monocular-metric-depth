@@ -1,0 +1,76 @@
+{
+  "A1-hp15": {
+    "grid": [
+      1,
+      1
+    ],
+    "lam_s": 0.0,
+    "lam_t": 1.0,
+    "solve_s": 14.868246078491211,
+    "fit_shift": false,
+    "hp_window": 15,
+    "scale_field_range": [
+      0.9369841814041138,
+      1.0820878744125366
+    ],
+    "per_frame_mean_scale_pct": 3.8501180708408356,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 8.231379644594417e-09,
+    "same_frame_edge_f1_mean": 0.9999999999995,
+    "flow_s": 0.6280837059020996,
+    "pairs_s": 1.1740429401397705,
+    "n_pairs_px": 296000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --hp_window 15 --raw_out results/raw/clips/davis_motocross-jump --out results/figures/part3/multiclip/davis_motocross-jump --suffix=-hp15"
+  },
+  "A2-hp15": {
+    "grid": [
+      6,
+      10
+    ],
+    "lam_s": 1.0,
+    "lam_t": 1.0,
+    "solve_s": 5.506101608276367,
+    "fit_shift": false,
+    "hp_window": 15,
+    "scale_field_range": [
+      0.7783559560775757,
+      1.4585438966751099
+    ],
+    "per_frame_mean_scale_pct": 6.3834600150585175,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 0.016278097908601612,
+    "same_frame_edge_f1_mean": 0.9995130057672468,
+    "flow_s": 0.6280837059020996,
+    "pairs_s": 1.1740429401397705,
+    "n_pairs_px": 296000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --hp_window 15 --raw_out results/raw/clips/davis_motocross-jump --out results/figures/part3/multiclip/davis_motocross-jump --suffix=-hp15"
+  },
+  "A3-hp15": {
+    "base": "A2",
+    "w_max": 0.5,
+    "fuse_s": 1.1902055740356445,
+    "mean_weight_fwd": 0.14089317715320832,
+    "mean_weight_bwd": 0.14085070483195475,
+    "structure_err_mean": 0.016440867287308533,
+    "same_frame_edge_f1_mean": 0.981405155652347,
+    "flow_s": 0.6280837059020996,
+    "pairs_s": 1.1740429401397705,
+    "n_pairs_px": 296000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --hp_window 15 --raw_out results/raw/clips/davis_motocross-jump --out results/figures/part3/multiclip/davis_motocross-jump --suffix=-hp15"
+  }
+}

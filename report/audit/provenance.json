@@ -1,0 +1,27 @@
+{
+  "source_files": {
+    "part2\\weights\\unidepth-v2-vits14\\model.safetensors": "93705cb3295dd7476b44911b8a55f5215bf74e8d5eccd27cecdb1b338270a648",
+    "part2\\weights\\unidepth-v2-vits14\\config.json": "ecc1f898690debe387d10329cca5d9d66a0a447ce83c3a2a7ae3673c7ce43cfe",
+    "part2\\data\\splits.mat": "6e081404491a8bfba2f066beaa9713ef6046f9007aa5f799f2a350506a580cee",
+    "part2\\model_adapter.py": "e073a6e68488a3decc2ddd218bdefa474921c462456c8a0e07374300463443f9",
+    "part2\\protocol.py": "fddcbaabc3e8ff88bf18d0ca4a0a75b9b057923362a87017dc84225b59a43568",
+    "part1\\stereo.py": "973a626b100c533a3196425049a97d50491de187b9b48fdd5738ddd4414224f9"
+  },
+  "hpc_core_source_unchanged": true,
+  "cpu_runtime": {
+    "device": "cpu",
+    "gpu": null,
+    "torch": "2.14.1+cpu",
+    "cuda_runtime": null,
+    "precision": "CPU FP32",
+    "level": "0",
+    "threads": 8,
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.13",
+    "cuda_visible_devices": null,
+    "cuda_tf32_matmul": false,
+    "timing": "synchronized model.infer including H2D/preprocess/forward/postprocess; excludes depth/metadata D2H extraction, I/O, metrics and figures",
+    "memory": "PyTorch peak allocated and reserved include resident model tensors; not nvidia-smi total process/context memory"
+  },
+  "note": "Full confidence outputs are supplementary CPU FP32 samples. Original prediction caches and frozen GPU run were not overwritten."
+}

@@ -1,0 +1,76 @@
+\section*{Supplementary Material}
+
+\section{Additional baseline results}
+\label{sec:supp_baselines}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig/stereo_Adirondack.png}
+\caption{\textbf{StereoSGBM on Middlebury Adirondack} (MAE 1.295\,px, 83.3\% valid): input pair, ground-truth and predicted disparity, metric depth, invalid pixels, disparity error and left--right check.
+The black band on the left comes from the disparity search range.}
+\label{fig:stereo}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig/stereo_PianoL_crop.png}
+\caption{\textbf{Stereo failure: PianoL.} Different illumination between the two views causes large mismatches around the lamp; some wrong disparities pass the validity checks (error up to 21\,px).}
+\label{fig:stereo_fail}
+\end{figure}
+
+
+Difficult video regions on the course clip, where VDA-S has a much lower flow-compensated residual than DA V2-S: thin truss and rail ties (frame 31; 0.028 vs.\ 0.014), the train and riders (frame 10; 0.041 vs.\ 0.010), and far content entering the view (frame 67; 0.016 vs.\ 0.004).
+
+\section{Development of \coscale}
+\label{sec:supp_dev}
+\coscale was developed in three rounds on 124 Sintel Final images from 17 sequences and seven scene families, keeping the held-out families sealed.
+\begin{itemize}
+  \item \emph{A video route was dropped first.} Calibrating whole clips from key frames could not help on DynamicReplica~\cite{karaev2023dynamicstereo}, where \hplus already reaches $\delta_1$ 99.95\%; even the best ground-truth factor per clip changed $\delta_1$ by 0.002\%.
+  \item \emph{Round 1} measured the upper bounds (true focal length, best per-image factor) and the two cues, and found $+\infty$ predictions that no factor can repair.
+  \item \emph{Round 2} added validity selection and local repairs of finite outliers, cross-validated over scene families. A few severe images dominated the mean and the confidence intervals crossed zero.
+  \item \emph{Round 3} tried neighborhood support and two-model agreement for the local repairs. None won consistently, so the simplest variant (\coscale) was frozen; the best fixed local-repair variant (\coscale+LR) is reported as a secondary candidate. On NYU it reaches 0.0947 / 93.17\% / 0.401\,m, but on the held-out Sintel scenes its $\delta_1$ is only 31.2\%.
+\end{itemize}
+
+\section{Focal-only correction (GeoAnchor)}
+\label{sec:supp_geoanchor}
+GeoAnchor keeps Depth Pro 2 frozen and changes only its focal length, in three tiers: a single image is returned unchanged (bitwise identical); a clip uses one focal length, adopting a fine-tuned focal head (FT2) only if it is at least 15\% larger than Depth Pro 2's video-mode focal length; a declared zoom sequence registers frames, solves relative log zoom by least squares on the frame graph, anchors it on the widest frame, and adopts the propagated value only on frames where it exceeds Depth Pro 2's by 15\%.
+The one-sided gate follows from the observation that both Depth Pro 2 and FT2 fail by under-estimating the focal length.
+Every stage was fixed in writing before its test data were scored.
+\begin{itemize}
+  \item \emph{Stages 1 and 1b} (learned focal module): no gain over a training-free structural estimate (0.246 and 0.167 vs.\ 0.165 AbsRel). Training on a single camera learned that camera's field of view.
+  \item \emph{Stage 2} (zoom sequences): AbsRel $-39.9\%$ on held-out ARKit zoom sequences, but on real optical zoom (SR-RAW~\cite{zhang2019srraw}, 341 sequences) the focal error was 48.9\% against 9.3\% for Depth Pro 2, because the absolute anchor (FT2) collapses at long focal lengths.
+  \item \emph{Stage 3} (unified, new test data): passed digital-zoom accuracy ($-42.2\%$ and $-48.0\%$ AbsRel, 95\% intervals excluding 0) and real optical-zoom focal error on narrow frames ($-15.1\%$, interval upper bound $-0.07\%$); failed no-harm on normal ARKit clips (AbsRel 0.1274 vs.\ 0.1255, caused by one clip just above the gate), failed synthetic-zoom depth ($+3.3\%$), and missed the temporal criterion by 0.0005 (T1 0.0984 vs.\ 0.0979).
+\end{itemize}
+
+\section{Temporal diagnosis of \coscale on Sintel}
+\label{sec:supp_temporal}
+On the six held-out sequences we follow point tracks built from the official Sintel flow and occlusion masks, fit one inverse-depth affine transform per clip (80\% trimmed least squares), and average the absolute change of log-depth error between consecutive frames.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Weighting & \hplus & \coscale \\
+\midrule
+tracks, then sequences (main) & 0.2249 & 0.1151 ($-48.8\%$) \\
+point pairs & 0.0884 & 0.0813 ($-8.0\%$) \\
+frame pairs & 0.1308 & 0.1318 ($+0.8\%$) \\
+main, without temple\_3 & 0.1206 & 0.1119 ($-7.2\%$) \\
+\bottomrule
+\end{tabular}
+\caption{Track-based jitter on held-out Sintel (lower is better). Of the 18 frame pairs with a model switch and shared tracks (excluding temple\_3), 14 get worse.}
+\end{table}
+
+\section{Earlier exploration}
+\label{sec:supp_early}
+Before \coscale we post-processed the relative-depth video baselines.
+A low-frequency $6{\times}10$ log-scale field fitted along optical flow halved the flicker of DA V2-S (0.0312 to 0.0155, on par with VDA-S), and re-stitching VDA-S windows reduced the seam jump from $-5.4\%$ to $-0.3\%$.
+On eight clips with ground truth, however, neither improved AbsRel, which motivated the move to metric scale.
+A candidate that predicted depth ratios from optical-flow expansion was rejected after measuring near-zero correlation with true depth ratios on Bonn.
+
+\section{Method names}
+\label{sec:supp_names}
+The code and result tables in \texttt{part3/coscale} use the report names
+(\texttt{dp2\_hplus}, \texttt{moge2}, \texttt{ma\_student}, \texttt{coscale\_s}, \texttt{coscale\_sv}, \texttt{coscale}, \texttt{coscale\_lr}, \dots).
+The development logs numbered the experiments instead; for example \coscale-S, \coscale-SV, \coscale and \coscale+LR were \texttt{E5\_adaptive}, \texttt{E6\_select}, \texttt{E12d} and \texttt{E12c\_fixed}.
+The full mapping, the frozen configuration and all commands are in \texttt{part3/coscale/README.md}.

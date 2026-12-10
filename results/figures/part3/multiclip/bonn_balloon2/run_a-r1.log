@@ -1,0 +1,76 @@
+{
+  "A1-r1": {
+    "grid": [
+      1,
+      1
+    ],
+    "lam_s": 0.0,
+    "lam_t": 1.0,
+    "solve_s": 21.40251588821411,
+    "fit_shift": true,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.8623889088630676,
+      1.1958812475204468
+    ],
+    "per_frame_mean_scale_pct": 4.353911057114601,
+    "beta_mean_abs": 0.028429675847291946,
+    "structure_err_mean": 1.0363729898346833e-08,
+    "same_frame_edge_f1_mean": 0.9196930036088109,
+    "flow_s": 43.62482261657715,
+    "pairs_s": 7.012363433837891,
+    "n_pairs_px": 856000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out results/raw/clips/bonn_balloon2 --out results/figures/part3/multiclip/bonn_balloon2 --suffix=-r1"
+  },
+  "A2-r1": {
+    "grid": [
+      6,
+      10
+    ],
+    "lam_s": 1.0,
+    "lam_t": 1.0,
+    "solve_s": 9.868178129196167,
+    "fit_shift": true,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.8155093789100647,
+      1.354578971862793
+    ],
+    "per_frame_mean_scale_pct": 5.646699294447899,
+    "beta_mean_abs": 0.023506060242652893,
+    "structure_err_mean": 0.012066439369700145,
+    "same_frame_edge_f1_mean": 0.9298072599984716,
+    "flow_s": 43.62482261657715,
+    "pairs_s": 7.012363433837891,
+    "n_pairs_px": 856000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out results/raw/clips/bonn_balloon2 --out results/figures/part3/multiclip/bonn_balloon2 --suffix=-r1"
+  },
+  "A3-r1": {
+    "base": "A2",
+    "w_max": 0.5,
+    "fuse_s": 5.766890048980713,
+    "mean_weight_fwd": 0.3434519845684734,
+    "mean_weight_bwd": 0.34313111567715987,
+    "structure_err_mean": 0.012493218414666284,
+    "same_frame_edge_f1_mean": 0.9212689417923406,
+    "flow_s": 43.62482261657715,
+    "pairs_s": 7.012363433837891,
+    "n_pairs_px": 856000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --raw_out results/raw/clips/bonn_balloon2 --out results/figures/part3/multiclip/bonn_balloon2 --suffix=-r1"
+  }
+}

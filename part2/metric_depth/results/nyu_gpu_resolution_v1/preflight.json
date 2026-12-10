@@ -1,0 +1,12 @@
+{
+  "output": "/data/user/aiaa4051_101/depth_gpu_hpc/results/nyu_gpu_resolution_v1",
+  "output_free_gib": 10889947.828907013,
+  "required_free_gib": 4.0,
+  "torch": "2.5.1+cu124",
+  "cuda_available": true,
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "python": "/data/user/aiaa4051_101/depth_gpu_hpc/env/bin/python",
+  "data": "/data/user/aiaa4051_101/depth_gpu_hpc/data",
+  "weights": "/data/user/aiaa4051_101/depth_gpu_hpc/weights/unidepth-v2-vits14",
+  "nvidia_smi": "name, driver_version, memory.used [MiB], memory.total [MiB], utilization.gpu [%]\nNVIDIA H100 80GB HBM3, 610.43.02, 4 MiB, 81559 MiB, 0 %"
+}

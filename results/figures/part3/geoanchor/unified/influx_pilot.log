@@ -1,0 +1,29 @@
+=== infer 01:01:18
+influx_fountain_shot14: T=12 1920x1235 f_video 6676 f_frame [10834, 6860, 7107, 5099, 6051, 3857, 4180, 6676, 8365, 6421, 5305, 7734] 1.57 s/frame
+influx_statue_shot6: T=12 1920x1235 f_video 5809 f_frame [4197, 5809, 11068, 6195, 2860, 5383, 4392, 2668, 8798, 2805, 6074, 5871] 1.23 s/frame
+influx_path_shot10: T=12 1920x1235 f_video 5833 f_frame [4877, 5892, 4966, 5307, 5848, 5648, 5730, 5833, 5724, 7276, 6104, 6603] 1.25 s/frame
+influx_lake_shot7: T=12 1920x1235 f_video 4230 f_frame [1445, 1443, 1459, 1890, 2405, 2903, 4230, 5811, 9110, 9738, 9747, 11171] 1.31 s/frame
+influx_statue_shot7: T=12 1920x1235 f_video 5328 f_frame [5521, 5334, 5368, 5404, 5447, 5328, 5150, 5247, 5295, 5175, 5245, 5132] 1.30 s/frame
+influx_palmer_2_shot7: T=12 1920x1235 f_video 1243 f_frame [1233, 1148, 1266, 1281, 1241, 1185, 1243, 1203, 1285, 1232, 1268, 1255] 1.32 s/frame
+ZINFER_DONE
+=== features 01:03:35
+6 of 6 sequences to process
+1/6 influx_palmer_2_shot7 ok edges 66/66
+ZGEO_DONE failures=0
+=== store 01:05:01
+influxpilot: 6 sequences packed, 0 missing
+=== eval 01:05:06
+  zoom=f["zoom"], **{k: float(np.expm1(X[k][n, t] - d["gt"][n, t])) for k in methods}))
+median |focal error| % (signed median) per frame; non-extrapolated GT only
+zoom videos                  n= 48 B0  35.1(-13.9)  B1  20.4(-11.2)  FT2  70.3(-70.3)  E6  13.3(-12.5)  TF  77.1(-77.1)  U_max_all  17.5(-16.1)  U_max_ratio  18.1(-11.2)  U_ft2_all  17.5(-16.1)  U_ft2_ratio  18.1(-11.2)  U_struct_all  17.5(-16.1)
+non-zoom videos              n= 24 B0   9.9( +9.9)  B1   9.5( +9.5)  FT2  30.7(-21.8)  E6   9.5( +9.5)  TF  30.7(-21.8)  U_max_all   9.6( +9.6)  U_max_ratio   9.5( +9.5)  U_ft2_all   9.6( +9.6)  U_ft2_ratio   9.5( +9.5)  U_struct_all   9.6( +9.6)
+HFoV >= 20 deg               n= 42 B0  15.6(+15.6)  B1   8.8( +7.4)  FT2  50.5(-50.5)  E6   9.5( +5.6)  TF  52.5(-52.5)  U_max_all  10.0( +4.1)  U_max_ratio   8.8( +7.5)  U_ft2_all  10.0( +4.1)  U_ft2_ratio   8.8( +7.5)  U_struct_all  10.0( +4.1)
+HFoV < 20 deg                n= 30 B0  35.1(-35.1)  B1  31.6(-26.7)  FT2  78.3(-78.3)  E6  15.0(-14.7)  TF  77.4(-77.4)  U_max_all  18.4(-18.3)  U_max_ratio  18.6(-18.4)  U_ft2_all  18.4(-18.3)  U_ft2_ratio  18.6(-18.4)  U_struct_all  18.4(-18.3)
+fountain_shot14              n= 12 B0  28.7(-28.7)  B1  32.9(-32.9)  FT2  82.9(-82.9)  E6  14.6(-14.6)  TF  80.6(-80.6)  U_max_all  19.0(-19.0)  U_max_ratio  19.0(-19.0)  U_ft2_all  19.0(-19.0)  U_ft2_ratio  19.0(-19.0)  U_struct_all  19.0(-19.0)
+statue_shot6                 n= 12 B0  19.9(+16.1)  B1  15.6(+11.0)  FT2  57.2(-57.2)  E6  10.1(-10.1)  TF  57.4(-57.4)  U_max_all  10.8(-10.8)  U_max_ratio  15.6(+11.0)  U_ft2_all  10.8(-10.8)  U_ft2_ratio  15.6(+11.0)  U_struct_all  10.8(-10.8)
+path_shot10                  n= 12 B0  32.1(-32.1)  B1  33.8(-33.8)  FT2  77.7(-77.7)  E6  15.3(-15.3)  TF  77.3(-77.3)  U_max_all  18.3(-18.3)  U_max_ratio  18.5(-18.5)  U_ft2_all  18.3(-18.3)  U_ft2_ratio  18.5(-18.5)  U_struct_all  18.3(-18.3)
+lake_shot7                   n= 12 B0  49.9(+28.6)  B1  10.5(+10.5)  FT2  49.4(-49.4)  E6   7.3( +7.3)  TF  46.6(-46.6)  U_max_all   7.3( +7.3)  U_max_ratio  10.8(+10.8)  U_ft2_all   7.3( +7.3)  U_ft2_ratio  10.8(+10.8)  U_struct_all   7.3( +7.3)
+statue_shot7                 n= 12 B0  15.6(+15.6)  B1  15.2(+15.2)  FT2  52.5(-52.5)  E6  15.2(+15.2)  TF  52.6(-52.6)  U_max_all  15.2(+15.2)  U_max_ratio  15.2(+15.2)  U_ft2_all  15.2(+15.2)  U_ft2_ratio  15.2(+15.2)  U_struct_all  15.2(+15.2)
+palmer_2_shot7               n= 12 B0   4.2( +4.2)  B1   4.1( +4.1)  FT2   8.9( +8.9)  E6   4.1( +4.1)  TF   8.9( +8.9)  U_max_all   4.1( +4.1)  U_max_ratio   4.1( +4.1)  U_ft2_all   4.1( +4.1)  U_ft2_ratio   4.1( +4.1)  U_struct_all   4.1( +4.1)
+extrapolated-GT frames: 0 edges accepted/tried: {'influx_fountain_shot14': [66, 66], 'influx_statue_shot6': [62, 66], 'influx_path_shot10': [66, 66], 'influx_lake_shot7': [25, 66], 'influx_statue_shot7': [66, 66], 'influx_palmer_2_shot7': [66, 66]}
+PILOT_DONE

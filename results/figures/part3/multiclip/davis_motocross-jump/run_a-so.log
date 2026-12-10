@@ -1,0 +1,76 @@
+{
+  "A1-so": {
+    "grid": [
+      1,
+      1
+    ],
+    "lam_s": 0.0,
+    "lam_t": 1.0,
+    "solve_s": 15.195426940917969,
+    "fit_shift": false,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.817276120185852,
+      1.128401756286621
+    ],
+    "per_frame_mean_scale_pct": 8.733202517032623,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 8.10524615186971e-09,
+    "same_frame_edge_f1_mean": 0.9999999999995,
+    "flow_s": 0.6485388278961182,
+    "pairs_s": 1.2671914100646973,
+    "n_pairs_px": 296000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --raw_out results/raw/clips/davis_motocross-jump --out results/figures/part3/multiclip/davis_motocross-jump --suffix=-so"
+  },
+  "A2-so": {
+    "grid": [
+      6,
+      10
+    ],
+    "lam_s": 1.0,
+    "lam_t": 1.0,
+    "solve_s": 6.234260320663452,
+    "fit_shift": false,
+    "hp_window": 0,
+    "scale_field_range": [
+      0.6172550320625305,
+      1.761756181716919
+    ],
+    "per_frame_mean_scale_pct": 14.306652545928955,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 0.02525428337569684,
+    "same_frame_edge_f1_mean": 0.9992480228064992,
+    "flow_s": 0.6485388278961182,
+    "pairs_s": 1.2671914100646973,
+    "n_pairs_px": 296000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --raw_out results/raw/clips/davis_motocross-jump --out results/figures/part3/multiclip/davis_motocross-jump --suffix=-so"
+  },
+  "A3-so": {
+    "base": "A2",
+    "w_max": 0.5,
+    "fuse_s": 1.139803171157837,
+    "mean_weight_fwd": 0.15488590758580428,
+    "mean_weight_bwd": 0.15509083695136583,
+    "structure_err_mean": 0.025399285544236493,
+    "same_frame_edge_f1_mean": 0.9830415986993867,
+    "flow_s": 0.6485388278961182,
+    "pairs_s": 1.2671914100646973,
+    "n_pairs_px": 296000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --raw_out results/raw/clips/davis_motocross-jump --out results/figures/part3/multiclip/davis_motocross-jump --suffix=-so"
+  }
+}

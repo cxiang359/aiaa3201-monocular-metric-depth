@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "development_levels_checked": 4,
+  "selected_train_raw_predictions_checked": 795,
+  "selected_test_raw_predictions_checked": 654,
+  "selected_level": "0",
+  "scale": 0.9699093565252696,
+  "scene_overlap": 0,
+  "verifier_sha256": "0e2f3224e2349faf84ff3e8ae206fea3ffeb370eaf755d4382714e9d40a08083",
+  "scope": "Nonselected-level summaries replayed from stored per-image records; selected-level metrics and calibration fully recomputed from raw predictions."
+}

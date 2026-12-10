@@ -1,0 +1,18 @@
+# Install the matched CUDA torch/torchvision pair first; this file does not replace it.
+numpy>=2,<3
+scipy>=1.13,<2
+h5py>=3.10,<4
+opencv-python-headless>=4.8,<5
+matplotlib>=3.8,<4
+pillow>=10,<13
+huggingface_hub>=0.22,<1
+safetensors>=0.4,<1
+einops>=0.7,<1
+timm>=1.0,<2
+termcolor
+imageio
+tabulate
+trimesh
+wandb==0.19.11
+psutil
+mistune>=3,<4

@@ -1,0 +1,76 @@
+{
+  "A1-hp15": {
+    "grid": [
+      1,
+      1
+    ],
+    "lam_s": 0.0,
+    "lam_t": 1.0,
+    "solve_s": 15.004990816116333,
+    "fit_shift": false,
+    "hp_window": 15,
+    "scale_field_range": [
+      0.9566876888275146,
+      1.0405224561691284
+    ],
+    "per_frame_mean_scale_pct": 1.7091475427150726,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 9.898489618296824e-09,
+    "same_frame_edge_f1_mean": 0.9999999999995001,
+    "flow_s": 0.8092060089111328,
+    "pairs_s": 1.499023675918579,
+    "n_pairs_px": 374551,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --hp_window 15 --raw_out results/raw/clips/davis_drift-straight --out results/figures/part3/multiclip/davis_drift-straight --suffix=-hp15"
+  },
+  "A2-hp15": {
+    "grid": [
+      6,
+      10
+    ],
+    "lam_s": 1.0,
+    "lam_t": 1.0,
+    "solve_s": 5.076508045196533,
+    "fit_shift": false,
+    "hp_window": 15,
+    "scale_field_range": [
+      0.8664065003395081,
+      1.1779729127883911
+    ],
+    "per_frame_mean_scale_pct": 1.4309152029454708,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 0.008141669951270974,
+    "same_frame_edge_f1_mean": 0.9998912687956019,
+    "flow_s": 0.8092060089111328,
+    "pairs_s": 1.499023675918579,
+    "n_pairs_px": 374551,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --hp_window 15 --raw_out results/raw/clips/davis_drift-straight --out results/figures/part3/multiclip/davis_drift-straight --suffix=-hp15"
+  },
+  "A3-hp15": {
+    "base": "A2",
+    "w_max": 0.5,
+    "fuse_s": 1.3590052127838135,
+    "mean_weight_fwd": 0.24563841563554442,
+    "mean_weight_bwd": 0.24376771711193176,
+    "structure_err_mean": 0.0083474000318361,
+    "same_frame_edge_f1_mean": 0.942304822462916,
+    "flow_s": 0.8092060089111328,
+    "pairs_s": 1.499023675918579,
+    "n_pairs_px": 374551,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --hp_window 15 --raw_out results/raw/clips/davis_drift-straight --out results/figures/part3/multiclip/davis_drift-straight --suffix=-hp15"
+  }
+}

@@ -1,0 +1,10 @@
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.brf
+build.log
+figsrc/preview_*.png
+figsrc/__pycache__/
+main.pdf

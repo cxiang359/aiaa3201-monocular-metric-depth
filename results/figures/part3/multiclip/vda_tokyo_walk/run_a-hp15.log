@@ -1,0 +1,76 @@
+{
+  "A1-hp15": {
+    "grid": [
+      1,
+      1
+    ],
+    "lam_s": 0.0,
+    "lam_t": 1.0,
+    "solve_s": 17.70628595352173,
+    "fit_shift": false,
+    "hp_window": 15,
+    "scale_field_range": [
+      0.986690104007721,
+      1.019383192062378
+    ],
+    "per_frame_mean_scale_pct": 0.5119320005178452,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 7.928383375424879e-09,
+    "same_frame_edge_f1_mean": 0.9999999999994997,
+    "flow_s": 1.8121426105499268,
+    "pairs_s": 3.690894842147827,
+    "n_pairs_px": 856000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --hp_window 15 --raw_out results/raw/clips/vda_tokyo_walk --out results/figures/part3/multiclip/vda_tokyo_walk --suffix=-hp15"
+  },
+  "A2-hp15": {
+    "grid": [
+      6,
+      10
+    ],
+    "lam_s": 1.0,
+    "lam_t": 1.0,
+    "solve_s": 6.924901247024536,
+    "fit_shift": false,
+    "hp_window": 15,
+    "scale_field_range": [
+      0.9552430510520935,
+      1.0589032173156738
+    ],
+    "per_frame_mean_scale_pct": 0.5874256603419781,
+    "beta_mean_abs": 0.0,
+    "structure_err_mean": 0.0016555721685631503,
+    "same_frame_edge_f1_mean": 0.9999340807342415,
+    "flow_s": 1.8121426105499268,
+    "pairs_s": 3.690894842147827,
+    "n_pairs_px": 856000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --hp_window 15 --raw_out results/raw/clips/vda_tokyo_walk --out results/figures/part3/multiclip/vda_tokyo_walk --suffix=-hp15"
+  },
+  "A3-hp15": {
+    "base": "A2",
+    "w_max": 0.5,
+    "fuse_s": 3.2266781330108643,
+    "mean_weight_fwd": 0.4158997664210993,
+    "mean_weight_bwd": 0.4185037096159174,
+    "structure_err_mean": 0.0019083192970514944,
+    "same_frame_edge_f1_mean": 0.9876140790093805,
+    "flow_s": 1.8121426105499268,
+    "pairs_s": 3.690894842147827,
+    "n_pairs_px": 856000,
+    "ks": [
+      1,
+      5
+    ],
+    "device": "cuda",
+    "command": "part3/improve_a/run_a.py --no_shift --hp_window 15 --raw_out results/raw/clips/vda_tokyo_walk --out results/figures/part3/multiclip/vda_tokyo_walk --suffix=-hp15"
+  }
+}

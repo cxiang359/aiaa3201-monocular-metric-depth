@@ -1,0 +1,7 @@
+# Geometry-only GeoAnchor: no focal-head embedding e_t and no absolute FoV cues (log f0/W, H/W), so the module
+# can only map geometric evidence (struct / VP votes, plane and shape-error statistics) to a correction.
+# Added 2026-12-08 after the dev diagnosis of min_s0 (memorised the ARKitScenes camera), before any test result.
+inherit: base.yaml
+model:
+  use_e: false
+drop: [abs]

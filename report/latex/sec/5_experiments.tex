@@ -1,0 +1,224 @@
+\section{Experiments}
+\label{sec:experiments}
+
+\subsection{Protocol}
+\label{sec:protocol}
+\paragraph{NYU Depth V2 (course protocol, main).}
+We use the 654 official test images (\texttt{testNdxs}) with filled depth in meters, resize every prediction to $480{\times}640$, evaluate the crop $[45{:}471, 41{:}601]$ where ground truth lies in $[0.001, 10]$\,m, clip predictions to the same range, compute AbsRel, RMSE and $\delta_1$ (ratio strictly below 1.25) per image, and average with equal weight.
+No scale alignment is applied to any method.
+
+\paragraph{Additional datasets.}
+To test generalization we freeze the method and run it once on KITTI~\cite{uhrig2017kittidepth} (official selected validation, 1000 images, driving, sparse LiDAR, 0.001--80\,m), ETH3D~\cite{schops2017eth3d} (454 high-resolution DSLR images from the 13 public training scenes, indoor and outdoor, 0.001--100\,m, scene-equal), DIODE~\cite{vasiljevic2019diode} (771 validation images, 325 indoor and 446 outdoor, 0.001--350\,m) and Sintel Final~\cite{butler2012sintel} (all 1064 frames, 0.001--1000\,m, sequence-equal).
+For Sintel we report separately the 300 frames from six sequences (alley, cave, temple) that were never seen during development.
+All methods share the same masks and clipping, and invalid predictions are clamped by one fixed rule.
+Each dataset is compared only with the same-run Depth Pro 2-H+ (\hplus); we never pool datasets.
+
+\paragraph{Disclosure.}
+NYU development images and a few NYU examples were viewed during the project.
+ETH3D uses the public training split, not a hidden test set.
+The training data of the pretrained models may overlap with these benchmarks, which we cannot rule out per image.
+
+\subsection{Main result on NYU}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Method & AbsRel$\downarrow$ & $\delta_1$(\%)$\uparrow$ & RMSE(m)$\downarrow$ \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Course baseline (Part 2) and global calibration}} \\
+UniDepthV2-S & 0.1109 & 89.45 & 0.393 \\
+\quad + global factor (dev.\ fit) & 0.1032 & 89.78 & 0.389 \\
+\quad + scale \& shift + guided filter & 0.1011 & 89.90 & 0.388 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Frozen pretrained models}} \\
+\hplus (main baseline) & 0.1152 & 89.82 & 0.495 \\
+MoGe-2-L & \textbf{0.0976} & 92.64 & \textbf{0.371} \\
+MA-Student & 0.1036 & 91.83 & 0.391 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Ours, on top of \hplus}} \\
+\coscale-S (CS only) & 0.1015 & 93.03 & 0.466 \\
+\textbf{\coscale} (frozen) & 0.1012 & \textbf{93.07} & 0.460 \\
+\quad rel.\ to \hplus & $-$12.14\% & +3.25\pp & $-$6.99\% \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{NYU Depth V2 test (654 images, course protocol).}
+\coscale improves all three metrics of its base model.
+MoGe-2-L alone is stronger on NYU; \cref{tab:cross} shows that this does not hold on other data.
+Runtime and memory are in \cref{tab:cost}.}
+\label{tab:nyu}
+\end{table}
+
+\cref{tab:nyu} shows the main result.
+Relative to \hplus, \coscale lowers AbsRel by 12.14\%, raises $\delta_1$ by 3.25 points and lowers RMSE by 6.99\%, so all three metrics move in the same direction.
+Almost all of the gain comes from the scale module: \coscale-S alone lowers AbsRel by 11.86\%.
+Validity selection switches only 5 of 654 images to MA-Student, and hole filling changes no NYU pixel.
+A mean gain does not mean every image improves: among the 649 images where \hplus has no invalid pixel, 290 get worse, the worst by $+0.110$ AbsRel (\cref{sec:failures}).
+
+MoGe-2-L used directly is better than \coscale on NYU in all three metrics.
+Our aim is to calibrate a given strong metric model without replacing it, and the next experiment shows why simply switching to another model is not a general answer.
+
+\subsection{Generalization to other datasets}
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Method & KITTI (1000) & ETH3D (454, scene-equal) & DIODE (771) & Sintel held-out (300) \\
+\midrule
+\hplus & 0.1158 / 88.56 / 3.207 & 0.1143 / 88.00 / 0.886 & 0.9622 / \textbf{69.22} / 15.60 & 0.8074 / 37.85 / 152.97 \\
+MoGe-2-L & 0.2174 / 42.32 / 4.557 & 0.1052 / 90.93 / 1.001 & 0.9701 / 51.06 / 16.83 & 0.7636 / 30.56 / 155.27 \\
+MA-Student & 0.0887 / 94.22 / \textbf{2.744} & 0.1080 / 91.38 / 0.949 & 1.0198 / 64.30 / 17.04 & \textbf{0.7448} / 28.88 / 148.18 \\
+\coscale-S & 0.0865 / 95.61 / 2.808 & \textbf{0.0888} / \textbf{93.68} / 0.749 & 0.9476 / 66.30 / 15.48 & 0.7785 / \textbf{38.89} / 153.04 \\
+\textbf{\coscale} & \textbf{0.0865} / \textbf{95.61} / 2.806 & 0.0903 / 93.15 / \textbf{0.746} & \textbf{0.8918} / 66.14 / \textbf{14.78} & 0.7887 / 36.06 / \textbf{146.60} \\
+\midrule
+\coscale vs.\ \hplus & $-$25.3\% / +7.06\pp / $-$12.5\% & $-$21.0\% / +5.15\pp / $-$15.8\% & $-$7.3\% / $-$3.08\pp / $-$5.2\% & $-$2.3\% / $-$1.79\pp / $-$4.2\% \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Generalization} (AbsRel / $\delta_1$ in \% / RMSE in m).
+Each dataset is compared with its own \hplus run.
+On all of Sintel (1064 frames, sequence-equal) \coscale goes from 3.192 / 38.87 / 87.40 to 1.086 / 42.68 / 78.18, but 640 of those frames come from development scenes and the gain shrinks to 15.6\% without the Bandage scenes.}
+\label{tab:cross}
+\end{table*}
+
+\cref{tab:cross} lists the four further datasets.
+On real camera data the result repeats: AbsRel drops by 25.3\% on KITTI and 21.0\% on ETH3D, with $\delta_1$ and RMSE improving as well.
+On ETH3D, \coscale beats each of the three single models in all three metrics.
+The single models are not consistently strong: MoGe-2-L, the best model on NYU, collapses on KITTI (AbsRel 0.217, $\delta_1$ 42\%), and MA-Student has low $\delta_1$ on DIODE and Sintel.
+
+Two datasets show the limits.
+On DIODE, AbsRel and RMSE improve but $\delta_1$ drops by 3.08 points; the drop comes from the 325 indoor images (79.15\% to 68.16\%), while all three metrics improve on the 446 outdoor images.
+On the six held-out Sintel sequences, AbsRel improves by only 2.3\% and $\delta_1$ drops by 1.79 points; only the cave family improves, while alley and temple get worse.
+On both datasets \coscale-S has a higher $\delta_1$ than the full method, which points to the invalid-pixel steps (\cref{sec:ablation}).
+
+\subsection{Ablation}
+\label{sec:ablation}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig/ablation.pdf}
+\caption{\textbf{Ablation.} AbsRel as a percentage of \hplus after adding Consensus Scale (CS), validity selection (VS) and hole filling (HF); numbers give the final change.
+CS raises $\delta_1$ by 3.2, 7.1 and 1.0 points; VS lowers it by 2.8 points on held-out Sintel and leaves NYU and KITTI unchanged.
+VS switches 5 NYU, 1 KITTI and 94 held-out Sintel images (27 better, 67 worse); on all 1064 Sintel frames it switches 186 (70 better, 116 worse) and lowers the mean AbsRel by 1.83 through a few large wins.}
+\label{fig:ablation}
+\end{figure}
+
+\cref{fig:ablation} adds the modules one at a time.
+Consensus Scale gives the gain on every dataset and is the only step that helps on NYU, KITTI and the held-out Sintel scenes.
+Validity selection lowers the mean AbsRel on all of Sintel because it fixes a few images with large invalid regions, but it worsens most of the images it switches, and on the held-out scenes it is harmful overall.
+Hole filling changes little.
+Having fewer invalid pixels therefore does not mean that a whole depth map is more accurate.
+During development (124 Sintel images), a plain average of the two cues reached AbsRel 2.235 but degraded the image-equal score of MA-Student from 1.223 to 3.022, which is why we weight cues by reliability and shrink toward 1.
+A route with local repairs of finite outliers was also explored and dropped because it did not win consistently (supplement).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{fig/application.pdf}
+\caption{\textbf{Depth-aware background blur} (course application) on NYU test image 001136, with identical settings for both depth maps: blur starts at 2.75\,m, ramps over 0.5\,m, Gaussian radius 10\,px, no blur on invalid depth, no ground truth used.
+Visual change alone does not prove metric accuracy; the AbsRel values are from the evaluation in \cref{tab:nyu}.}
+\label{fig:blur}
+\end{figure*}
+
+\subsection{Cost}
+\label{sec:cost}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Component & Hardware, precision & Median time / image & Peak memory \\
+\midrule
+\hplus & RTX 4090, BF16 & 45.95\,ms & 6.04\,GiB \\
+MoGe-2-L & RTX 4090, FP16 & 57.12\,ms & 3.20\,GiB \\
+MA-Student & RTX 4090, FP16 & 57.13\,ms & 3.20\,GiB \\
+Fusion (CS+VS+HF) & CPU 1 thread, FP64 & 27.0\,ms$^\ast$ & -- \\
+\bottomrule
+\end{tabular}}
+\caption{\textbf{Cost on NYU} (654 test images, source RGB $640{\times}480$, resolution level 9; RTX 4090 48\,GB, PyTorch 2.9.1, CUDA 13.0).
+Model times start after RGB decoding and include input conversion, inference, GPU synchronization and output conversion; memory is PyTorch peak reserved.
+The whole NYU batch (three models, loading, fusion and I/O) took 444.4\,s.
+$^\ast$Fusion measured separately on an Intel Core Ultra 5 125H with $480{\times}640$ inputs.
+End-to-end latency of the full pipeline was not measured.}
+\label{tab:cost}
+\end{table}
+
+\coscale needs three forward passes instead of one (\cref{tab:cost}).
+On NYU the two extra models together take about 2.5 times as long as \hplus, so the summed median model time is about $3.5{\times}$ that of the base model, plus 27\,ms of CPU fusion.
+These are per-component medians, not a measured end-to-end latency.
+
+\subsection{Is correcting the focal length enough?}
+\label{sec:focal_only}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig/focal_only.pdf}
+\caption{\textbf{Is correcting only the focal length enough?}
+AbsRel of Depth Pro 2 (stronger official mode per set), after a focal-only correction (\cref{sec:supp_geoanchor}), and with the true focal length, on digitally zoomed ARKitScenes clips and InFlux++ zoom videos.
+On the constant 1.5$\times$ crops and the nature videos the true focal length makes depth \emph{worse}, because the inverse-depth bias $k$ had been compensating the focal error.
+These runs use Depth Pro 2-H with the field-of-view head of the H model, not the separate H+ focal-length estimator.}
+\label{fig:focal}
+\end{figure}
+
+\coscale uses a depth cue in addition to the focal cue.
+To check whether the focal cue alone would suffice, we ran a separate focal-only correction on inputs where Depth Pro 2 is known to misjudge the camera: digitally zoomed ARKitScenes~\cite{baruch2021arkitscenes} crops, zoom sequences, and InFlux~\cite{influx2025} videos with changing intrinsics.
+For a clip it adopts a fine-tuned focal-length estimate only when that estimate exceeds Depth Pro 2's by at least 15\%; for a declared zoom sequence it estimates relative zoom between frames by image registration and anchors it on the widest frame.
+Details and all tests, which were fixed before they were run, are in the supplement.
+\cref{fig:focal} gives the outcome.
+On digital zoom, fixing the focal length lowers AbsRel by 42\% at 1.5$\times$ and 48\% at 2$\times$, close to using the true focal length.
+On real optical-zoom videos (InFlux-Real), the focal error on frames narrower than $20^\circ$ drops from 23.2\% to 19.7\%, and the video mode of Depth Pro 2, which shares one focal length per clip, has 35.0\% focal error on zoom videos against 9.8\% after correction.
+Yet even the true focal length barely helps on the synthetic zoom sequences, hurts the constant 1.5$\times$ crops (0.228 to 0.350) and hurts the nature videos (0.799 to 1.265).
+In those cases the inverse-depth bias $k$ had been canceling part of the focal error, so fixing $f$ alone exposed it.
+This is why \coscale also looks at the depth of a second model, which reflects $k$ as well as $f$.
+
+\subsection{Qualitative results and application}
+
+
+
+\TODO{Insert the three NYU cases (RGB / \hplus depth / \coscale depth / error maps, 0--10\,m depth and 0--2\,m error color scales): 001136 (low-texture dark room, scale 0.771, AbsRel 0.368$\to$0.056), 001401 (desk and chair boundary, scale 0.994, 0.119$\to$0.117), 000089 (shelf boundary, scale 1.106, 0.326$\to$0.435).}
+\cref{fig:blur} shows the application required by the course, a depth-aware background blur.
+With the same settings, the two depth maps put the blur boundary in different places, because \coscale moves the whole room about 23\% closer.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig/rollercoaster_scale.pdf}
+\caption{\textbf{Per-frame factor $s_t$ of \coscale on the course clip.}
+Applied frame by frame, the factor toggles between the fallback value 1 and about 1.45 when the cues sit near the conflict threshold (14 frame-to-frame jumps above 20\%).
+No ground truth exists for this clip.}
+\label{fig:rcscale}
+\end{figure}
+
+\subsection{Failure cases}
+\label{sec:failures}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}@{}}
+\toprule
+Category & Example & Cause \\
+\midrule
+A. Local error & NYU 000089 shelf (0.326$\to$0.435) & one factor cannot fix boundaries or local order \\
+B. Wrong direction & 290 of 649 NYU images worse & cues are themselves noisy; shrinkage only limits damage \\
+C. Wrong model switch & DIODE outdoor 170\_050 (0.182$\to$0.448, $\delta_1$ 98.6$\to$0.4\%) & fewer invalid pixels $\neq$ better map \\
+D. Out of domain & DIODE indoor $\delta_1$ $-$11\pp; Sintel alley, temple & rendered scenes, distant content, different sensors \\
+E. Per-frame use on video & rollercoaster: 14 jumps $>$20\% (\cref{fig:rcscale}) & fallback gate toggles near its threshold \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Failure categories} with representative cases (AbsRel before$\to$after).}
+\label{tab:failures}
+\end{table}
+
+\cref{tab:failures} groups the failures by cause.
+(A) A global factor changes distances but not shapes: on NYU 000089 the shelf boundary error grows from 0.89 to 1.70\,m because a factor of 1.106 pushes an already wrong region further.
+(B) On about 45\% of normal NYU images the factor moves in the wrong direction; shrinkage toward 1 keeps these losses small but cannot prevent them.
+(C) Switching the whole image to MA-Student because it has fewer holes is the riskiest step; the two worst cases on DIODE and ETH3D both come from it.
+(D) The method helps least on rendered Sintel scenes and on DIODE indoor scans, whose sensor and depth range differ from NYU.
+(E) \coscale treats every frame independently, which we discuss next.
