@@ -1,4 +1,0 @@
-# Path convention only; runners have not been implemented yet.
-data_root: data/raw
-weights_root: data/weights
-output_root: results/raw

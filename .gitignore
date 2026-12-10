@@ -13,7 +13,6 @@ Thumbs.db
 
 # Local datasets and model weights
 /data/*
-!/data/.gitkeep
 *.pt
 *.pth
 *.ckpt

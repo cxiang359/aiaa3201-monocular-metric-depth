@@ -54,7 +54,6 @@ videos) go to the ignored top-level `results/` folder.
 ```bash
 git clone https://github.com/cxiang359/aiaa3201-monocular-metric-depth.git
 cd aiaa3201-monocular-metric-depth
-cp configs/paths.example.yaml configs/paths.local.yaml   # local data paths
 ```
 
 **Part 1A, stereo** (Middlebury `MiddEval3-data-Q.zip` and `MiddEval3-GT0-Q.zip` in the folder):
