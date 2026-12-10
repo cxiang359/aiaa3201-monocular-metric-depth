@@ -94,5 +94,39 @@ def fetch():
     print("SYNTH_FETCH_DONE", flush=True)
 
 
+def frames():
+    """Mode Z manifest (split influxsynth): 12 frames uniformly over 1..240; RGB PNG as rendered; GT depth (DepthSharp,
+    metres, camera Z) written as float32 TIFF for the existing evaluator; K from camview (pinhole, 1280 x 720)."""
+    import cv2
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from paths import MANIFESTS
+    man = []
+    for s in json.load(open(f"{ROOT}/selected.json")):
+        v = s["video"]
+        d = f"{ROOT}/data/{v}"
+        if not (os.path.exists(f"{d}/Image/.done") and os.path.exists(f"{d}/DepthSharp/.done")):
+            print(v, "not downloaded - SKIP", flush=True)
+            continue
+        idx = np.round(np.linspace(1, 240, 12)).astype(int)
+        fr = []
+        for t in idx:
+            k = np.load(f"{ROOT}/camview/{v}/camview/camview_1_0_{t:04d}_0.npz")["K"]
+            dep = np.load(f"{d}/DepthSharp/DepthSharp/DepthSharp_1_0_{t:04d}_0.npy").astype(np.float32)
+            dp = f"{d}/gt_{t:04d}.tif"
+            cv2.imwrite(dp, dep)
+            H, W = dep.shape
+            fr.append(dict(key=f"{t:04d}", rgb=f"{d}/Image/Image/Image_1_0_{t:04d}_0.png", full=[W, H],
+                           crop=[0, 0, W, H], resize="none", post={}, depth=dp, depth_scale=1.0,
+                           K=[float(k[0, 0]), float(k[1, 1]), float(k[0, 2]), float(k[1, 2])]))
+        for f in fr:
+            f["zoom"] = f["K"][0] / fr[0]["K"][0]
+        ds = "ifs_indoor" if s["part"].startswith("indoors") else "ifs_nature"
+        man.append(dict(name=f"ifs_{v}", frames=fr, traj="synth", zooms=[f["zoom"] for f in fr], W=fr[0]["full"][0],
+                        H=fr[0]["full"][1], mode="Z", split="influxsynth", group="IFS", source=v, dataset=ds))
+        print(v, ds, "fx", round(fr[0]["K"][0]), "..", round(fr[-1]["K"][0]), flush=True)
+    json.dump(man, open(f"{MANIFESTS}/z_influxsynth.json", "w"))
+    print(f"manifest: {len(man)} sequences")
+
+
 if __name__ == "__main__":
-    dict(camview=camview, select=select, fetch=fetch)[sys.argv[1]]()
+    dict(camview=camview, select=select, fetch=fetch, frames=frames)[sys.argv[1]]()

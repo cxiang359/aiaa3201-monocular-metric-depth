@@ -32,7 +32,8 @@ from paths import GA, MANIFESTS  # noqa: E402
 from train_z import FIELDS, batch, build, load  # noqa: E402
 
 RAW, RUNS = f"{GA}/z_raw", f"{GA}/z_runs"
-DRANGE = dict(arkit=(0.1, 8.0), arkit_train=(0.1, 8.0), bonn=(0.1, 10.0))
+DRANGE = dict(arkit=(0.1, 8.0), arkit_train=(0.1, 8.0), bonn=(0.1, 10.0),
+              ifs_indoor=(0.1, 20.0), ifs_nature=(0.1, 80.0))  # InFlux++ Synth: PREREG_stage3.md section 4
 Q = ("abs_rel", "delta1", "rmse")
 
 

@@ -176,7 +176,7 @@ def part_z(a):
     X.update(XU)
     methods = ["B0", "B1", "B2", "FT2", "E6", "TF", *ZCFG, *ZCFG_W, "O1"]
     res = dict(split=a.split, src=srcs)
-    focal_only = a.split == "srraw" or a.split.startswith("influxpilot") or a.split == "influxval"
+    focal_only = a.split in ("srraw", "influxpilot", "influxval")
     if a.split == "srraw":
         res["groups"] = srraw_bins(d, X, [k for k in methods if k not in ("O1", "B2")])
         for g, G in res["groups"].items():
@@ -190,6 +190,10 @@ def part_z(a):
         rows = depth_all(d, X, dict(B2="single"), a.split, a.workers)
         S = summarize(d, X, rows, methods)
         res["summary"] = S
+        res["seq"] = [dict(name=m["name"], group=m["group"], dataset=m["dataset"], source=m["source"], depth=rows[i],
+                           focal_abs={k: float(np.mean(np.abs(np.expm1((X[k][i] - d["gt"][i])[:m["T"]].numpy()))))
+                                      for k in methods})
+                      for i, m in enumerate(d["meta"])]
         for g, G in S.items():
             print(f"== {g} (n={G['n']})")
             for k in methods:
@@ -328,14 +332,122 @@ def part_select3(a):
               open(f"{OUT}/u3_choice.json", "w"), indent=1, default=float)
 
 
+def _boot(stat, clusters, n=10000, seed=0):
+    """stat(idx) -> value on the rows idx; clusters: list of cluster ids per row. 95 % percentile CI."""
+    rng = np.random.default_rng(seed)
+    cl = sorted(set(clusters))
+    pos = {c: [i for i, x in enumerate(clusters) if x == c] for c in cl}
+    bs = [stat(np.concatenate([pos[c] for c in rng.choice(cl, len(cl))])) for _ in range(n)]
+    return [float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))]
+
+
+def part_final3(a):
+    """Stage-3 test verdicts (PREREG_stage3.md section 5). Final method: rule ft2, frame ratio, widest anchor."""
+    F, FV = "U_ft2_ratio", "U_ft2"
+    out = dict(final=F, verdicts={}, tables={})
+    pct = lambda u, b: 100 * (u / b - 1)  # noqa: E731
+    # ---- T-ARK-V (V routing, E2 protocol)
+    if os.path.exists(f"{OUT}/v_s3.json"):
+        V = json.load(open(f"{OUT}/v_s3.json"))
+        R = V["rows"]
+        G = V["groups"]
+        out["tables"]["T-ARK-V"] = {g: {k: G[g][k] for k in ("dp2", "r0", "ft2", FV, "gt")} | dict(n=G[g]["n"])
+                                    for g in G}
+        out["verdicts"]["U2_ark_1.0x_not_worse"] = not_worse(G["arkit 1.0x"][FV], G["arkit 1.0x"]["dp2"])
+        u4 = {}
+        for g in ("arkit 1.5x", "arkit 2.0x"):
+            rr = [r for r in R if f"{r['dataset']} {r['crop']}x" == g]
+            u = np.array([r["metrics"][FV]["abs_rel"] for r in rr])
+            b = np.array([r["metrics"]["dp2"]["abs_rel"] for r in rr])
+            ci = _boot(lambda i: pct(u[i].mean(), b[i].mean()), [r["clip"].split("_", 1)[1] for r in rr])
+            ch = pct(u.mean(), b.mean())
+            ok = ch <= -10 and ci[1] < 0 and r3(G[g][FV]["delta1"]) >= r3(G[g]["dp2"]["delta1"]) \
+                and r3(G[g][FV]["rmse"]) <= r3(G[g]["dp2"]["rmse"])
+            u4[g] = dict(abs_rel_change_pct=ch, ci=ci, pass_=ok)
+        out["verdicts"]["U4"] = u4
+        out["verdicts"]["U4_pass"] = all(v["pass_"] for v in u4.values())
+    # ---- T-ARK-Z (Z routing, PZ)
+    if os.path.exists(f"{OUT}/z_s3.json"):
+        Z = json.load(open(f"{OUT}/z_s3.json"))
+        S = Z["summary"]
+        keys = ("B0", "B1", "B2", "FT2", "E6", "TF", F, "U_ft2_all", "Uw_ft2_ratio", "O1")
+        out["tables"]["T-ARK-Z"] = {g: {k: S[g].get(k) for k in keys} | dict(n=S[g]["n"]) for g in S}
+        A = S["PZ-A arkit"]
+        out["verdicts"]["U3_t1_vs_B0"] = [A[F]["t1_jump"], A["B0"]["t1_jump"], r3(A[F]["t1_jump"]) <= r3(A["B0"]["t1_jump"])]
+        base = "B0" if A["B0"]["abs_rel"] <= A["B2"]["abs_rel"] else "B2"
+        sq = [q for q in Z["seq"] if q["group"] == "PZ-A" and q["depth"]]
+        u = np.array([q["depth"][F]["abs_rel"] for q in sq])
+        b = np.array([q["depth"][base]["abs_rel"] for q in sq])
+        ch = pct(u.mean(), b.mean())
+        ci = _boot(lambda i: pct(u[i].mean(), b[i].mean()), [q["source"] for q in sq])
+        out["verdicts"]["U5"] = dict(stronger_baseline=base, abs_rel_change_pct=ch, ci=ci,
+                                     t1=[A[F]["t1_jump"], A["B2"]["t1_jump"]],
+                                     pass_=ch <= -10 and ci[1] < 0 and A[F]["t1_jump"] < A["B2"]["t1_jump"])
+    # ---- T-IFR (InFlux-Real, focal only)
+    if os.path.exists(f"{OUT}/z_influxval.json"):
+        Z = json.load(open(f"{OUT}/z_influxval.json"))
+        rows = [r for r in Z["rows"] if not r["extrap"]]
+        out["tables"]["T-IFR"] = {g: {k: v for k, v in G.items() if k in ("n", "n_videos", "B0", "B1", "FT2", "E6", "TF", F,
+                                                                         "U_ft2_all", "Uw_ft2_ratio")}
+                                  for g, G in Z["groups"].items()}
+        out["tables"]["T-IFR_extrapolated_frames"] = int(sum(r["extrap"] for r in Z["rows"]))
+
+        def med_ratio(sel, k, b):
+            rr = [r for r in rows if sel(r)]
+            uk = np.abs([r[k] for r in rr])
+            ub = np.abs([r[b] for r in rr])
+            ch = pct(np.median(uk), np.median(ub))
+            ci = _boot(lambda i: pct(np.median(uk[i]), np.median(ub[i])), [r["video"] for r in rr])
+            return dict(n=len(rr), method=100 * float(np.median(uk)), base=100 * float(np.median(ub)), change_pct=ch, ci=ci)
+        narrow = med_ratio(lambda r: r["kind"] == "zoom" and r["hfov"] < 20, F, "B1")
+        wide = med_ratio(lambda r: r["kind"] == "zoom" and r["hfov"] >= 40, F, "B1")
+        out["verdicts"]["U6"] = dict(narrow=narrow, wide=wide,
+                                     pass_=narrow["change_pct"] <= -10 and narrow["ci"][1] < 0
+                                     and wide["method"] <= wide["base"] + 0.1)
+        # V routing on the non-zoom videos (default route): clip focal = DP2 video focal unless FT2 clip median >= 1.15x
+        vr = []
+        for vid in sorted({r["video"] for r in rows if r["kind"] == "nozoom"}):
+            rr = [r for r in Z["rows"] if r["video"] == vid]
+            # rows hold e_k = f_k / f_gt - 1 per frame. f_video is constant over the clip, so
+            # f_ft2_t / f_video = (1 + e_ft2_t) / (1 + e_B0_t); clip FT2 = median over the (<= 16) frames (DP2's rule)
+            e_b0 = np.array([r["B0"] for r in rr])
+            e_ft2 = np.array([r["FT2"] for r in rr])
+            r_ft2 = float(np.median((1 + e_ft2) / (1 + e_b0)))
+            e_v = (1 + e_b0) * r_ft2 - 1 if r_ft2 >= U.TAU else e_b0
+            for r, ev in zip(rr, e_v):
+                if not r["extrap"]:
+                    vr.append(dict(video=vid, V=float(ev), B1=r["B1"], B0=r["B0"], Z=r[F]))
+        if vr:
+            mv, mb1 = 100 * np.median(np.abs([r["V"] for r in vr])), 100 * np.median(np.abs([r["B1"] for r in vr]))
+            mz = 100 * np.median(np.abs([r["Z"] for r in vr]))
+            out["verdicts"]["U2_ifr_nozoom"] = dict(n=len(vr), V=mv, B0=100 * np.median(np.abs([r["B0"] for r in vr])),
+                                                    B1=mb1, pass_=bool(mv <= mb1 + 0.1))
+            out["verdicts"]["U8_nozoom_declared_zoom"] = dict(Z=mz, B1=mb1, change_pct=pct(mz, mb1))
+    # ---- T-IFS (InFlux++ Synth, depth; report only)
+    if os.path.exists(f"{OUT}/z_influxsynth.json"):
+        Z = json.load(open(f"{OUT}/z_influxsynth.json"))
+        S = Z["summary"]
+        out["tables"]["T-IFS"] = {g: {k: S[g].get(k) for k in ("B0", "B1", "B2", "FT2", "E6", "TF", F, "U_ft2_all", "O1")}
+                                  | dict(n=S[g]["n"]) for g in S}
+        sq = [q for q in Z["seq"] if q["depth"]]
+        A = S["all all"]
+        base = "B0" if A["B0"]["abs_rel"] <= A["B2"]["abs_rel"] else "B2"
+        u = np.array([q["depth"][F]["abs_rel"] for q in sq])
+        b = np.array([q["depth"][base]["abs_rel"] for q in sq])
+        out["verdicts"]["U7"] = dict(stronger_baseline=base, abs_rel_change_pct=pct(u.mean(), b.mean()),
+                                     ci=_boot(lambda i: pct(u[i].mean(), b[i].mean()), [q["source"] for q in sq]))
+    print(json.dumps(out["verdicts"], indent=1, default=float))
+    json.dump(out, open(f"{OUT}/final3_test.json", "w"), indent=1, default=float)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--part", required=True, choices=["v", "z", "select", "select3"])
+    ap.add_argument("--part", required=True, choices=["v", "z", "select", "select3", "final3"])
     ap.add_argument("--split", default="dev")
     ap.add_argument("--workers", type=int, default=12)
     a = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
-    dict(v=part_v, z=part_z, select=part_select, select3=part_select3)[a.part](a)
+    dict(v=part_v, z=part_z, select=part_select, select3=part_select3, final3=part_final3)[a.part](a)
 
 
 if __name__ == "__main__":
