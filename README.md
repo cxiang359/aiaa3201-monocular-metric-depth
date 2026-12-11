@@ -28,6 +28,27 @@ NYU course protocol: official `testNdxs`, filled depth, predictions resized to 4
 654 images, no scale alignment. Limitations (lower δ₁ on DIODE indoor and unseen Sintel scenes,
 scale jumps when applied frame by frame to video) are reported in Sec. 5.8 and 6 of the report.
 
+## Visual results
+
+**CoScale.** Three frozen models see the same RGB image; Consensus Scale fuses a focal-length cue
+and a depth-ratio cue into one factor for Depth Pro 2-H+ and falls back to the original prediction
+when the cues disagree.
+
+![CoScale framework](report/figures/framework.png)
+
+**NYU test cases** (largest gain, median, largest loss). Depth on one 0–10 m scale, absolute error on
+one 0–2 m scale; left: image ID, factor *s*, AbsRel DP2-H+ → CoScale.
+
+![Three NYU test cases](report/figures/nyu_cases.png)
+
+**Depth-aware background blur** (course application) with identical settings for both depth maps.
+The course-clip side-by-side video (RGB / DA V2-S / VDA-S) is in
+[`part3/coscale/demo/depth_results.zip`](part3/coscale/demo/depth_results.zip).
+
+![Background blur with DP2-H+ and CoScale](report/figures/application.png)
+
+The full report is [`report/latex/main.pdf`](report/latex/main.pdf).
+
 ## Repository map
 
 | Path | Content | Author |
